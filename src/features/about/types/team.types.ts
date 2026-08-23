@@ -33,5 +33,6 @@ export type TeamMemberIcon =
   | "terminal"
   | "database"
   | "briefcase"
+  | "user-cog"
   | "user-check"
   | "check-circle";

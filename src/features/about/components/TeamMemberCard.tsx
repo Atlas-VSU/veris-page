@@ -5,6 +5,7 @@ import {
   Briefcase,
   UserCheck,
   CheckCircle2,
+  UserCog,
 } from "lucide-react";
 
 import type { TeamMemberCardProps, TeamMemberIcon } from "../types/team.types";
@@ -17,6 +18,7 @@ const ICONS: Record<
   terminal: Terminal,
   database: Database,
   briefcase: Briefcase,
+  "user-cog": UserCog,
   "user-check": UserCheck,
   "check-circle": CheckCircle2,
 };
