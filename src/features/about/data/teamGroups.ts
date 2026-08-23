@@ -13,6 +13,7 @@ export function getMembersByRoleAndYear(
 export function getTeamMembersByYear(members: TeamMember[], year: string) {
   return {
     pm: getMembersByRoleAndYear(members, year, "pm"),
+    consultants: getMembersByRoleAndYear(members, year, "consultant"),
     leads: getMembersByRoleAndYear(members, year, "lead"),
     developers: getMembersByRoleAndYear(members, year, "developer"),
     qaMembers: getMembersByRoleAndYear(members, year, "qa"),

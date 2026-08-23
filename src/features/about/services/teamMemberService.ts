@@ -5,7 +5,13 @@ import type {
   TeamMemberRole,
 } from "../types/team.types";
 
-const ROLE_VALUES: TeamMemberRole[] = ["lead", "developer", "qa", "pm"];
+const ROLE_VALUES: TeamMemberRole[] = [
+  "lead",
+  "developer",
+  "qa",
+  "pm",
+  "consultant",
+];
 
 function normalizeRole(role?: string | null): TeamMemberRole {
   if (role && ROLE_VALUES.includes(role as TeamMemberRole)) {

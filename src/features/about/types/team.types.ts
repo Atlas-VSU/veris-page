@@ -1,4 +1,4 @@
-export type TeamMemberRole = "lead" | "developer" | "qa" | "pm";
+export type TeamMemberRole = "lead" | "developer" | "qa" | "pm" | "consultant";
 
 export interface TeamMember {
   id: string;
