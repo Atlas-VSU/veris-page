@@ -3,7 +3,9 @@ import { getTeamMembersByYear } from "../data/teamGroups";
 import { fetchTeamMembers } from "../services/teamMemberService";
 
 export function useTeamSection() {
-  const [members, setMembers] = useState([] as Awaited<ReturnType<typeof fetchTeamMembers>>);
+  const [members, setMembers] = useState(
+    [] as Awaited<ReturnType<typeof fetchTeamMembers>>,
+  );
   const [year, setYear] = useState("2025");
   const [loading, setLoading] = useState(true);
 
@@ -17,9 +19,9 @@ export function useTeamSection() {
       if (isMounted) {
         setMembers(nextMembers);
         setYear((currentYear) => {
-          const availableYears = Array.from(new Set(nextMembers.map((member) => member.year))).sort(
-            (left, right) => Number(right) - Number(left),
-          );
+          const availableYears = Array.from(
+            new Set(nextMembers.map((member) => member.year)),
+          ).sort((left, right) => Number(right) - Number(left));
 
           if (availableYears.includes(currentYear)) {
             return currentYear;
@@ -39,11 +41,17 @@ export function useTeamSection() {
   }, []);
 
   const years = useMemo(
-    () => Array.from(new Set(members.map((member) => member.year))).sort((left, right) => Number(right) - Number(left)),
+    () =>
+      Array.from(new Set(members.map((member) => member.year))).sort(
+        (left, right) => Number(right) - Number(left),
+      ),
     [members],
   );
 
-  const groupedMembers = useMemo(() => getTeamMembersByYear(members, year), [members, year]);
+  const groupedMembers = useMemo(
+    () => getTeamMembersByYear(members, year),
+    [members, year],
+  );
 
   return {
     year,

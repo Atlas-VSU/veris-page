@@ -48,7 +48,7 @@ export function Hero() {
             triggerClassName="group relative inline-flex items-center justify-center whitespace-nowrap gap-2 font-medium bg-primary text-primary-foreground hover:bg-primary/90 shadow-soft hover:shadow-float rounded-full px-8 py-4 text-base transition-all duration-300 hover:-translate-y-1 active:translate-y-0 w-full sm:w-auto"
             trigger={
               <>
-                <span>Book a Demo</span>
+                <span>Avail Service</span>
                 <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
               </>
             }

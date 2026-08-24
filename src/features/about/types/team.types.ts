@@ -1,4 +1,4 @@
-export type TeamMemberRole = "lead" | "developer" | "qa" | "pm";
+export type TeamMemberRole = "lead" | "developer" | "qa" | "pm" | "consultant";
 
 export interface TeamMember {
   id: string;
@@ -33,5 +33,6 @@ export type TeamMemberIcon =
   | "terminal"
   | "database"
   | "briefcase"
+  | "user-cog"
   | "user-check"
   | "check-circle";

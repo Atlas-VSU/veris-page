@@ -5,8 +5,18 @@ import { TeamMemberCard } from "./TeamMemberCard";
 import { useTeamSection } from "../hooks/useTeamSection";
 
 export function TeamSection() {
-  const { year, setYear, years, loading, leads, developers, qaMembers, pm } =
-    useTeamSection();
+  const {
+    year,
+    setYear,
+    years,
+    loading,
+    leads,
+    developers,
+    qaMembers,
+    pm,
+    consultants,
+  } = useTeamSection();
+  useTeamSection();
 
   return (
     <section className="py-16 px-4 md:px-20 bg-background" id="team">
@@ -40,6 +50,24 @@ export function TeamSection() {
             ) : (
               <p className="text-center font-sans text-muted-foreground">
                 No leadership on record for {year}.
+              </p>
+            )}
+          </div>
+
+          {/* Consultants */}
+          <div>
+            <h3 className="font-serif text-xl text-primary mb-6 text-center">
+              Consultants
+            </h3>
+            {consultants.length > 0 ? (
+              <div className="flex flex-wrap justify-center gap-6">
+                {consultants.map((member) => (
+                  <TeamMemberCard key={member.id} member={member} size="lg" />
+                ))}
+              </div>
+            ) : (
+              <p className="text-center font-sans text-muted-foreground">
+                No consultants on record for {year}.
               </p>
             )}
           </div>
