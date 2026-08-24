@@ -32,7 +32,7 @@ export function BlobCard({
         >
           <path d={path} fill="currentColor" />
         </svg>
-        <div className="relative z-10 h-full flex flex-col justify-center px-19 py-12 text-primary-foreground">
+        <div className="relative z-10 h-full flex flex-col justify-center px-19 py-12 text-primary-foreground text-center">
           <h3 className="font-serif text-3xl font-semibold tracking-tight text-primary-foreground mb-3">
             {title}
           </h3>
