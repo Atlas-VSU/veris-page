@@ -55,22 +55,18 @@ export function TeamSection() {
           </div>
 
           {/* Consultants */}
-          <div>
-            <h3 className="font-serif text-xl text-primary mb-6 text-center">
-              Consultants
-            </h3>
-            {consultants.length > 0 ? (
+          {consultants.length > 0 && (
+            <div>
+              <h3 className="font-serif text-xl text-primary mb-6 text-center">
+                Consultants
+              </h3>
               <div className="flex flex-wrap justify-center gap-6">
                 {consultants.map((member) => (
                   <TeamMemberCard key={member.id} member={member} size="lg" />
                 ))}
               </div>
-            ) : (
-              <p className="text-center font-sans text-muted-foreground">
-                No consultants on record for {year}.
-              </p>
-            )}
-          </div>
+            </div>
+          )}
 
           {/* Leads */}
           <div>
