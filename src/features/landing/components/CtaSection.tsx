@@ -1,56 +1,47 @@
-"use client";
-
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { CtaSectionProps } from "../types/types";
+import styles from "./Home.module.css";
 
 export function CtaSection({
   showCta = true,
-  ctaTitle = "Ready to Unify your Organizational Operations?",
-  ctaSubtitle = "Reach out to our team to discover how VERIS replaces manual registration, attendance checking, and hours of tracking with one unified platform.",
-  ctaButtonText = "Contact Us",
+  ctaTitle = "What takes up your officers’ time?",
+  ctaSubtitle = "Tell us how your organization handles registration, attendance, or clearance. We’ll walk you through how VERIS can help.",
+  ctaButtonText = "Talk to the team",
   ctaHref = "/contact",
-  ctaMicrocopy = "",
+  ctaMicrocopy,
 }: CtaSectionProps) {
   if (!showCta) return null;
-
   return (
-    <div className="mt-16 animate-fade-in-up animation-delay-600">
-      <div
-        className="relative bg-card border border-border p-8 md:p-12 shadow-soft hover:shadow-float transition-all duration-300 overflow-hidden text-center max-w-4xl mx-auto flex flex-col items-center gap-6"
-        style={{ borderRadius: "2.5rem" }}
-      >
-        {/* Background ambient glow */}
-        <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-primary/10 rounded-full blur-2xl pointer-events-none" />
-        <div className="absolute -top-10 -left-10 w-40 h-40 bg-secondary/10 rounded-full blur-2xl pointer-events-none" />
-
-        <div className="space-y-3 max-w-2xl relative z-10">
-          <h3 className="font-serif text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-snug">
-            {ctaTitle}
-          </h3>
-          <p className="font-sans text-sm md:text-base text-muted-foreground leading-relaxed">
-            {ctaSubtitle}
-          </p>
-        </div>
-
-        <div className="flex flex-col items-center gap-3 relative z-10">
-          <a
-            href={ctaHref}
-            className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-primary text-primary-foreground font-sans font-medium normal-case text-sm md:text-base shadow-soft hover:shadow-float hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 group"
-          >
-            <span>{ctaButtonText}</span>
-            <ArrowRight className="w-4 h-4 md:w-5 md:h-5 transition-transform duration-200 group-hover:translate-x-1" />
-          </a>
-
-          {/* Risk-reversal microcopy — last objection-handling before the visitor leaves the page */}
-          {ctaMicrocopy && (
-            <p className="font-sans text-xs text-muted-foreground">
-              {ctaMicrocopy}
-            </p>
-          )}
-        </div>
+    <section className={styles.closing} data-reveal>
+      <div>
+        <h2>{ctaTitle}</h2>
+        <p>{ctaSubtitle}</p>
+        <a href={ctaHref} className={styles.action}>
+          {ctaButtonText} <ArrowUpRight size={18} />
+        </a>
+        {ctaMicrocopy && <p>{ctaMicrocopy}</p>}
       </div>
-    </div>
+      <svg viewBox="0 0 320 260" aria-hidden="true">
+        <path fill="var(--gold)" d="M27 104L146 17Q160 6 174 17L293 104V234H27Z" />
+        <g>
+          <rect x="55" y="40" width="210" height="155" rx="8" fill="var(--background)" />
+          <path
+            d="M84 77h76m-76 22h148m-148 22h118"
+            stroke="var(--accent)"
+            strokeWidth="7"
+            strokeLinecap="round"
+          />
+          <path fill="var(--red)" d="M221 89c-6-8-31-20-20-34q8-8 20 3q12-11 20-3c11 14-14 26-20 34Z" />
+        </g>
+        <path
+          fill="var(--secondary)"
+          d="M27 104L160 183L293 104V230Q293 240 283 240H37Q27 240 27 230Z"
+        />
+        <path
+          fill="var(--gold)"
+          d="M27 232L148 155Q160 148 172 155L293 232Q293 240 281 240H39Q27 240 27 232Z"
+        />
+      </svg>
+    </section>
   );
 }
-
-export default CtaSection;

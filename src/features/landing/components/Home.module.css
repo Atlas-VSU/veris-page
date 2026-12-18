@@ -1,0 +1,387 @@
+.home {
+  position: relative;
+  isolation: isolate;
+  --green: var(--primary);
+  --sage: #498368;
+  --red: #c65340;
+  --gold: #e9b661;
+  --blue: #486c99;
+  --sky: #81b2cb;
+  --clay: var(--accent);
+  font-family: var(--font-nunito), sans-serif;
+  overflow: clip;
+}
+.home :is(button,a) { cursor: pointer; scroll-margin-top: 112px; }
+.home :is(button,a):focus-visible { outline: 3px solid var(--foreground); outline-offset: 4px; }
+.home h2 {
+  font: 500 clamp(2rem, 3.8vw, 3.5rem)/1.1 var(--font-fraunces),serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(480px, 40vw, 660px);
+  padding-block: 64px;
+  max-width: 1900px;
+  margin-inline: auto;
+}
+.copy {
+  width: min(43vw, 644px);
+  text-align: left;
+}
+.copy h1 {
+  font-size: clamp(2.5rem, 5.2vw, 5rem);
+  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.copy h1 span {display:block;color: var(--primary)}
+.copy p, .intro p, .support > div:first-child p, .closing p {
+  font-size: clamp(1rem, 1.3vw, 1.1875rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+  margin-top: 20px;
+  max-width: 56ch;
+}
+.actions, .action, .actions a, .partners, .partners ul, .partners li {
+  display: flex;
+  align-items: center;
+}
+.actions {gap: 28px; margin-top: 28px}
+.action {
+  width: fit-content;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  background: var(--green);
+  color: var(--primary-foreground);
+  font-weight: 600;
+  gap: 12px;
+}
+.action:hover {background: var(--foreground)}
+.actions a, .read {gap: 8px; font-weight: 600; min-height: 44px; color: var(--green)}
+.actions a:hover, .read:hover {text-decoration: underline; text-underline-offset: 4px}
+.left, .right {
+  position: absolute;
+  width: 27%;
+  height: min(33vw, 520px);
+  top: 50%;
+  translate: 0 -50%;
+}
+.left {left: -1.5%}
+.right {right: -1.5%}
+.home :is(.left,.right) button {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  border-radius: 36%;
+}
+.home :is(.left,.right) button:active {cursor: grabbing; z-index: 1}
+.home :is(.left,.right) button:hover {z-index: 1}
+:is(.left,.right) svg {
+  width: 100%;
+  pointer-events: none;
+  translate: var(--pull, 0 0);
+  transition: rotate .32s ease-out, translate .32s ease-out;
+}
+:is(.left,.right) button:active svg { transition: none; }
+.turned svg {rotate: 100deg}
+.partners {
+  flex-direction: column;
+  gap: 28px;
+  margin: 16px auto 0;
+  padding: 36px 0;
+  width: min(92%, 72rem);
+  border-block: 1px solid var(--border);
+}
+.partners p {font-size: 1.125rem; font-weight:500; color:var(--green); text-align:center}
+.partners ul {justify-content:center;gap:clamp(40px,8vw,128px)}
+.partners li {width:clamp(64px,10vw,96px);flex-direction:column;gap:12px;font-size:.9375rem;font-weight:600}
+.folder svg {
+  width: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--green);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+}
+.section {width: min(92%,72rem); margin: clamp(72px,8vw,128px) auto}
+.intro {max-width: 780px; margin-bottom: 44px}
+.intro p {max-width: 64ch}
+.benefits {display:grid; grid-template-columns: 1fr 1fr; gap:40px 32px}
+.benefit {display:flex; gap:24px; align-items:center}
+.benefit h3 {line-height:1.16}
+.label {font-size: .9375rem; color: var(--green); font-weight: 600}
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36%;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+  border-radius: 24px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--primary) 13%, var(--background));
+  color: var(--primary);
+}
+.benefit:nth-child(2) .art, .benefit:nth-child(3) .art {
+  background: color-mix(in srgb, var(--secondary) 20%, var(--background));
+  color: var(--secondary);
+}
+.art::before, .art::after {
+  content: "";
+  position: absolute;
+  width: 84%;
+  height: 60%;
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  background: currentColor;
+  rotate: -12deg;
+}
+.art::after {
+  width: 18px;
+  height: 23px;
+  left: 80%; top: 80%;
+  rotate: 25deg;
+}
+.art div { position: relative; width: 66%; }
+.art svg { width:70%;height:auto;color: var(--foreground); fill: var(--background); rotate: -10deg; }
+.art svg + svg { width:52%;position: absolute; bottom: -10px; right: 0; rotate: 12deg; fill: var(--accent); }
+
+.support, .closing {
+  display: grid;
+  grid-template-columns: 4fr 5fr;
+  gap: 8%;
+  align-items:center;
+  margin-top: clamp(80px,10vw,152px);
+}
+.support > div:first-child p {max-width: 36ch}
+.folder {
+  position: relative;
+  background: var(--gold);
+  padding: 16px;
+  border-radius: 0 20px 20px 20px;
+}
+.folder::before {
+  content: "";
+  position:absolute;
+  width: 38%;
+  height: 24px;
+  bottom:100%;
+  left:0;
+  border-radius:16px 28px 0 0;
+  background: inherit;
+}
+.folder ol {
+  background: var(--card);
+  padding: 8px 28px;
+  border-radius: 8px;
+  box-shadow: 0 -5px var(--muted);
+}
+.folder li {display:flex;gap:16px;align-items:baseline;padding: 20px 0}
+.folder li + li {border-top:1px solid var(--border)}
+.folder h3 {font-size: 1.125rem;font-weight:600;margin-bottom:4px}
+.reader {display:grid; grid-template-columns: 32% 1fr; gap: 6%}
+.people {display:grid; align-content:start}
+.people button {
+  display:flex;
+  gap:16px;
+  padding:16px;
+  text-align:left;
+  align-items:center;
+  border-radius:16px;
+  font-weight:600;
+}
+.people small {display:block;font-size:.9375rem;font-weight:400}
+.people button:hover {background:var(--card)}
+.people button[aria-pressed=true] {background:var(--muted)}
+.portrait {
+  display:grid;
+  place-items:center;
+  position:relative;
+  color:var(--primary-foreground);
+  background: var(--green);
+  width:56px;
+  aspect-ratio:1;
+  flex-shrink:0;
+  overflow:hidden;
+  border-radius: 55% 45% 53% 47%;
+}
+.portrait img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.service {color:var(--green);font-weight:600;margin-bottom:20px}
+.quotes {display:grid}
+.quotes figure {grid-area:1 / 1}
+.quotes figure[aria-hidden=true] {visibility:hidden}
+.quotes blockquote {line-height:1.65}
+.quotes blockquote p + p {margin-top:16px}
+.quotes figcaption {
+  margin-top: 24px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.quotes figcaption::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 2px;
+  margin-bottom: 16px;
+  background: var(--secondary);
+}
+.quotes figcaption span {
+  display: block;
+  margin-top: 4px;
+  color: var(--green);
+  font-size: .9375rem;
+  font-weight: 400;
+}
+.read {margin-top:8px;font-size:1rem}
+.closing {
+  grid-template-columns: 3fr 2fr;
+  background:var(--green);
+  color:var(--background);
+  border-radius:32px;
+  padding:clamp(28px,5vw,80px);
+}
+.closing .action {margin-top:28px;background:var(--background);color:var(--foreground)}
+.closing .action:hover {background:var(--gold)}
+.closing .action:focus-visible {outline-color: var(--background)}
+.closing > svg {width:100%;rotate:9deg}
+@media(max-width: 1050px) {
+  .benefit {display:block}
+  .art {width:100%;aspect-ratio: 2.25; margin-bottom:20px}
+  .art div {width:30%}
+  .art::before {width:52%;height:76%}
+  .art::after {left:72%}
+  .reader {grid-template-columns: 36% 1fr;gap:4%}
+}
+@media(max-width: 840px) {
+  .copy {width:55vw}
+  .left,.right {width:26%;height:38vw}
+  .left {left:-6%}
+  .right {right:-6%}
+  .support,.closing,.reader {grid-template-columns: 1fr;gap:32px}
+  .support {gap:64px}
+  .people {display:flex;gap:8px}
+  .people button {padding:8px}
+  .people button > span:last-child {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .people button[aria-pressed=true] {outline:2px solid var(--green)}
+  .closing > svg {grid-row:1;width: min(56%,240px);justify-self:center}
+}
+@media(max-width: 680px) {
+  .stage {padding: 124px 0 112px}
+  .copy {width:88%;text-align:center}
+  .copy h1 {font-size:clamp(2.25rem,9.6vw,3.5rem)}
+  .actions {justify-content:center;gap:16px;flex-wrap:wrap}
+  .left,.right {width:100%;height:96px;translate:0;left:0}
+  .left {top:0}
+  .right {top:auto;bottom:0}
+  :is(.left,.right) button:nth-child(n+6) {display:none}
+  .home :is(.left,.right) button {
+    width:clamp(44px,14vw,76px) !important;
+    left:calc(10% + 20% * var(--i)) !important;
+    top:42% !important;
+  }
+  .home :is(.left,.right) button:nth-child(even) {top:65% !important}
+  .partners ul {width:100%;gap:8px;justify-content:space-evenly}
+  .partners li {gap:8px;font-size:.875rem}
+  .partners p {font-size:1rem}
+  .benefits {grid-template-columns:1fr}
+  .section {width:88%}
+  .folder {padding:12px}
+  .folder ol {padding:0 16px}
+  .people {justify-content:space-between}
+  .portrait {width:clamp(40px,12vw,56px)}
+  .reader {gap:16px}
+  .closing {border-radius:24px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .stage {animation:arrive .48s ease-out both}
+  :is(.left,.right) button {animation:float calc(7s + var(--i) * .52s) ease-in-out calc(var(--i) * -1.72s) infinite}
+  :is(.left,.right) button:nth-child(even) {animation-direction:reverse}
+  .right button {animation-delay:calc(-3s - var(--i) * 1.2s)}
+  :is(.left,.right) button:is(:active,:focus-visible) {animation-play-state: paused}
+  :is(.left,.right) button:hover svg {scale:1.04}
+  .entered li {--delay:0ms}
+  .entered li:nth-child(2) {--delay:140ms}
+  .entered li:nth-child(3) {--delay:280ms}
+  .entered li:nth-child(4) {--delay:420ms}
+  .partners.entered li {animation:arrive .48s ease-out var(--delay) backwards}
+  .entered .folder li svg path {animation:check .4s ease-out calc(var(--delay) + .24s) backwards}
+  .benefit.entered .art div {animation:arrive .48s ease-out backwards}
+  .entered .art svg + svg {animation:stamp .48s ease-out backwards}
+  .quotes figure[aria-hidden=false] {animation:slide .24s ease-out}
+  .people button {transition:background-color .24s ease-out}
+  .people button[aria-pressed=true] .portrait {animation:slide .24s ease-out}
+  .closing.entered > svg g {animation:letter .64s ease-out}
+  .closing > svg g, .action svg, .actions a svg, .art div {transition: transform .2s ease-out}
+  .closing:has(a:is(:hover,:focus-visible)) > svg g {transform:translateY(-24px)}
+  .actions a:hover svg, .action:hover svg {transform:translateX(4px)}
+  .benefit:hover .art div {transform:translateY(-4px)}
+}
+@media(prefers-reduced-motion:reduce) {
+  :is(.left,.right) svg {transition:none;translate:none}
+}
+@keyframes slide {from {opacity:.15;transform:translateX(20px)}}
+@keyframes arrive {from {opacity:.5;transform:translateY(8px)}}
+@keyframes float {
+  0%,100% {transform:translate(0,-4px) rotate(-3deg)}
+  35% {transform:translate(4px,6px) rotate(4deg)}
+  70% {transform:translate(-4px,-8px) rotate(1deg)}
+}
+@keyframes check {from {stroke-dasharray:48;stroke-dashoffset:48} to {stroke-dasharray:48;stroke-dashoffset:0}}
+@keyframes stamp {from {transform:translateY(-32px)} 70% {transform:translateY(4px)}}
+@keyframes letter {from {transform:translateY(72px)}}
+.background {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+}
+.background > div {position:sticky;top:0;height:100svh}
+.background svg {
+  position:absolute;
+  width:clamp(128px,19vw,344px);
+  fill:currentColor;
+  opacity:.105;
+  color:var(--sage);
+}
+.background svg:nth-child(1) {top:52%;left:-11%}
+.background svg:nth-child(2) {top:14%;right:-12%;color:var(--sky)}
+.background svg:nth-child(3) {top:78%;right:-6%;color:var(--gold)}
+.background svg:nth-child(4) {top:-6%;left:8%;color:var(--red);width:8vw}
+.background svg:nth-child(5) {top:42%;right:3%;color:var(--blue);width:5vw}
+.background svg:nth-child(6) {top:83%;left:13%;color:var(--gold);width:7vw}
+@media (max-width:680px) {
+  .background svg {opacity:.06}
+  .background svg:nth-child(1) {left:-24%}
+  .background svg:nth-child(2),.background svg:nth-child(3) {right:-22%}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .background svg {animation:drift 4.8s ease-in-out both}
+  .background svg:nth-child(even) {animation-direction:reverse}
+  @supports (animation-timeline: scroll()) {
+    .background > div {
+      animation: glide linear both;
+      animation-timeline:scroll(root);
+    }
+  }
+}
+@keyframes drift {
+  from {transform:translateY(5vh) rotate(-32deg) scale(.85)}
+  60% {transform:translateY(-4vh) rotate(12deg) scale(1.12)}
+  to {transform:translateY(0) rotate(24deg)}
+}
+@keyframes glide {
+  0% {translate:0 0}
+  33% {translate:3vw -16vh}
+  66% {translate:-3vw 12vh}
+  100% {translate:0 -12vh}
+}
