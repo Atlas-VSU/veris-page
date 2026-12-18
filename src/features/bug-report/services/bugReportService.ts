@@ -1,6 +1,8 @@
 import { BugReportInput, BugReportResult } from "../types";
 import { supabase } from "@/lib/supabase/config";
 
+export const BUG_REPORT_FAILURE_MESSAGE = "Could not submit your report. Please try again.";
+
 export async function submitGuestBugReport(
   input: BugReportInput
 ): Promise<BugReportResult> {
@@ -19,7 +21,7 @@ export async function submitGuestBugReport(
   if (error) {
     return {
       success: false,
-      message: `Failed to submit report: ${error.message}`,
+      message: BUG_REPORT_FAILURE_MESSAGE,
     };
   }
 
