@@ -16,29 +16,16 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import { Layer } from "@hugeicons/core-free-icons";
-import { NavLink } from "../types";
+import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
+import type { NavLink } from "../types";
 
-function IconRenderer({ icon, className }: { icon: any; className?: string }) {
-  if (!icon) return null;
+function isHugeicon(icon: NavLink["icon"]): icon is IconSvgElement {
+  return Array.isArray(icon);
+}
 
-  if (Array.isArray(icon)) {
-    return (
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className={className}
-      >
-        {icon.map(([elementTag, attributes], idx) => {
-          const Tag = elementTag as any;
-          const { key: nodeKey, ...restAttributes } = attributes;
-          return <Tag key={nodeKey || idx} {...restAttributes} />;
-        })}
-      </svg>
-    );
+function IconRenderer({ icon, className }: { icon: NavLink["icon"]; className?: string }) {
+  if (isHugeicon(icon)) {
+    return <HugeiconsIcon icon={icon} strokeWidth={1.5} className={className} />;
   }
 
   const Component = icon;

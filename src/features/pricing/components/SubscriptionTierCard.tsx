@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import type { SubscriptionTier, SubscriptionTierCardProps } from "../types";
+import type { SubscriptionTierCardProps } from "../types";
 
 export function SubscriptionTierCard({ tier }: SubscriptionTierCardProps) {
   const isPlus = tier.id === "plus";

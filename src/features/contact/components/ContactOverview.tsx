@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Sparkles, Clock, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { CONTACTS } from "../data";
 import { ContactCard } from "./ContactCard";
 
