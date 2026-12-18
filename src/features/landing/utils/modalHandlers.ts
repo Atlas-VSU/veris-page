@@ -11,17 +11,3 @@ export function createTierChangeHandler(
     if (value) update("tier", value);
   };
 }
-
-/**
- * Builds the Dialog's onOpenChange handler. Resets the form shortly after
- * close so it doesn't visibly clear while the close animation is still playing.
- */
-export function createOpenChangeHandler(
-  setOpen: (open: boolean) => void,
-  resetAfterClose: () => void,
-) {
-  return (next: boolean) => {
-    setOpen(next);
-    if (!next) resetAfterClose();
-  };
-}

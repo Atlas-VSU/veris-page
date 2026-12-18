@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Loader2, CheckCircle2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import { DialogArtwork, OrganicDialog } from "@/features/shared";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -13,7 +14,7 @@ import {
 } from "@/components/ui/select";
 import {
   Dialog,
-  DialogContent,
+  DialogClose,
   DialogHeader,
   DialogTitle,
   DialogDescription,
@@ -28,10 +29,7 @@ import {
 } from "@/components/ui/field";
 import { TIERS } from "../data/tiers";
 import { useSubscriptionForm } from "../hooks/useSubscriptionForm";
-import {
-  createTierChangeHandler,
-  createOpenChangeHandler,
-} from "../utils/modalHandlers";
+import { createTierChangeHandler } from "../utils/modalHandlers";
 import type { BookDemoModalProps } from "../types/subscription-form.types";
 import { getTierLabel } from "../utils/subscriptionUtils";
 
@@ -41,22 +39,25 @@ export function BookDemoModal({
   onSubmit,
 }: BookDemoModalProps) {
   const [open, setOpen] = useState(false);
-  const { form, errors, submitError, status, update, submit, resetAfterClose } =
+  const { form, errors, submitError, status, update, submit, reset } =
     useSubscriptionForm({ onSuccess: onSubmit });
 
-  const handleOpenChange = createOpenChangeHandler(setOpen, resetAfterClose);
   const handleTierChange = createTierChangeHandler(update);
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
+    <Dialog
+      open={open}
+      onOpenChange={(next) => {
+        if (next) reset();
+        setOpen(next);
+      }}
+      onOpenChangeComplete={(next) => { if (!next) reset(); }}
+    >
       <DialogTrigger className={triggerClassName}>{trigger}</DialogTrigger>
 
-      <DialogContent className="bg-card text-card-foreground border-border rounded-[1.75rem] sm:max-w-md">
+      <OrganicDialog artwork={<DialogArtwork confirmed={status === "submitted"} />}>
         {status === "submitted" ? (
-          <div className="flex flex-col items-center text-center gap-3 py-6">
-            <div className="w-14 h-14 rounded-full bg-success-muted flex items-center justify-center">
-              <CheckCircle2 className="w-7 h-7 text-success" />
-            </div>
+          <div className="flex flex-col items-center text-center gap-3 py-6" role="status">
             <DialogTitle className="font-serif text-xl text-foreground">
               Request received
             </DialogTitle>
@@ -67,19 +68,15 @@ export function BookDemoModal({
               </span>{" "}
               to schedule your demo.
             </DialogDescription>
-            <Button
-              variant="outline"
-              className="mt-2 rounded-xl border-border"
-              onClick={() => handleOpenChange(false)}
-            >
+            <DialogClose render={<Button className="mt-2 w-full rounded-full h-11" />}>
               Close
-            </Button>
+            </DialogClose>
           </div>
         ) : (
           <>
             <DialogHeader>
               <DialogTitle className="font-serif text-xl text-foreground">
-                Book a demo
+                Book a <span>demo</span>
               </DialogTitle>
               <DialogDescription className="font-sans text-muted-foreground">
                 Tell us about your organization and we&apos;ll set up a time to
@@ -93,6 +90,7 @@ export function BookDemoModal({
                   <FieldLabel htmlFor="orgName">Organization name</FieldLabel>
                   <Input
                     id="orgName"
+                    disabled={status === "submitting"}
                     placeholder="Enter your organization name"
                     value={form.orgName}
                     onChange={(e) => update("orgName", e.target.value)}
@@ -110,6 +108,7 @@ export function BookDemoModal({
                   <FieldLabel htmlFor="orgEmail">Organization/Personal email</FieldLabel>
                   <Input
                     id="orgEmail"
+                    disabled={status === "submitting"}
                     type="email"
                     placeholder="guess@example.com"
                     value={form.orgEmail}
@@ -132,6 +131,7 @@ export function BookDemoModal({
                   </FieldLabel>
                   <Input
                     id="requesterName"
+                    disabled={status === "submitting"}
                     placeholder="Your Name"
                     value={form.requesterName}
                     onChange={(e) => update("requesterName", e.target.value)}
@@ -151,6 +151,7 @@ export function BookDemoModal({
                   <FieldLabel htmlFor="studentId">Student ID</FieldLabel>
                   <Input
                     id="studentId"
+                    disabled={status === "submitting"}
                     placeholder="##-#-#####"
                     value={form.studentId}
                     onChange={(e) => update("studentId", e.target.value)}
@@ -168,7 +169,7 @@ export function BookDemoModal({
 
                 <Field>
                   <FieldLabel htmlFor="tier">Tier</FieldLabel>
-                  <Select value={form.tier} onValueChange={handleTierChange}>
+                  <Select value={form.tier} onValueChange={handleTierChange} disabled={status === "submitting"}>
                     <SelectTrigger
                       id="tier"
                       className="rounded-xl w-full bg-input border-border focus-visible:ring-ring"
@@ -189,18 +190,18 @@ export function BookDemoModal({
               </FieldGroup>
 
               {submitError && (
-                <p className="mt-4 text-sm text-destructive">{submitError}</p>
+                <p role="alert" className="mt-4 text-sm text-destructive">{submitError}</p>
               )}
 
               <DialogFooter className="mt-6">
                 <Button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="w-full rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground h-11"
+                  className="w-full rounded-full bg-primary hover:bg-primary/90 text-primary-foreground h-11"
                 >
                   {status === "submitting" ? (
                     <>
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      <Loader2 className="w-4 h-4 mr-2 motion-safe:animate-spin" />
                       Submitting...
                     </>
                   ) : (
@@ -211,7 +212,7 @@ export function BookDemoModal({
             </form>
           </>
         )}
-      </DialogContent>
+      </OrganicDialog>
     </Dialog>
   );
 }
