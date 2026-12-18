@@ -198,7 +198,7 @@ export function Navbar() {
             <DrawerContent
               className={
                 home
-                  ? "bg-card rounded-t-3xl px-6 pt-4 pb-8 max-h-[90dvh] overflow-y-auto"
+                  ? "bg-card rounded-t-3xl px-6 pt-4 pb-8 max-h-[90dvh] [&>[data-slot=drawer-content]]:overflow-y-auto"
                   : "bg-card border-t border-border px-6 pb-8 pt-2 rounded-t-[2.5rem] shadow-float max-h-[85vh]"
               }
             >
