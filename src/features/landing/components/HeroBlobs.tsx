@@ -51,12 +51,15 @@ const right: Cutout[] = [
 
 export function HeroBlobs({ side }: { side: "left" | "right" }) {
   const drag = useRef<{ id: number; x: number; y: number } | null>(null);
+  const dragged = useRef(false);
   function move(e: PointerEvent<HTMLButtonElement>) {
     const start = drag.current;
     if (!start || start.id !== e.pointerId) return;
     const x = e.clientX - start.x,
       y = e.clientY - start.y;
-    const ratio = Math.min(1, 52 / (Math.hypot(x, y) || 1));
+    const distance = Math.hypot(x, y);
+    if (distance >= 4) dragged.current = true;
+    const ratio = 52 / Math.max(52, distance);
     e.currentTarget.style.setProperty("--pull", `${x * ratio}px ${y * ratio}px`);
   }
   function release(button: HTMLButtonElement) {
@@ -83,15 +86,23 @@ export function HeroBlobs({ side }: { side: "left" | "right" }) {
           }
           onPointerDown={(e) => {
             if (!e.isPrimary || e.button !== 0) return;
+            dragged.current = false;
             drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
             e.currentTarget.setPointerCapture(e.pointerId);
           }}
           onPointerMove={move}
           onPointerCancel={(e) => release(e.currentTarget)}
           onLostPointerCapture={(e) => release(e.currentTarget)}
-          onClick={(e) => e.currentTarget.classList.toggle(styles.turned)}
+          onClick={(e) => {
+            // Pointer capture can dispatch a click after a drag. Keyboard clicks have zero detail.
+            if (e.detail && dragged.current) return;
+            e.currentTarget.classList.toggle(styles.turned);
+          }}
           onKeyDown={(e) => {
-            if (e.key === "Escape") release(e.currentTarget);
+            if (e.key === "Escape" && drag.current) {
+              dragged.current = true;
+              release(e.currentTarget);
+            }
             if (!e.key.startsWith("Arrow")) return;
             e.preventDefault();
             const buttons = Array.from(e.currentTarget.parentElement!.querySelectorAll("button")).filter(
