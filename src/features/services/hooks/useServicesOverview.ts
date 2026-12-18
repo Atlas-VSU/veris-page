@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { styleTemplates } from "../constants/mockData";
 import { supabase } from "@/lib/supabase/config";
 import { EcosystemItem } from "../types";
+import { serviceUrl, photoUrls } from "../utils/serviceUrls";
 
 export function useServicesOverview() {
   const [ecosystemData, setEcosystemData] = useState<EcosystemItem[]>([]);
@@ -54,7 +55,7 @@ export function useServicesOverview() {
           // Map database rows to our EcosystemCard format
           const formattedData = data.map((item, index) => {
             const template = styleTemplates[index % styleTemplates.length];
-            const firstPicture = item.pictures && Array.isArray(item.pictures) && item.pictures.length > 0 ? item.pictures[0] : null;
+            const firstPicture = photoUrls(item.pictures)[0] ?? null;
             
             return {
               title: item.title || "Untitled",
@@ -63,7 +64,7 @@ export function useServicesOverview() {
               hoverColorClass: template.hoverColorClass,
               modalDetails: {
                 fullDescription: item.description || "No description provided.",
-                link: item.link || "#",
+                link: serviceUrl(item.link),
                 photo: firstPicture
               }
             };

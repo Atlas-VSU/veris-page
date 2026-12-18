@@ -10,7 +10,8 @@ export function FeaturedPlatform() {
     isFeaturedModalOpen,
     setIsFeaturedModalOpen,
     currentSlideIndex,
-    setCurrentSlideIndex,
+    changeSlide,
+    removePhoto,
     featuredData,
   } = useFeaturedPlatform();
 
@@ -27,34 +28,29 @@ export function FeaturedPlatform() {
             title={featuredData.title}
             description={featuredData.description}
             link={featuredData.link}
+            hasPhotos={featuredData.photos.length > 0}
           />
 
           {/* Right Mockup (Slideshow covering the whole shape) */}
-          <FeaturedPlatformSlideshow
+          {featuredData.photos.length > 0 && <FeaturedPlatformSlideshow
             photos={featuredData.photos}
             currentSlideIndex={currentSlideIndex}
             onOpenModal={() => setIsFeaturedModalOpen(true)}
-          />
+            onPhotoError={removePhoto}
+          />}
         </div>
       </section>
 
       {/* Featured Platform Modal */}
-      <FeaturedPlatformModal
+      {featuredData.photos.length > 0 && <FeaturedPlatformModal
         isOpen={isFeaturedModalOpen}
         onClose={() => setIsFeaturedModalOpen(false)}
         photoUrl={featuredData.photos[currentSlideIndex]}
         hasMultiplePhotos={featuredData.photos.length > 1}
-        onNext={() =>
-          setCurrentSlideIndex(
-            (prev) => (prev + 1) % featuredData.photos.length,
-          )
-        }
-        onPrev={() =>
-          setCurrentSlideIndex((prev) =>
-            prev === 0 ? featuredData.photos.length - 1 : prev - 1,
-          )
-        }
-      />
+        onNext={() => changeSlide(1)}
+        onPrev={() => changeSlide(-1)}
+        onPhotoError={removePhoto}
+      />}
     </>
   );
 }
