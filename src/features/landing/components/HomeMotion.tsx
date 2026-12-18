@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { shapes } from "./HeroBlobs";
+import { cutoutPaths as shapes } from "@/features/shared";
 import styles from "./Home.module.css";
 
 export function HomeMotion({ children }: { children: ReactNode }) {

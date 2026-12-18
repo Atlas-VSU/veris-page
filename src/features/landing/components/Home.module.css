@@ -1,13 +1,7 @@
 .home {
   position: relative;
   isolation: isolate;
-  --green: var(--primary);
-  --sage: #498368;
-  --red: #c65340;
-  --gold: #e9b661;
-  --blue: #486c99;
-  --sky: #81b2cb;
-  --clay: var(--accent);
+  composes: palette from "../../shared/components/Artwork.module.css";
   font-family: var(--font-nunito), sans-serif;
   overflow: clip;
 }
@@ -83,16 +77,25 @@
   user-select: none;
   border-radius: 36%;
 }
-.home :is(.left,.right) button:active {cursor: grabbing; z-index: 1}
+.home :is(.left,.right) button[data-held] {cursor: grabbing; z-index: 3}
+.home :is(.left,.right) button[data-settling] {z-index: 2}
 .home :is(.left,.right) button:hover {z-index: 1}
-:is(.left,.right) svg {
+.paper {
+  display: block;
+  pointer-events: none;
+}
+.paper svg {
   width: 100%;
   pointer-events: none;
-  translate: var(--pull, 0 0);
-  transition: rotate .32s ease-out, translate .32s ease-out;
+  transition: rotate .32s ease-out;
 }
-:is(.left,.right) button:active svg { transition: none; }
-.turned svg {rotate: 100deg}
+.home :is(.left,.right) button[data-held] .paper {
+  filter: drop-shadow(3px 6px 5px rgb(44 44 36 / .23));
+}
+.home :is(.left,.right) button[data-settling] .paper {
+  animation: shadow-drop 490ms ease-out both;
+}
+.turned .paper svg {rotate: 100deg}
 .partners {
   flex-direction: column;
   gap: 28px;
@@ -117,8 +120,19 @@
 .intro {max-width: 780px; margin-bottom: 44px}
 .intro p {max-width: 64ch}
 .benefits {display:grid; grid-template-columns: 1fr 1fr; gap:40px 32px}
-.benefit {display:flex; gap:24px; align-items:center}
+.benefit {position:relative;display:flex;gap:24px;align-items:center;border-radius:24px}
 .benefit h3 {line-height:1.16}
+.benefitTitle {
+  font:inherit;
+  color:inherit;
+  text-align:left;
+  border:0;
+  background:transparent;
+  padding:0;
+}
+.benefitTitle::after {content:"";position:absolute;inset:0;border-radius:24px}
+.home .benefitTitle:focus-visible {outline:none}
+.home .benefitTitle:focus-visible::after {outline:3px solid var(--green);outline-offset:4px}
 .label {font-size: .9375rem; color: var(--green); font-weight: 600}
 .art {
   position: relative;
@@ -152,8 +166,9 @@
   rotate: 25deg;
 }
 .art div { position: relative; width: 66%; }
-.art svg { width:70%;height:auto;color: var(--foreground); fill: var(--background); rotate: -10deg; }
-.art svg + svg { width:52%;position: absolute; bottom: -10px; right: 0; rotate: 12deg; fill: var(--accent); }
+.art > div > svg { width:70%;height:auto;color: var(--foreground);fill:var(--background);rotate:-10deg; }
+.art > div > svg + svg { width:52%;position:absolute;bottom:-10px;right:0;rotate:12deg;fill:var(--accent); }
+.art[data-scene="shield-check"] > div > svg:first-child path {transform-box:view-box;transform-origin:center}
 
 .support, .closing {
   display: grid;
@@ -253,7 +268,29 @@
 .closing .action {margin-top:28px;background:var(--background);color:var(--foreground)}
 .closing .action:hover {background:var(--gold)}
 .closing .action:focus-visible {outline-color: var(--background)}
-.closing > svg {width:100%;rotate:9deg}
+.envelope {position:relative;width:100%}
+.envelopeArtwork {display:block;width:100%;overflow:visible;rotate:9deg}
+.letterPaper {transform-box:fill-box;transform-origin:center}
+.home .letterHandle {
+  display:block;
+  width:100%;
+  height:100%;
+  appearance:none;
+  border:0;
+  padding:0;
+  background:transparent;
+  border-radius:8px;
+  cursor:grab;
+  touch-action:pinch-zoom;
+  user-select:none;
+}
+.home .letterHandle:focus-visible {
+  outline:3px solid var(--green);
+  outline-offset:-5px;
+}
+.home .envelope[data-held] .letterHandle {cursor:grabbing}
+.envelope[data-held] .letterPaper {filter:drop-shadow(3px 5px 4px rgb(44 44 36 / .2))}
+.envelope > [data-spark] {top:37%}
 @media(max-width: 1050px) {
   .benefit {display:block}
   .art {width:100%;aspect-ratio: 2.25; margin-bottom:20px}
@@ -273,7 +310,7 @@
   .people button {padding:8px}
   .people button > span:last-child {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   .people button[aria-pressed=true] {outline:2px solid var(--green)}
-  .closing > svg {grid-row:1;width: min(56%,240px);justify-self:center}
+  .closing > .envelope {grid-row:1;width: min(56%,240px);justify-self:center}
 }
 @media(max-width: 680px) {
   .stage {padding: 124px 0 112px}
@@ -307,8 +344,8 @@
   :is(.left,.right) button {animation:float calc(7s + var(--i) * .52s) ease-in-out calc(var(--i) * -1.72s) infinite}
   :is(.left,.right) button:nth-child(even) {animation-direction:reverse}
   .right button {animation-delay:calc(-3s - var(--i) * 1.2s)}
-  :is(.left,.right) button:is(:active,:focus-visible) {animation-play-state: paused}
-  :is(.left,.right) button:hover svg {scale:1.04}
+  :is(.left,.right) button:is([data-held],[data-settling],:focus-visible) {animation-play-state: paused}
+  :is(.left,.right) button:not([data-held],[data-settling]):hover .paper svg {scale:1.04}
   .entered li {--delay:0ms}
   .entered li:nth-child(2) {--delay:140ms}
   .entered li:nth-child(3) {--delay:280ms}
@@ -316,18 +353,20 @@
   .partners.entered li {animation:arrive .48s ease-out var(--delay) backwards}
   .entered .folder li svg path {animation:check .4s ease-out calc(var(--delay) + .24s) backwards}
   .benefit.entered .art div {animation:arrive .48s ease-out backwards}
-  .entered .art svg + svg {animation:stamp .48s ease-out backwards}
+  .entered .art > div > svg + svg {animation:stamp .48s ease-out backwards}
   .quotes figure[aria-hidden=false] {animation:slide .24s ease-out}
   .people button {transition:background-color .24s ease-out}
   .people button[aria-pressed=true] .portrait {animation:slide .24s ease-out}
-  .closing.entered > svg g {animation:letter .64s ease-out}
-  .closing > svg g, .action svg, .actions a svg, .art div {transition: transform .2s ease-out}
-  .closing:has(a:is(:hover,:focus-visible)) > svg g {transform:translateY(-24px)}
+  .closing.entered .letterHover {animation:letter .64s ease-out}
+  .letterHover, .action svg, .actions a svg, .art div {transition: transform .2s ease-out}
+  .closing:has(a:is(:hover,:focus-visible)) .letterHover {transform:translateY(-24px)}
   .actions a:hover svg, .action:hover svg {transform:translateX(4px)}
   .benefit:hover .art div {transform:translateY(-4px)}
 }
 @media(prefers-reduced-motion:reduce) {
-  :is(.left,.right) svg {transition:none;translate:none}
+  .paper svg {transition:none}
+  .home :is(.left,.right) button[data-settling] .paper {animation:none}
+  .benefit .art[data-active] {background:color-mix(in srgb, currentColor 30%, var(--background))}
 }
 @keyframes slide {from {opacity:.15;transform:translateX(20px)}}
 @keyframes arrive {from {opacity:.5;transform:translateY(8px)}}
@@ -338,7 +377,7 @@
 }
 @keyframes check {from {stroke-dasharray:48;stroke-dashoffset:48} to {stroke-dasharray:48;stroke-dashoffset:0}}
 @keyframes stamp {from {transform:translateY(-32px)} 70% {transform:translateY(4px)}}
-@keyframes letter {from {transform:translateY(72px)}}
+@keyframes letter {from {transform:translateY(24px)}}
 .background {
   position:absolute;
   inset:0;
@@ -353,19 +392,19 @@
   opacity:.105;
   color:var(--sage);
 }
-.background svg:nth-child(1) {top:52%;left:-11%}
-.background svg:nth-child(2) {top:14%;right:-12%;color:var(--sky)}
-.background svg:nth-child(3) {top:78%;right:-6%;color:var(--gold)}
-.background svg:nth-child(4) {top:-6%;left:8%;color:var(--red);width:8vw}
-.background svg:nth-child(5) {top:42%;right:3%;color:var(--blue);width:5vw}
-.background svg:nth-child(6) {top:83%;left:13%;color:var(--gold);width:7vw}
+.background svg:nth-child(1) {top:52%;left:-11%;--x:10px;--y:24px;--angle:5deg;--duration:32s;--delay:-11s}
+.background svg:nth-child(2) {top:14%;right:-12%;color:var(--sky);--x:18px;--y:20px;--angle:4deg;--duration:27s;--delay:-5s}
+.background svg:nth-child(3) {top:78%;right:-6%;color:var(--gold);--x:12px;--y:16px;--angle:5deg;--duration:23s;--delay:-17s}
+.background svg:nth-child(4) {top:-6%;left:8%;color:var(--red);width:8vw;--x:8px;--y:12px;--angle:8deg;--duration:19s;--delay:-8s}
+.background svg:nth-child(5) {top:42%;right:3%;color:var(--blue);width:5vw;--x:6px;--y:8px;--angle:7deg;--duration:17s;--delay:-2s}
+.background svg:nth-child(6) {top:83%;left:13%;color:var(--gold);width:7vw;--x:10px;--y:14px;--angle:9deg;--duration:21s;--delay:-13s}
 @media (max-width:680px) {
-  .background svg {opacity:.06}
+  .background svg {opacity:.06;--travel:.5}
   .background svg:nth-child(1) {left:-24%}
   .background svg:nth-child(2),.background svg:nth-child(3) {right:-22%}
 }
 @media (prefers-reduced-motion:no-preference) {
-  .background svg {animation:drift 4.8s ease-in-out both}
+  .background svg {animation:drift var(--duration) ease-in-out var(--delay) infinite}
   .background svg:nth-child(even) {animation-direction:reverse}
   @supports (animation-timeline: scroll()) {
     .background > div {
@@ -373,11 +412,20 @@
       animation-timeline:scroll(root);
     }
   }
+  :global(body):has(:global([data-veris-dialog][data-open])) .home :is(.left,.right) button,
+  :global(body):has(:global([data-veris-dialog][data-open])) .home .background svg {
+    animation-play-state: paused;
+  }
 }
 @keyframes drift {
-  from {transform:translateY(5vh) rotate(-32deg) scale(.85)}
-  60% {transform:translateY(-4vh) rotate(12deg) scale(1.12)}
-  to {transform:translateY(0) rotate(24deg)}
+  0%,100% {transform:translate(0, 0) rotate(0)}
+  25% {transform:translate(calc(var(--x) * var(--travel, 1) * .5), calc(var(--y) * var(--travel, 1) * -.5)) rotate(var(--angle))}
+  50% {transform:translate(calc(var(--x) * var(--travel, 1) * -.5), calc(var(--y) * var(--travel, 1) * -.5)) rotate(0)}
+  75% {transform:translate(calc(var(--x) * var(--travel, 1) * -.5), calc(var(--y) * var(--travel, 1) * .5)) rotate(calc(var(--angle) * -1))}
+}
+@keyframes shadow-drop {
+  from {filter:drop-shadow(3px 6px 5px rgb(44 44 36 / .23))}
+  to {filter:drop-shadow(0 0 0 transparent)}
 }
 @keyframes glide {
   0% {translate:0 0}
