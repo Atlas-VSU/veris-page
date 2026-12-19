@@ -27,7 +27,6 @@ export interface EcosystemItem {
   organicShapeClass: string;
   hoverColorClass: string;
   modalDetails: {
-    fullDescription: string;
     link?: string;
     photo: string | null;
   };

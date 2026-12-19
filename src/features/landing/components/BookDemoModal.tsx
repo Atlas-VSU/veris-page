@@ -2,31 +2,28 @@
 
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
-import { DialogArtwork, OrganicDialog } from "@/features/shared";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
+  Button,
+  Dialog,
+  DialogArtwork,
+  DialogClose,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  Input,
+  OrganicDialog,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import {
-  Dialog,
-  DialogClose,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import {
-  Field,
-  FieldGroup,
-  FieldLabel,
-  FieldError,
-} from "@/components/ui/field";
+} from "@/features/shared";
 import { TIERS } from "../data/tiers";
 import { useSubscriptionForm } from "../hooks/useSubscriptionForm";
 import { createTierChangeHandler } from "../utils/modalHandlers";
@@ -215,5 +212,3 @@ export function BookDemoModal({
     </Dialog>
   );
 }
-
-export default BookDemoModal;

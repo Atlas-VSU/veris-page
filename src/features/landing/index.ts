@@ -12,7 +12,7 @@ export {
 export {
   submitSubscriptionRequest,
   SubscriptionServiceError,
-} from "./service/subscriptionService";
+} from "./services/subscriptionService";
 export { TIERS, EMPTY_SUBSCRIPTION_FORM } from "./data/tiers";
 export type {
   Tier,

@@ -1,67 +1,57 @@
-import type { DevServiceFeatureItem, KeyBenefitItem } from './types/types';
-import type { Testimonial } from './types/types';
-
+import type { DevServiceFeatureItem, KeyBenefitItem, Testimonial } from "../types/types";
 
 // DATA FOR KEY BENEFITS SECTION
 export const DEFAULT_BENEFITS: KeyBenefitItem[] = [
   {
-    id: 'benefit-1',
-    title: 'Friction-Free Onboarding',
-    description: 'Self-registration eliminates long queues and manual encoding bottlenecks during peak enrollment.',
-    badge: 'For Students',
-    highlight: 'Zero manual encoding queues',
-    iconName: 'user-check',
+    id: "benefit-1",
+    title: "Sign up on your own",
+    description: "Students register themselves, so officers can skip manual entry and keep enrollment lines moving.",
+    badge: "For students",
+    iconName: "user-check",
   },
   {
-    id: 'benefit-2',
-    title: 'Real-Time Clearance Status',
-    description: 'Complete dashboard visibility into unpaid fees, fines, and requirements with zero guesswork.',
-    badge: 'Students & Officers',
-    highlight: 'Instant status transparency',
-    iconName: 'shield-check',
+    id: "benefit-2",
+    title: "Check what’s still due",
+    description: "Students and officers can see outstanding fees, fines, and clearance requirements as they change.",
+    badge: "Students and officers",
+    iconName: "shield-check",
   },
   {
-    id: 'benefit-3',
-    title: 'Automated Admin Workflows',
-    description: 'Automated fee calculation and payment checks free officers to focus on actual programs and events.',
-    badge: 'For Officers',
-    highlight: 'Saves 10+ hours weekly',
-    iconName: 'zap',
+    id: "benefit-3",
+    title: "Spend less time checking payments",
+    description: "VERIS calculates fees and checks payments automatically, leaving officers more time to plan events.",
+    badge: "For officers",
+    iconName: "zap",
   },
   {
-    id: 'benefit-4',
-    title: 'One Unified Campus Experience',
-    description: 'A single, trusted platform students interact with across every campus organization from year 1 to graduation.',
-    badge: 'University-Wide',
-    highlight: '4-year process continuity',
-    iconName: 'sparkles',
+    id: "benefit-4",
+    title: "Keep one system through graduation",
+    description: "Students use the same platform across campus organizations from their first year through graduation.",
+    badge: "Campus-wide",
+    iconName: "sparkles",
   },
 ];
 
 export const DEFAULT_TRUST_FEATURES: DevServiceFeatureItem[] = [
   {
-    id: 'trust-1',
-    title: 'Dedicated Team',
-    description: 'Built by students who understand actual student workflows.',
-    iconName: 'code',
+    id: "trust-1",
+    title: "Built by students",
+    description: "The developers are students who know what registration and clearance look like on campus.",
   },
   {
-    id: 'trust-2',
-    title: 'Continuous Upgrades',
-    description: 'Includes annual fixes, updates, and backend scaling.',
-    iconName: 'refresh',
+    id: "trust-2",
+    title: "Annual updates",
+    description: "Each year, the team fixes issues, updates the platform, and expands capacity as usage grows.",
   },
   {
-    id: 'trust-3',
-    title: 'Responsive Context Support',
-    description: 'Quick issue resolution directly from the core developers.',
-    iconName: 'headphones',
+    id: "trust-3",
+    title: "Direct support",
+    description: "When something goes wrong, you can reach the developers who built the system for a quick response.",
   },
   {
-    id: 'trust-4',
-    title: 'Institutional Continuity',
-    description: 'New officers can keep using VERIS from one semester to the next.',
-    iconName: 'building',
+    id: "trust-4",
+    title: "Officer transitions",
+    description: "New officers can keep using VERIS from one semester to the next.",
   },
 ];
 
@@ -79,8 +69,6 @@ export const defaultTestimonials: Testimonial[] = [
 
       It has been fulfilling to see the platform develop from an idea into something that can genuinely support student governance. I believe there's still so much potential for expansion of the system with the drive and passion the team has for their work. I look forward to seeing USSC Connect and the entire team behind it continue to grow and become an even more integral part of student services at VSU.`,
     avatarPicture: `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/testimonials/Kleenie-Elumene-Yuzon.jpg`,
-    blobShape: "blob-shape-1",
-    accent: "primary",
     featured: true,
   },
   {
@@ -91,8 +79,6 @@ export const defaultTestimonials: Testimonial[] = [
     message: `Thank you for bringing to life the dreams we once had for the council. You have helped us make the system more organized and systematic—from long queues to a smoother and more efficient process.
       I am truly grateful for the God-given talent you all have and for the way you have used it in service of the Viscan community. Thank you for the time, effort, and heart you have given to the council. Your contribution has made a difference, and I hope you know how much your service is appreciated.`,
     avatarPicture: `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/testimonials/Kyle-Ambid.jpeg`,
-    blobShape: "blob-shape-2",
-    accent: "primary",
   },
   {
     firstName: "Crystel Jane",
@@ -103,8 +89,6 @@ export const defaultTestimonials: Testimonial[] = [
       `In my experience, signing clearances and collecting payments was easy, the lines moved quickly, allowing us to assist many students daily. And accessing pending payments and clearing them in the system was seamless, as it required just a few clicks instead of manually updating multiple spreadsheet cells. 
       And because fines were also logged automatically from faculty attendance checks at events, students rarely questioned the accuracy of how their fines came to be. Overall, it made the entire process much smoother, more reliable, and hassle-free for the council and also the students.`,
     avatarPicture: `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/testimonials/Crystel-Jane-Gadil.jpg`,
-    blobShape: "blob-shape-3",
-    accent: "secondary",
   },
   {
     firstName: "Reniel",
@@ -113,14 +97,6 @@ export const defaultTestimonials: Testimonial[] = [
     service: "USSC Connect",
     message: `USSC Connect reflects VSU’s commitment to innovation by making student services more accessible, efficient, and transparent. As a student-centered initiative, it simplifies processes—from recording attendance to managing transactions—while making it easier for both students and student officers to access, manage, and deliver services. More than a digital system, it brings innovation closer to every Viscan.`,
     avatarPicture: `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/testimonials/Reniel-Emberso.jpeg`,
-    blobShape: "blob-shape-1",
-    accent: "secondary",
   }
 
 ];
-
-export const BlobRadius: Record<Testimonial["blobShape"], string> = {
-  "blob-shape-1": "60% 40% 30% 70% / 60% 30% 70% 40%",
-  "blob-shape-2": "50% 50% 30% 70% / 50% 60% 40% 50%",
-  "blob-shape-3": "40% 60% 70% 30% / 40% 50% 50% 60%",
-};

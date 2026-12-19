@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { TestimonialsProps } from "../types/types";
 import { CtaSection } from "./CtaSection";
-import { defaultTestimonials } from "../data";
-import { getFullName, getInitials, partitionTestimonials } from "../helperFunction/testimonial";
+import { defaultTestimonials } from "../data/landing";
+import { getFullName, getInitials, partitionTestimonials } from "../utils/testimonial";
 import styles from "./Home.module.css";
 
 export function Testimonials({
@@ -171,5 +171,3 @@ export function Testimonials({
     </div>
   );
 }
-
-export default Testimonials;

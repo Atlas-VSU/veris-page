@@ -3,9 +3,10 @@ import {
   AccordionItem,
   AccordionTrigger,
   AccordionContent,
-} from "@/components/ui/accordion";
-import { CardArtwork, HELPDESK_URL } from "@/features/shared";
-import type { FAQItem } from "../services/faqService";
+  CardArtwork,
+  HELPDESK_URL,
+} from "@/features/shared";
+import type { FAQItem } from "../types/faq.types";
 
 // Only replace the old form instructions until the published answer changes.
 const oldReportAnswer =

@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { styleTemplates } from "../constants/mockData";
 import { serviceDescription } from "../utils/serviceDescription";
-import { supabase } from "@/lib/supabase/config";
+import { fetchEcosystemCards } from "../services/verisSystemsService";
 import { EcosystemItem } from "../types";
 import { serviceUrl, photoUrls } from "../utils/serviceUrls";
 
@@ -40,11 +40,7 @@ export function useServicesOverview() {
         setIsLoading(true);
         
         // Fetch Ecosystem Cards (non-featured items)
-        const { data, error } = await supabase
-          .from('veris_systems')
-          .select('title, link, pictures, description')
-          .eq('is_feature', false)
-          .order('created_at', { ascending: false });
+        const { data, error } = await fetchEcosystemCards();
 
         if (error) {
           console.warn("Could not fetch from Supabase:", error);
@@ -65,7 +61,6 @@ export function useServicesOverview() {
               organicShapeClass: template.organicShapeClass,
               hoverColorClass: template.hoverColorClass,
               modalDetails: {
-                fullDescription: description,
                 link: serviceUrl(item.link),
                 photo: firstPicture
               }

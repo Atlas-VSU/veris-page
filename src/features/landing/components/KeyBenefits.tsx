@@ -15,7 +15,7 @@ import styles from "./Home.module.css";
 import { createReleaseBurst } from "@/features/shared";
 
 import type { KeyBenefitItem, KeyBenefitsProps } from "../types/types";
-import { DEFAULT_BENEFITS, DEFAULT_TRUST_FEATURES } from "../data/data";
+import { DEFAULT_BENEFITS, DEFAULT_TRUST_FEATURES } from "../data/landing";
 
 const scenes = {
   "user-check": [BookOpen, IdCard],
@@ -214,5 +214,3 @@ export const KeyBenefits: React.FC<KeyBenefitsProps> = ({
     </section>
   );
 };
-
-export default KeyBenefits;

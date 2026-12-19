@@ -1,4 +1,4 @@
-import type { ContactEntry } from "./types";
+import type { ContactEntry } from "../types";
 
 export const CONTACTS: ContactEntry[] = [
   {

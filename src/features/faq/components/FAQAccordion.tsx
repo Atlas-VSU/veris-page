@@ -1,4 +1,4 @@
-import type { FAQItem } from "../services/faqService";
+import type { FAQItem } from "../types/faq.types";
 import { FAQHeader } from "./FAQHeader";
 import { FAQFooter } from "./FAQFooter";
 import { FAQCategoryGroup } from "./FAQCategoryGroup";

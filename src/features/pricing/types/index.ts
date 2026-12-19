@@ -7,11 +7,9 @@ export interface SubscriptionTier {
     minimumNote: string;
     minStudents: number;
     floorPrice: number;
-    perStudentRate: number;
     subtitle?: string;
     features: string[];
     orgLimit: string;
-    organicClass: string;
 }
 
 export interface SubscriptionTierCardProps {

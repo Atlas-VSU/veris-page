@@ -20,6 +20,8 @@ export function ServicesOverview() {
     handleNextPage,
     handlePageClick,
   } = useServicesOverview();
+  const prevDisabled = currentPage <= 1;
+  const nextDisabled = currentPage >= totalPages;
 
   return (
     <div className="w-full pb-16 md:pb-24">
@@ -53,7 +55,7 @@ export function ServicesOverview() {
                   organicShapeClass={item.organicShapeClass}
                   hoverColorClass={item.hoverColorClass}
                   modalDetails={{
-                    fullDescription: item.modalDetails.fullDescription,
+                    fullDescription: item.description,
                     link: item.modalDetails.link,
                     imageNode: photo && !failedPhotos.has(photo) ? (
                       <ServiceImage
@@ -83,9 +85,9 @@ export function ServicesOverview() {
             <button
               type="button" aria-label="Previous ecosystem page"
               onClick={handlePrevPage}
-              disabled={isLoading || currentPage <= 1}
+              disabled={prevDisabled}
               className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
-                isLoading || currentPage <= 1
+                prevDisabled
                   ? "opacity-50 cursor-not-allowed text-muted-foreground bg-muted/50"
                   : "hover:bg-accent text-muted-foreground hover:text-accent-foreground bg-muted"
               }`}
@@ -93,7 +95,7 @@ export function ServicesOverview() {
               <ChevronLeft className="w-5 h-5" />
             </button>
 
-            {Array.from({ length: Math.max(1, totalPages) }).map((_, index) => {
+            {Array.from({ length: totalPages }).map((_, index) => {
               const pageNum = index + 1;
               const isActive = currentPage === pageNum;
               return (
@@ -115,11 +117,9 @@ export function ServicesOverview() {
             <button
               type="button" aria-label="Next ecosystem page"
               onClick={handleNextPage}
-              disabled={
-                isLoading || totalPages <= 1 || currentPage >= totalPages
-              }
+              disabled={nextDisabled}
               className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
-                isLoading || totalPages <= 1 || currentPage >= totalPages
+                nextDisabled
                   ? "opacity-50 cursor-not-allowed text-muted-foreground bg-muted/50"
                   : "hover:bg-accent text-muted-foreground hover:text-accent-foreground bg-muted"
               }`}

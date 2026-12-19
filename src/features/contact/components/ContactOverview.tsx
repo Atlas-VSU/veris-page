@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CompactIntro } from "@/features/shared";
-import { CONTACTS } from "../data";
+import { CONTACTS } from "../data/contacts";
 import { ContactCard } from "./ContactCard";
 
 export function ContactOverview() {

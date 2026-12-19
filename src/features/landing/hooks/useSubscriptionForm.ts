@@ -5,7 +5,7 @@ import { validateSubscriptionForm } from "../utils/subscriptionUtils";
 import {
   submitSubscriptionRequest,
   SubscriptionServiceError,
-} from "../service/subscriptionService";
+} from "../services/subscriptionService";
 import type {
   SubscriptionFormErrors,
   SubscriptionFormValues,
