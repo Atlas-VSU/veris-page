@@ -1,6 +1,6 @@
 # VERIS Campus Marketing & Informational Site
 
-The official campus-wide marketing and informational web application for **VERIS**, showcasing its core software ecosystem: **CORAL**, **USSC Connect**, **VERIS Student Portal**, and the **E-Passport** campus tour platform. Includes guest bug reporting via email/Firebase.
+The official campus-wide marketing and informational web application for **VERIS**, showcasing its core software ecosystem: **CORAL**, **USSC Connect**, **VERIS Student Portal**, and the **E-Passport** campus tour platform. The navigation and footer link directly to the VERIS helpdesk for problem reports.
 
 ---
 
@@ -9,7 +9,7 @@ The official campus-wide marketing and informational web application for **VERIS
 - **Framework**: Next.js 16 (App Router), TypeScript
 - **Styling**: Tailwind CSS
 - **Icons**: Lucide React
-- **Backend / Services**: Supabase (Guest Bug Report submission & dynamic site content)
+- **Backend / Services**: Supabase (dynamic site content)
 - **Architecture**: Feature-Based Architecture (`src/features/`)
 
 ---
@@ -20,7 +20,6 @@ The official campus-wide marketing and informational web application for **VERIS
 src/
 ├── app/                        # Next.js App Router (Routes & Layouts)
 │   ├── about/                  # About VERIS route
-│   ├── bug-report/             # Guest Bug Report route
 │   ├── contact/                # Contact route
 │   ├── faq/                    # Frequently Asked Questions route
 │   ├── pricing/                # Subscription Tiers & Pricing route
@@ -36,27 +35,17 @@ src/
 │   ├── about/                  # Mission, Vision, Team Profiles, Press Mentions
 │   ├── faq/                    # General, Billing, Tech, Account, Security FAQ
 │   ├── contact/                # Contact Form, Department Info, Map Embed
-│   ├── bug-report/             # Guest Bug Reporting (Email / Firebase)
 │   ├── legal/                  # Terms of Service & Privacy Policy
 │   └── shared/                 # Shared UI (Navbar, Footer, Button, Input, Card)
 └── lib/                        # Core Infrastructure & Services
-    └── firebase/               # Firebase SDK client initialization & Firestore services
+    └── supabase/               # Supabase client initialization & helpers
 ```
 
 ---
 
-## Data Model (Firebase / Guest Bug Report)
+## Helpdesk
 
-- **`bug_reports` collection**:
-  - `id`: unique submission identifier
-  - `guest_email`: guest contact email
-  - `subject`: brief summary of the issue
-  - `description`: detailed bug description
-  - `category`: `general` | `technical` | `ui_ux` | `billing`
-  - `status`: `pending` | `in_review` | `resolved`
-  - `created_at`: timestamp of submission
-
-*Note: Guest bug reports operate without account creation for friction-free communication.*
+The Navbar and Footer share the helpdesk URL from `src/features/shared/constants.ts`: [VERIS Helpdesk](https://veris-helpdesk.fc-ssc.online/).
 
 ---
 
@@ -110,10 +99,8 @@ Contributors can claim tasks from the checklist below:
 - [ ] Email Address
 - [ ] Google Maps Embed
 
-### 7. Guest Bug Reporting
-- [ ] Guest Bug Report Form (No login required)
-- [ ] Email & Firebase Firestore Sync
-- [ ] Submission Confirmation Feedback
+### 7. Helpdesk
+- [x] Direct helpdesk links in the navigation and footer
 
 ### 8. Legal Pages
 - [ ] **Terms of Service**: Introduction, User Responsibilities, Account Terms, Payment Terms, Cancellation Policy, Modifications, Copyright, General Conditions, Limitation of Liability, Governing Law, Contact Info.
@@ -138,7 +125,7 @@ Contributors can claim tasks from the checklist below:
    ```bash
    cp .env.example .env.local
    ```
-   Fill in your Firebase project credentials in `.env.local` if testing guest bug report Firestore integration.
+   Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in `.env.local` to connect to Supabase.
 
 3. **Run the Development Server**:
    ```bash
