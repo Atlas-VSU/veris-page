@@ -8,7 +8,6 @@
   --clay: var(--accent);
 }
 .spark {
-  composes: palette;
   position: absolute;
   width: clamp(18px, 3vw, 30px);
   top: 50%;

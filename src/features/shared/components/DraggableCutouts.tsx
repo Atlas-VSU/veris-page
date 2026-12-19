@@ -139,7 +139,8 @@ export function DraggableCutouts({ side, compact = false }: { side: "left" | "ri
     });
 
     const running = [animation];
-    if (rebound && distance > 24) {
+    const burstThreshold = compact ? 14 : 24;
+    if (rebound && distance > burstThreshold) {
       const direction = Math.atan2(-uy, -ux);
       running.push(...createReleaseBurst(button, direction, button.offsetWidth));
     }
@@ -149,7 +150,7 @@ export function DraggableCutouts({ side, compact = false }: { side: "left" | "ri
       animations.current.delete(button);
       delete button.dataset.settling;
     };
-  }, []);
+  }, [compact]);
 
   useEffect(() => {
     const running = animations.current;

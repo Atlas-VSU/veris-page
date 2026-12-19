@@ -1,7 +1,6 @@
 .home {
   position: relative;
   isolation: isolate;
-  composes: palette from "../../shared/components/Artwork.module.css";
   font-family: var(--font-nunito), sans-serif;
   overflow: clip;
 }

@@ -2,9 +2,10 @@
 
 import type { ComponentProps, ReactNode } from "react";
 import { X } from "lucide-react";
-import { DialogClose, DialogContent } from "@/components/ui/dialog";
+import { DialogClose, DialogContent } from "./ui/dialog";
 import { cutoutPaths } from "./cutoutPaths";
 import styles from "./OrganicDialog.module.css";
+import paletteStyles from "./Artwork.module.css";
 
 type OrganicDialogProps = Pick<ComponentProps<typeof DialogContent>, "initialFocus" | "finalFocus" | "onKeyDown"> & {
   layout?: "standard" | "wide" | "media";
@@ -26,7 +27,7 @@ export function OrganicDialog({
       unstyled
       showCloseButton={false}
       overlayClassName={styles.backdrop}
-      className={styles.panel}
+      className={`${styles.panel} ${paletteStyles.palette}`}
       data-veris-dialog=""
       data-layout={layout}
     >

@@ -1,5 +1,4 @@
 .page {
-  composes: palette from "./Artwork.module.css";
   position: relative;
   isolation: isolate;
   overflow: clip;

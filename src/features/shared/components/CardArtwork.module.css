@@ -1,11 +1,10 @@
 .artwork {
-  composes: palette from "./Artwork.module.css";
   position: absolute;
   top: 0;
   right: 0;
   width: 144px;
   height: 66px;
-  overflow: hidden;
+  overflow: visible;
   pointer-events: none;
   z-index: -1;
 }
