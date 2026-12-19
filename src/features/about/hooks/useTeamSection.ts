@@ -6,7 +6,7 @@ export function useTeamSection() {
   const [members, setMembers] = useState(
     [] as Awaited<ReturnType<typeof fetchTeamMembers>>,
   );
-  const [year, setYear] = useState("2025");
+  const [selectedYear, setYear] = useState("2025");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -18,17 +18,6 @@ export function useTeamSection() {
 
       if (isMounted) {
         setMembers(nextMembers);
-        setYear((currentYear) => {
-          const availableYears = Array.from(
-            new Set(nextMembers.map((member) => member.year)),
-          ).sort((left, right) => Number(right) - Number(left));
-
-          if (availableYears.includes(currentYear)) {
-            return currentYear;
-          }
-
-          return availableYears[0] ?? "2025";
-        });
         setLoading(false);
       }
     }
@@ -47,6 +36,8 @@ export function useTeamSection() {
       ),
     [members],
   );
+
+  const year = years.includes(selectedYear) ? selectedYear : years[0] ?? "2025";
 
   const groupedMembers = useMemo(
     () => getTeamMembersByYear(members, year),

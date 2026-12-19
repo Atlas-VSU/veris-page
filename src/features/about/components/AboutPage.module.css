@@ -1,0 +1,4 @@
+/* Keep the backdrop stable when the selected roster changes document height. */
+.page > :global([data-landing]) > [aria-hidden="true"] > div {
+  animation: none;
+}
