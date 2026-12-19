@@ -1,3 +1,4 @@
+import { LandingPage } from "@/features/shared";
 import { FAQAccordion, getFaqItems, type FAQItem } from "@/features/faq";
 import type { Metadata } from "next";
 
@@ -29,8 +30,8 @@ export default async function FAQPage() {
   const faqs = (await getFaqItems()) ?? fallbackFaqs;
 
   return (
-    <div className="py-8">
+    <LandingPage>
       <FAQAccordion faqs={faqs} />
-    </div>
+    </LandingPage>
   );
 }

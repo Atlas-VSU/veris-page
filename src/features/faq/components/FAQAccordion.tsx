@@ -11,31 +11,17 @@ export function FAQAccordion({ faqs = [] }: { faqs?: FAQItem[] }) {
   ];
 
   return (
-    <div className="w-full max-w-[80rem] mx-auto space-y-8 py-6 px-4 sm:px-8 lg:px-12">
+    <>
       <FAQHeader />
-
-      <div className="bg-white border border-border rounded-[2rem] p-6 sm:p-8 lg:p-10 shadow-xl animate-fade-in-up animation-delay-200">
-        <div className="space-y-10">
-          {CATEGORIES.map((category, groupIndex) => {
-            const categoryFaqs = faqs.filter(
-              (faq) => (faq.category || "General Information & About VERIS") === category
-            );
-
-            if (categoryFaqs.length === 0) return null;
-
-            return (
-              <FAQCategoryGroup
-                key={category}
-                category={category}
-                faqs={categoryFaqs}
-                groupIndex={groupIndex}
-              />
-            );
-          })}
-        </div>
+      <div className="mx-auto w-[92%] max-w-4xl space-y-6 pb-16 md:pb-24">
+        {CATEGORIES.map((category) => {
+          const items = faqs.filter((faq) => (faq.category || CATEGORIES[0]) === category);
+          return items.length > 0 && (
+            <FAQCategoryGroup key={category} category={category} faqs={items} />
+          );
+        })}
+        <FAQFooter />
       </div>
-
-      <FAQFooter />
-    </div>
+    </>
   );
 }

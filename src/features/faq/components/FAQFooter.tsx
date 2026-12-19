@@ -2,16 +2,11 @@ import Link from "next/link";
 
 export function FAQFooter() {
   return (
-    <div className="text-center pt-2 animate-fade-in-up animation-delay-400">
-      <p className="text-xs sm:text-sm text-muted-foreground">
-        Have more questions?{" "}
-        <Link
-          href="/contact"
-          className="text-primary font-semibold underline underline-offset-4 hover:text-secondary transition-colors"
-        >
-          Contact Support
-        </Link>
-      </p>
+    <div className="flex flex-wrap items-center justify-center gap-4 pt-5">
+      <p className="text-lg">Have more questions?</p>
+      <Link href="/contact" className="rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-foreground">
+        Contact Support
+      </Link>
     </div>
   );
 }
