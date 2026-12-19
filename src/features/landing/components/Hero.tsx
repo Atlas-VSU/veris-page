@@ -28,7 +28,7 @@ export function Hero() {
           <div className={styles.actions}>
             <BookDemoModal
               triggerClassName={styles.action}
-              trigger="Book a demo"
+              trigger="Avail a service"
             />
             <Link href="/pricing">
               View pricing <ArrowRight size={18} />
