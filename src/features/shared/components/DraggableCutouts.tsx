@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, type CSSProperties, type PointerEvent } from "react";
 import { cutoutPaths } from "./cutoutPaths";
 import { createReleaseBurst } from "../utils/releaseBurst";
+import { releaseOnEscape } from "../utils/releaseOnEscape";
 import styles from "./LandingArtwork.module.css";
 
 // Each cutout uses the same 100-unit artboard.
@@ -114,7 +115,6 @@ export function DraggableCutouts({ side, compact = false }: { side: "left" | "ri
     const currentTransform = getComputedStyle(element).transform;
     delete button.dataset.held;
     element.style.transform = "";
-    if (button.hasPointerCapture(start.id)) button.releasePointerCapture(start.id);
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const distance = Math.hypot(start.x, start.y);
@@ -155,7 +155,9 @@ export function DraggableCutouts({ side, compact = false }: { side: "left" | "ri
     const running = animations.current;
     const onEscape = (event: KeyboardEvent) => {
       const active = drag.current;
-      if (event.key === "Escape" && active) release(active.button, true);
+      if (event.key !== "Escape" || !active) return;
+      release(active.button, true);
+      releaseOnEscape(active.button, active.id);
     };
     window.addEventListener("keydown", onEscape);
     return () => {
