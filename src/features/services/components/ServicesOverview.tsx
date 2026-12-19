@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronRight, ChevronLeft } from "lucide-react";
+import { ServiceImage } from "./ServiceImage";
 import { ServicesHeader } from "./ServicesHeader";
 import { EcosystemCard } from "./EcosystemCard";
 import { EcosystemCardSkeleton } from "./EcosystemCardSkeleton";
@@ -21,21 +22,20 @@ export function ServicesOverview() {
   } = useServicesOverview();
 
   return (
-    <div className="w-full max-w-[80rem] mx-auto space-y-8 py-6 px-4 sm:px-8 lg:px-12">
-      <div className="max-w-6xl mx-auto space-y-24">
-        <ServicesHeader />
-
+    <div className="w-full pb-16 md:pb-24">
+      <ServicesHeader />
+      <div className="max-w-6xl w-[92%] mx-auto space-y-12 md:space-y-20">
         <FeaturedPlatform />
 
         {/* Ecosystem Section */}
-        <section className="space-y-10 animate-fade-in-up animation-delay-400">
-          <h2 className="font-serif text-center text-3xl font-medium text-neutral-900">
+        <section className="space-y-6">
+          <h2 className="font-serif text-[clamp(2rem,3.8vw,3.5rem)] leading-[1.1] tracking-[-.035em] font-medium">
             Ecosystem
           </h2>
 
           <div
             key={currentPage}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6 animate-fade-in"
+            className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6"
           >
             {isLoading ? (
               // Loading Skeletons
@@ -56,13 +56,13 @@ export function ServicesOverview() {
                     fullDescription: item.modalDetails.fullDescription,
                     link: item.modalDetails.link,
                     imageNode: photo && !failedPhotos.has(photo) ? (
-                      <img
+                      <ServiceImage
                         src={photo}
                         alt={item.title || "Graphic"}
                         onError={() => setFailedPhotos((previous) =>
                           previous.has(photo) ? previous : new Set(previous).add(photo)
                         )}
-                        className="w-full h-full object-cover rounded-3xl shadow-inner max-h-[400px]"
+                        className="relative block w-full aspect-[16/10] max-h-[400px] overflow-hidden rounded-3xl bg-muted"
                       />
                     ) : null,
                   }}
@@ -70,7 +70,7 @@ export function ServicesOverview() {
                 );
               })
             ) : (
-              <div className="col-span-3 py-12 text-center text-muted-foreground">
+              <div className="md:col-span-3 py-12 text-center text-muted-foreground">
                 No ecosystem cards found.
               </div>
             )}
@@ -81,6 +81,7 @@ export function ServicesOverview() {
         {!isLoading && totalPages > 1 && (
           <section className="flex justify-center items-center gap-3 pt-4 animate-fade-in animation-delay-600">
             <button
+              type="button" aria-label="Previous ecosystem page"
               onClick={handlePrevPage}
               disabled={isLoading || currentPage <= 1}
               className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
@@ -98,6 +99,7 @@ export function ServicesOverview() {
               return (
                 <button
                   key={pageNum}
+                  type="button" aria-current={isActive ? "page" : undefined} aria-label={`Ecosystem page ${pageNum}`}
                   onClick={() => handlePageClick(pageNum)}
                   className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium transition-colors ${
                     isActive
@@ -111,6 +113,7 @@ export function ServicesOverview() {
             })}
 
             <button
+              type="button" aria-label="Next ecosystem page"
               onClick={handleNextPage}
               disabled={
                 isLoading || totalPages <= 1 || currentPage >= totalPages

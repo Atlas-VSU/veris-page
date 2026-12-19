@@ -3,6 +3,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Dialog, DialogTitle } from "@/components/ui/dialog";
 import { DialogArtwork, OrganicDialog } from "@/features/shared";
+import { ServiceImage } from "./ServiceImage";
 import type { FeaturedPlatformModalProps } from "../types";
 
 export function FeaturedPlatformModal({
@@ -52,11 +53,11 @@ export function FeaturedPlatformModal({
         }}
       >
         <DialogTitle className="sr-only">Featured platform viewer</DialogTitle>
-        <img
+        <ServiceImage
           src={photoUrl}
           onError={() => onPhotoError(photoUrl)}
           alt="Platform Mockup Full"
-          className="w-full max-h-[max(120px,calc(100dvh-212px))] object-contain rounded-2xl bg-muted"
+          className="relative block w-full aspect-video max-h-[max(120px,calc(100dvh-212px))] overflow-hidden rounded-2xl bg-muted"
         />
       </OrganicDialog>
     </Dialog>
