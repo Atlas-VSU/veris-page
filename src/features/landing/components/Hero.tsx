@@ -18,14 +18,18 @@ export function Hero() {
       <div className={styles.stage}>
         <div className={styles.copy}>
           <h1>
-            Your student org <span>in one place</span>
+            Your Student Org <span>in one place</span>
           </h1>
           <p>
-            Track membership, event attendance, and clearance in VERIS. Give students a way to check
-            their status without digging through spreadsheets or group chats.
+            Track membership, event attendance, and clearance in VERIS. Give
+            students a way to check their status without digging through
+            spreadsheets or group chats.
           </p>
           <div className={styles.actions}>
-            <BookDemoModal triggerClassName={styles.action} trigger="Book a demo" />
+            <BookDemoModal
+              triggerClassName={styles.action}
+              trigger="Book a demo"
+            />
             <Link href="/pricing">
               View pricing <ArrowRight size={18} />
             </Link>
