@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { submitGuestBugReport } from "../services/bugReportService";
+import { useRef, useState, type FormEvent } from "react";
+import { BUG_REPORT_FAILURE_MESSAGE, submitGuestBugReport } from "../services/bugReportService";
 import {
   EMPTY_BUG_REPORT_FORM,
   type BugReportFormErrors,
@@ -15,11 +15,13 @@ export function useBugReportForm() {
   const [status, setStatus] = useState<BugReportSubmitStatus>("idle");
   const [message, setMessage] = useState<string | null>(null);
   const [submittedEmail, setSubmittedEmail] = useState("");
+  const submitting = useRef(false);
 
   function update<K extends keyof BugReportFormState>(
     field: K,
     value: BugReportFormState[K],
   ) {
+    if (submitting.current) return;
     setForm((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: undefined }));
@@ -49,6 +51,7 @@ export function useBugReportForm() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitting.current) return;
 
     if (!validate()) {
       return;
@@ -56,25 +59,33 @@ export function useBugReportForm() {
 
     setStatus("submitting");
     setMessage(null);
+    submitting.current = true;
 
-    const result = await submitGuestBugReport({
-      email: form.email.trim(),
-      title: form.subject.trim(),
-      description: form.description.trim(),
-      category: form.category,
-    });
+    try {
+      const result = await submitGuestBugReport({
+        email: form.email.trim(),
+        title: form.subject.trim(),
+        description: form.description.trim(),
+        category: form.category,
+      });
 
-    if (result.success) {
-      setSubmittedEmail(form.email.trim());
-      setForm(EMPTY_BUG_REPORT_FORM);
-      setErrors({});
-      setStatus("submitted");
+      if (result.success) {
+        setSubmittedEmail(form.email.trim());
+        setForm(EMPTY_BUG_REPORT_FORM);
+        setErrors({});
+        setStatus("submitted");
+        setMessage(result.message);
+        return;
+      }
+
+      setStatus("error");
       setMessage(result.message);
-      return;
+    } catch {
+      setStatus("error");
+      setMessage(BUG_REPORT_FAILURE_MESSAGE);
+    } finally {
+      submitting.current = false;
     }
-
-    setStatus("error");
-    setMessage(result.message);
   }
 
   function reset() {

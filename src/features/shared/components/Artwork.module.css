@@ -1,0 +1,19 @@
+.palette {
+  --green: var(--primary);
+  --sage: #498368;
+  --red: #c65340;
+  --gold: #e9b661;
+  --blue: #486c99;
+  --sky: #81b2cb;
+  --clay: var(--accent);
+}
+.spark {
+  composes: palette;
+  position: absolute;
+  width: clamp(18px, 3vw, 30px);
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+  opacity: 0;
+}

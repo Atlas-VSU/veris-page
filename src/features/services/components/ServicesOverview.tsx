@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { ChevronRight, ChevronLeft } from "lucide-react";
 import { ServicesHeader } from "./ServicesHeader";
 import { EcosystemCard } from "./EcosystemCard";
@@ -8,6 +9,7 @@ import { FeaturedPlatform } from "./FeaturedPlatform";
 import { useServicesOverview } from "../hooks/useServicesOverview";
 
 export function ServicesOverview() {
+  const [failedPhotos, setFailedPhotos] = useState<Set<string>>(() => new Set());
   const {
     isLoading,
     currentPage,
@@ -41,7 +43,9 @@ export function ServicesOverview() {
                 <EcosystemCardSkeleton key={idx} />
               ))
             ) : currentItems.length > 0 ? (
-              currentItems.map((item, index) => (
+              currentItems.map((item, index) => {
+                const photo = item.modalDetails.photo;
+                return (
                 <EcosystemCard
                   key={index}
                   title={item.title}
@@ -51,22 +55,20 @@ export function ServicesOverview() {
                   modalDetails={{
                     fullDescription: item.modalDetails.fullDescription,
                     link: item.modalDetails.link,
-                    imageNode: item.modalDetails.photo ? (
+                    imageNode: photo && !failedPhotos.has(photo) ? (
                       <img
-                        src={item.modalDetails.photo}
+                        src={photo}
                         alt={item.title || "Graphic"}
+                        onError={() => setFailedPhotos((previous) =>
+                          previous.has(photo) ? previous : new Set(previous).add(photo)
+                        )}
                         className="w-full h-full object-cover rounded-3xl shadow-inner max-h-[400px]"
                       />
-                    ) : (
-                      <div className="w-full bg-gradient-to-br from-muted to-background rounded-3xl p-8 min-h-[300px] flex items-center justify-center shadow-inner">
-                        <span className="text-muted-foreground font-medium">
-                          No Image Available
-                        </span>
-                      </div>
-                    ),
+                    ) : null,
                   }}
                 />
-              ))
+                );
+              })
             ) : (
               <div className="col-span-3 py-12 text-center text-muted-foreground">
                 No ecosystem cards found.

@@ -1,6 +1,5 @@
 import { SubscriptionTierCard } from "./SubscriptionTierCard";
-import { SubscriptionTier } from "../types";
-import { PricingTableProps } from "../types";
+import type { PricingTableProps } from "../types";
 
 
 export function PricingTable({ tiers }: PricingTableProps) {

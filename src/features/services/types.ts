@@ -28,7 +28,7 @@ export interface EcosystemItem {
   hoverColorClass: string;
   modalDetails: {
     fullDescription: string;
-    link: string;
+    link?: string;
     photo: string | null;
   };
 }
@@ -37,6 +37,7 @@ export interface FeaturedPlatformSlideshowProps {
   photos: string[];
   currentSlideIndex: number;
   onOpenModal: () => void;
+  onPhotoError: (url: string) => void;
 }
 
 export interface FeaturedPlatformModalProps {
@@ -46,10 +47,12 @@ export interface FeaturedPlatformModalProps {
   onNext: () => void;
   onPrev: () => void;
   hasMultiplePhotos: boolean;
+  onPhotoError: (url: string) => void;
 }
 
 export interface FeaturedPlatformInfoProps {
   title: string;
   description: string;
-  link: string;
+  link?: string;
+  hasPhotos?: boolean;
 }

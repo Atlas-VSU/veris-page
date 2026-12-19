@@ -1,3 +1,4 @@
+export { HomeMotion } from "./components/HomeMotion";
 export { Hero } from "./components/Hero";
 export { CtaSection } from "./components/CtaSection";
 export { BookDemoModal } from "./components/BookDemoModal";

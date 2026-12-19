@@ -21,7 +21,7 @@ export async function submitSubscriptionRequest(
 
   if (error) {
     throw new SubscriptionServiceError(
-      `Failed to submit request: ${error.message}`,
+      "Could not submit your request. Please try again.",
     );
   }
 }

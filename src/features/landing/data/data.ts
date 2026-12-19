@@ -5,37 +5,33 @@ import type { Testimonial } from "../types/types";
 export const DEFAULT_BENEFITS: KeyBenefitItem[] = [
   {
     id: "benefit-1",
-    title: "Friction-Free Onboarding",
-    description:
-      "Self-registration eliminates long queues and manual encoding bottlenecks during peak enrollment.",
-    badge: "For Students",
+    title: "Sign up on your own",
+    description: "Students register themselves, so officers can skip manual entry and keep enrollment lines moving.",
+    badge: "For students",
     highlight: "Zero manual encoding queues",
     iconName: "user-check",
   },
   {
     id: "benefit-2",
-    title: "Real-Time Clearance Status",
-    description:
-      "Complete dashboard visibility into unpaid fees, fines, and requirements with zero guesswork.",
-    badge: "Students & Officers",
+    title: "Check what’s still due",
+    description: "Students and officers can see outstanding fees, fines, and clearance requirements as they change.",
+    badge: "Students and officers",
     highlight: "Instant status transparency",
     iconName: "shield-check",
   },
   {
     id: "benefit-3",
-    title: "Automated Admin Workflows",
-    description:
-      "Automated fee calculation and payment checks free officers to focus on actual programs and events.",
-    badge: "For Officers",
+    title: "Spend less time checking payments",
+    description: "VERIS calculates fees and checks payments automatically, leaving officers more time to plan events.",
+    badge: "For officers",
     highlight: "Saves 10+ hours weekly",
     iconName: "zap",
   },
   {
     id: "benefit-4",
-    title: "One Unified Campus Experience",
-    description:
-      "A single, trusted platform students interact with across every campus organization from year 1 to graduation.",
-    badge: "University-Wide",
+    title: "Keep one system through graduation",
+    description: "Students use the same platform across campus organizations from their first year through graduation.",
+    badge: "Campus-wide",
     highlight: "4-year process continuity",
     iconName: "sparkles",
   },
@@ -44,27 +40,26 @@ export const DEFAULT_BENEFITS: KeyBenefitItem[] = [
 export const DEFAULT_TRUST_FEATURES: DevServiceFeatureItem[] = [
   {
     id: "trust-1",
-    title: "Dedicated Team",
-    description: "Built by students who understand actual student workflows.",
+    title: "Built by students",
+    description: "The developers are students who know what registration and clearance look like on campus.",
     iconName: "code",
   },
   {
     id: "trust-2",
-    title: "Continuous Upgrades",
-    description: "Includes annual fixes, updates, and backend scaling.",
+    title: "Annual updates",
+    description: "Each year, the team fixes issues, updates the platform, and expands capacity as usage grows.",
     iconName: "refresh",
   },
   {
     id: "trust-3",
-    title: "Responsive Context Support",
-    description: "Quick issue resolution directly from the core developers.",
+    title: "Direct support",
+    description: "When something goes wrong, you can reach the developers who built the system for a quick response.",
     iconName: "headphones",
   },
   {
     id: "trust-4",
-    title: "Institutional Continuity",
-    description:
-      "Maintained under Project Atlas to persist beyond single semesters.",
+    title: "Continuity through Project Atlas",
+    description: "Project Atlas keeps VERIS running across semesters, even as student officers change.",
     iconName: "building",
   },
 ];

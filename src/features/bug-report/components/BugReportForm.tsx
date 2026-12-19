@@ -96,6 +96,7 @@ export default function BugReportForm() {
               <FieldLabel htmlFor="email">Your email</FieldLabel>
               <Input
                 id="email"
+                disabled={status === "submitting"}
                 type="email"
                 placeholder="guest@example.com"
                 value={form.email}
@@ -112,6 +113,7 @@ export default function BugReportForm() {
               <FieldLabel htmlFor="category">Category</FieldLabel>
               <Select
                 value={form.category}
+                disabled={status === "submitting"}
                 onValueChange={(value) => {
                   if (value) {
                     update("category", value as BugReportCategory);
@@ -140,6 +142,7 @@ export default function BugReportForm() {
               <FieldLabel htmlFor="subject">Subject</FieldLabel>
               <Input
                 id="subject"
+                disabled={status === "submitting"}
                 placeholder="Brief summary of the issue..."
                 value={form.subject}
                 onChange={(e) => update("subject", e.target.value)}
@@ -158,6 +161,7 @@ export default function BugReportForm() {
               <FieldContent>
                 <Textarea
                   id="description"
+                  disabled={status === "submitting"}
                   placeholder="Describe what happened and how to reproduce it..."
                   value={form.description}
                   onChange={(e) => update("description", e.target.value)}
