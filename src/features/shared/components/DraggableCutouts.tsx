@@ -78,6 +78,7 @@ export function DraggableCutouts({ side, compact = false }: { side: "left" | "ri
   const drag = useRef<Pull | null>(null);
   const dragged = useRef(false);
   const animations = useRef(new Map<HTMLButtonElement, Animation[]>());
+  const bursts = useRef(new Map<HTMLButtonElement, Animation[]>());
 
   function clearAnimations(button: HTMLButtonElement) {
     animations.current.get(button)?.forEach((animation) => animation.cancel());
@@ -138,22 +139,17 @@ export function DraggableCutouts({ side, compact = false }: { side: "left" | "ri
       easing: rebound ? "linear" : "ease-out",
     });
 
-    const running = [animation];
-    const burstThreshold = compact ? 14 : 24;
-    if (rebound && distance > burstThreshold) {
-      const direction = Math.atan2(-uy, -ux);
-      running.push(...createReleaseBurst(button, direction, button.offsetWidth));
-    }
-    animations.current.set(button, running);
+    animations.current.set(button, [animation]);
     animation.onfinish = () => {
       if (animations.current.get(button)?.[0] !== animation) return;
       animations.current.delete(button);
       delete button.dataset.settling;
     };
-  }, [compact]);
+  }, []);
 
   useEffect(() => {
     const running = animations.current;
+    const activeBursts = bursts.current;
     const onEscape = (event: KeyboardEvent) => {
       const active = drag.current;
       if (event.key !== "Escape" || !active) return;
@@ -167,6 +163,10 @@ export function DraggableCutouts({ side, compact = false }: { side: "left" | "ri
         group.forEach((animation) => animation.cancel());
       });
       running.clear();
+      activeBursts.forEach((group) => {
+        group.forEach((animation) => animation.cancel());
+      });
+      activeBursts.clear();
     };
   }, [release]);
 
@@ -222,7 +222,18 @@ export function DraggableCutouts({ side, compact = false }: { side: "left" | "ri
           onClick={(e) => {
             // Pointer capture can dispatch a click after a drag. Keyboard clicks have zero detail.
             if (e.detail && dragged.current) return;
-            e.currentTarget.classList.toggle(styles.turned);
+            const button = e.currentTarget;
+            button.classList.toggle(styles.turned);
+            bursts.current.get(button)?.forEach((animation) => animation.cancel());
+            const spawned = createReleaseBurst(button, -Math.PI / 2, button.offsetWidth);
+            if (spawned.length) {
+              bursts.current.set(button, spawned);
+              spawned[0].addEventListener("finish", () => {
+                if (bursts.current.get(button) === spawned) bursts.current.delete(button);
+              });
+            } else {
+              bursts.current.delete(button);
+            }
           }}
           onKeyDown={(e) => {
             if (!e.key.startsWith("Arrow")) return;
