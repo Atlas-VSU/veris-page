@@ -58,8 +58,8 @@ export const DEFAULT_TRUST_FEATURES: DevServiceFeatureItem[] = [
   },
   {
     id: "trust-4",
-    title: "Continuity through Project Atlas",
-    description: "Project Atlas keeps VERIS running across semesters, even as student officers change.",
+    title: "Officer transitions",
+    description: "New officers can keep using VERIS from one semester to the next.",
     iconName: "building",
   },
 ];

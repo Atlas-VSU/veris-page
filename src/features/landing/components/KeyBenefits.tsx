@@ -164,7 +164,7 @@ function Benefit({ item }: { item: KeyBenefitItem }) {
       </div>
       <div>
         {item.badge && <span className={styles.label}>{item.badge}</span>}
-        <h3 className="mt-2 mb-3 text-2xl font-serif font-semibold">
+        <h3 className="mt-2 mb-3 text-2xl font-serif font-bold">
           <button type="button" className={styles.benefitTitle} onClick={play} aria-label={`Animate ${item.title}`}>
             {item.title}
           </button>
@@ -202,9 +202,6 @@ export const KeyBenefits: React.FC<KeyBenefitsProps> = ({
           <ol>
             {trustFeatures.map((feature) => (
               <li key={feature.id}>
-                <svg viewBox="0 0 32 28" aria-hidden="true">
-                  <path d="M3 14l8 10L29 4" />
-                </svg>
                 <div>
                   <h3>{feature.title}</h3>
                   <p>{feature.description}</p>

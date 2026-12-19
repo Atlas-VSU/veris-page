@@ -1,4 +1,4 @@
-import { HeroBlobs } from "./HeroBlobs";
+import { DraggableCutouts } from "@/features/shared";
 import styles from "./Home.module.css";
 
 import Link from "next/link";
@@ -35,8 +35,8 @@ export function Hero() {
             </Link>
           </div>
         </div>
-        <HeroBlobs side="left" />
-        <HeroBlobs side="right" />
+        <DraggableCutouts side="left" />
+        <DraggableCutouts side="right" />
       </div>
       <div className={styles.partners} data-reveal>
         <p>Powering Student Organizations</p>
