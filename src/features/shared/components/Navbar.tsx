@@ -13,8 +13,8 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "@/components/ui/drawer";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+} from "./ui/drawer";
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { cn } from "@/lib/utils";
 import { Layer } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
@@ -36,7 +36,7 @@ function IconRenderer({ icon, className }: { icon: NavLink["icon"]; className?: 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
-  const home = ["/", "/services", "/pricing", "/faq", "/contact"].includes(pathname);
+  const home = ["/", "/services", "/pricing", "/about", "/faq", "/contact"].includes(pathname);
 
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
