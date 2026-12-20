@@ -11,9 +11,7 @@ const tier = {
   minimumNote: "",
   minStudents: 100,
   floorPrice: 200,
-  perStudentRate: 2,
   orgLimit: "1 Org Account",
-  organicClass: "",
   features: ["Secure login"],
 };
 

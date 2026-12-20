@@ -1,8 +1,8 @@
-import { DraggableCutouts } from "@/features/shared";
+import { DraggableCutouts, HoloCard } from "@/features/shared";
 import styles from "./Home.module.css";
 
 import Link from "next/link";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { ArrowRight } from "lucide-react";
 import { BookDemoModal } from "./BookDemoModal";
 
@@ -38,25 +38,19 @@ export function Hero() {
         <DraggableCutouts side="left" />
         <DraggableCutouts side="right" />
       </div>
-      <div className={styles.partners} data-reveal>
+      <div className={styles.partners}>
         <p>Powering Student Organizations</p>
         <ul>
-          {partners.map(({ name, src }) => (
-            <li key={name}>
-              <Image
-                src={src}
-                alt=""
-                width={96}
-                height={96}
-                className="size-16 sm:size-20 object-contain"
-              />
-              <span>{name}</span>
-            </li>
-          ))}
+          {partners.map(({ name, src }) => {
+            const { props } = getImageProps({ src, alt: name, width: 96, height: 96 });
+            return (
+              <li key={name}>
+                <HoloCard image={props.src} alt={props.alt} preset="bursts" width={96} radius={0} shadow={false} />
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>
   );
 }
-
-export default Hero;

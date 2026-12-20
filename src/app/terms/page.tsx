@@ -6,9 +6,5 @@ export const metadata: Metadata = {
 };
 
 export default function TermsPage() {
-  return (
-    <div className="py-8 bg-[#FDFCF8]">
-      <TermsContent />
-    </div>
-  );
+  return <TermsContent />;
 }

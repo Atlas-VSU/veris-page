@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HELPDESK_URL } from "../constants";
+import { HELPDESK_URL_SUBMIT_TICKET } from "../constants";
 import styles from "./Footer.module.css";
 
 export function Footer() {
@@ -95,7 +95,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href={HELPDESK_URL}
+                  href={HELPDESK_URL_SUBMIT_TICKET}
                   className="inline-flex items-center gap-1.5 text-secondary hover:text-primary transition-colors font-medium"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-secondary" />

@@ -1,8 +1,7 @@
 "use client";
 
 import { ExternalLink } from "lucide-react";
-import { Dialog, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { DialogArtwork, OrganicDialog } from "@/features/shared";
+import { Dialog, DialogArtwork, DialogDescription, DialogTitle, OrganicDialog } from "@/features/shared";
 import type { EcosystemModalProps } from "../types";
 import { serviceUrl } from "../utils/serviceUrls";
 

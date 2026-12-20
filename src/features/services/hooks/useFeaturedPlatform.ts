@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState, useEffect } from "react";
-import { supabase } from "@/lib/supabase/config";
+import { fetchFeaturedPlatform } from "../services/verisSystemsService";
 import { serviceUrl, photoUrls } from "../utils/serviceUrls";
 import { serviceDescription } from "../utils/serviceDescription";
 
@@ -24,11 +24,7 @@ export function useFeaturedPlatform() {
 
     async function fetchData() {
       try {
-        const { data, error } = await supabase
-          .from("veris_systems")
-          .select("title, link, pictures, description")
-          .eq("is_feature", true)
-          .limit(1);
+        const { data, error } = await fetchFeaturedPlatform();
 
         if (error) {
           console.warn("Could not fetch Featured Platform data from Supabase:", error);

@@ -1,3 +1,5 @@
+import { LegalContent } from "./LegalContent";
+
 const sections = [
   {
     title: "1. Definitions",
@@ -51,35 +53,12 @@ const sections = [
 
 export function TermsContent() {
   return (
-    <article className="py-12 max-w-4xl mx-auto px-4 space-y-6 text-sm text-[#2C2C24]">
-      <h1
-        className="text-3xl font-bold text-[#2C2C24]"
-        style={{ fontFamily: "var(--font-fraunces, serif)" }}
-      >
-        Terms of Service (ToS)
-      </h1>
-      <p className="text-xs text-[#78786C]">Effective Date: Aug 2, 2026</p>
-
-      <div className="p-6 sm:p-8 bg-[#FEFEFA] border border-[#DED8CF] rounded-[1.5rem] shadow-[0_4px_20px_-2px_rgba(93,112,82,0.15)] divide-y divide-[#DED8CF]">
-        {sections.map((section) => (
-          <section
-            key={section.title}
-            className="py-5 first:pt-0 last:pb-0 space-y-2"
-          >
-            <h2 className="text-lg font-semibold text-[#5D7052]">
-              {section.title}
-            </h2>
-            <p className="text-xs leading-relaxed text-[#2C2C24] text-justify sm:text-left whitespace-pre-line">
-              {section.body}
-            </p>
-          </section>
-        ))}
-      </div>
-
-      <p className="text-xs italic leading-relaxed text-[#78786C]">
-        These Terms of Service are not final and may be revised or updated as
-        the platform evolves or as required by applicable laws and regulations.
-      </p>
-    </article>
+    <LegalContent
+      title="Terms of"
+      emphasis="Service"
+      effectiveDate="Aug 2, 2026"
+      sections={sections}
+      notice="These Terms of Service are not final and may be revised or updated as the platform evolves or as required by applicable laws and regulations."
+    />
   );
 }

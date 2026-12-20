@@ -3,9 +3,10 @@ import {
   AccordionItem,
   AccordionTrigger,
   AccordionContent,
-} from "@/components/ui/accordion";
-import { CardArtwork, HELPDESK_URL } from "@/features/shared";
-import type { FAQItem } from "../services/faqService";
+  CardArtwork,
+  HELPDESK_URL_SUBMIT_TICKET,
+} from "@/features/shared";
+import type { FAQItem } from "../types/faq.types";
 
 // Only replace the old form instructions until the published answer changes.
 const oldReportAnswer =
@@ -34,7 +35,7 @@ export function FAQCategoryGroup({
               <p className="[overflow-wrap:anywhere]">
                 {faq.answer?.trim() === oldReportAnswer ? (
                   <>Report bugs and technical issues through the{" "}
-                    <a className="font-bold text-primary underline underline-offset-4" href={HELPDESK_URL}>VERIS Helpdesk</a>.
+                    <a className="font-bold text-primary underline underline-offset-4" href={HELPDESK_URL_SUBMIT_TICKET}>VERIS Helpdesk</a>.
                   </>
                 ) : faq.answer}
               </p>

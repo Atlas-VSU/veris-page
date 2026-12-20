@@ -1,8 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Dialog, DialogTitle } from "@/components/ui/dialog";
-import { DialogArtwork, OrganicDialog } from "@/features/shared";
+import { Dialog, DialogArtwork, DialogTitle, OrganicDialog } from "@/features/shared";
 import { ServiceImage } from "./ServiceImage";
 import type { FeaturedPlatformModalProps } from "../types";
 

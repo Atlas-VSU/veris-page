@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { CardImage } from "@/features/shared";
 import type { TestimonialsProps } from "../types/types";
 import { CtaSection } from "./CtaSection";
-import { defaultTestimonials } from "../data";
-import { getFullName, getInitials, partitionTestimonials } from "../helperFunction/testimonial";
+import { defaultTestimonials } from "../data/landing";
+import { getFullName, getInitials, partitionTestimonials } from "../utils/testimonial";
 import styles from "./Home.module.css";
 
 export function Testimonials({
@@ -99,17 +100,15 @@ export function Testimonials({
                   onClick={() => select(i)}
                 >
                   <span className={styles.portrait}>
-                    {getInitials(person.firstName, person.lastName)}
-                    {person.avatarPicture && (
-                      <img
+                    {person.avatarPicture ? (
+                      <CardImage
                         src={person.avatarPicture}
                         alt=""
                         loading="lazy"
-                        onError={(e) => {
-                          e.currentTarget.hidden = true;
-                        }}
+                        fallback={getInitials(person.firstName, person.lastName)}
+                        skeletonClassName="bg-primary-foreground/25"
                       />
-                    )}
+                    ) : getInitials(person.firstName, person.lastName)}
                   </span>
                   <span>
                     {getFullName(person.firstName, person.lastName)}
@@ -171,5 +170,3 @@ export function Testimonials({
     </div>
   );
 }
-
-export default Testimonials;

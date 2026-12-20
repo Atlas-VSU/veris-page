@@ -5,7 +5,6 @@ export interface KeyBenefitItem {
   title: string;
   description: string;
   badge?: string;
-  highlight?: string;
   iconName?: 'user-check' | 'shield-check' | 'zap' | 'sparkles';
 }
 
@@ -13,7 +12,6 @@ export interface DevServiceFeatureItem {
   id: string;
   title: string;
   description: string;
-  iconName?: 'code' | 'refresh' | 'headphones' | 'building';
 }
 
 export interface KeyBenefitsProps {
@@ -36,8 +34,6 @@ export type Testimonial = {
   service: string;
   message: string;
   avatarPicture?: string;
-  blobShape: "blob-shape-1" | "blob-shape-2" | "blob-shape-3";
-  accent: "primary" | "secondary";
   featured?: boolean;
 };
 

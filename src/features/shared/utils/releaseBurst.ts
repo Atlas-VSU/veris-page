@@ -15,7 +15,7 @@ export function createReleaseBurst(host: HTMLElement, direction: number, size: n
     particle.setAttribute("viewBox", "0 0 100 100");
     particle.setAttribute("aria-hidden", "true");
     particle.setAttribute("data-spark", "");
-    particle.setAttribute("class", styles.spark);
+    particle.setAttribute("class", `${styles.spark} ${styles.palette}`);
     path.setAttribute("fill", `var(--${color})`);
     path.setAttribute("fill-rule", "evenodd");
     path.setAttribute("d", cutoutPaths[cutout]);

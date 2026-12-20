@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { LandingBackdrop } from "@/features/shared";
+import { artworkPaletteClass, LandingBackdrop } from "@/features/shared";
 import styles from "./Home.module.css";
 
 export function HomeMotion({ children }: { children: ReactNode }) {
@@ -19,7 +19,7 @@ export function HomeMotion({ children }: { children: ReactNode }) {
     return () => observer.disconnect();
   }, []);
   return (
-    <div className={styles.home} ref={page} data-landing="">
+    <div className={`${styles.home} ${artworkPaletteClass}`} ref={page} data-landing="">
       <LandingBackdrop />
       {children}
     </div>

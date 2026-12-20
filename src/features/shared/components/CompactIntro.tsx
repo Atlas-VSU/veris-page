@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import { DraggableCutouts } from "./DraggableCutouts";
 import { LandingBackdrop } from "./LandingBackdrop";
+import paletteStyles from "./Artwork.module.css";
 import styles from "./CompactIntro.module.css";
 
 export function LandingPage({ children }: { children: ReactNode }) {
   return (
-    <div className={styles.page} data-landing="">
+    <div className={`${styles.page} ${paletteStyles.palette}`} data-landing="">
       <LandingBackdrop />
       {children}
     </div>

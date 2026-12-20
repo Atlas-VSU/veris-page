@@ -1,10 +1,6 @@
 import { supabase } from "@/lib/supabase/config";
 
-export type FAQItem = {
-  question: string;
-  answer: string;
-  category: string;
-};
+import type { FAQItem } from "../types/faq.types";
 
 export async function getFaqItems(): Promise<FAQItem[] | null> {
   const { data, error } = await supabase
