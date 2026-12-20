@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { getTeamMembersByYear } from "../data/teamGroups";
+import { getTeamMembersByYear, resolveTeamYear } from "../utils/teamGroups";
 import { fetchTeamMembers } from "../services/teamMemberService";
 
 export function useTeamSection() {
@@ -37,7 +37,7 @@ export function useTeamSection() {
     [members],
   );
 
-  const year = years.includes(selectedYear) ? selectedYear : years[0] ?? "2025";
+  const year = resolveTeamYear(years, selectedYear);
 
   const groupedMembers = useMemo(
     () => getTeamMembersByYear(members, year),

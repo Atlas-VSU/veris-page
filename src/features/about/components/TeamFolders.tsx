@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
+import { memo, useEffect, useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
+import { releaseOnEscape } from "@/features/shared";
 import { TeamMemberCard } from "./TeamMemberCard";
+import { clipClickWindow, folderColumns, nextClipClick, spring } from "../utils/folderMotion";
 import type { TeamMember, TeamMemberCardProps } from "../types/team.types";
 import styles from "./TeamFolders.module.css";
 
@@ -15,7 +17,7 @@ function subscribe(onChange: () => void) {
 }
 
 function columns() {
-  return window.matchMedia(narrow).matches ? 2 : window.matchMedia(medium).matches ? 3 : 4;
+  return folderColumns(window.matchMedia(narrow).matches, window.matchMedia(medium).matches);
 }
 
 type Motion = { sag: number; angle: number };
@@ -36,21 +38,96 @@ function clamp(value: number, min: number, max: number) {
   return Math.max(min, Math.min(max, value));
 }
 
-// Closed-form underdamped spring. Velocity is measured in units per second.
-function spring(position: number, velocity: number, time: number, frequency: number, damping: number) {
-  const decay = frequency * damping;
-  const oscillation = frequency * Math.sqrt(1 - damping ** 2);
-  return Math.exp(-decay * time) * (
-    position * Math.cos(oscillation * time) +
-    (velocity + decay * position) / oscillation * Math.sin(oscillation * time)
-  );
-}
-
 type TeamFoldersProps = {
   members: readonly TeamMember[];
   size: TeamMemberCardProps["size"];
   flipDirection?: TeamMemberCardProps["flipDirection"];
 };
+
+function RopeArtwork({ sag = 0 }: { sag?: number }) {
+  return (
+    <>
+      <svg viewBox="0 0 1000 72" preserveAspectRatio="none" aria-hidden="true">
+        <path d={`M 2 17 Q 500 ${17 + sag * 2} 998 17`} vectorEffect="non-scaling-stroke" />
+      </svg>
+      <span className={styles.pin} />
+      <span className={styles.pin} />
+    </>
+  );
+}
+
+const HangingFolder = memo(function HangingFolder({ member, size, flipDirection }: TeamMemberCardProps) {
+  const [phase, setPhase] = useState<"idle" | "dropping" | "hidden" | "returning">("idle");
+  const [clicks, setClicks] = useState({ count: 0, time: 0 });
+  const slot = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!clicks.count) return;
+    const timer = window.setTimeout(() => setClicks({ count: 0, time: 0 }), clipClickWindow);
+    return () => window.clearTimeout(timer);
+  }, [clicks]);
+
+  useEffect(() => {
+    if (phase !== "hidden") return;
+    const timer = window.setTimeout(() => setPhase("returning"), 3000);
+    return () => window.clearTimeout(timer);
+  }, [phase]);
+
+  useEffect(() => {
+    if (phase !== "dropping" && phase !== "returning") return;
+
+    let active = true;
+    function finish() {
+      if (!active) return;
+      active = false;
+      setPhase(phase === "dropping" ? "hidden" : "idle");
+    }
+
+    // A missing or cancelled CSS animation must never leave the slot inert.
+    const animations = slot.current?.getAnimations?.();
+    if (animations) void Promise.allSettled(animations.map(animation => animation.finished)).then(finish);
+    const timeout = window.setTimeout(finish, phase === "dropping" ? 700 : 500);
+
+    return () => {
+      active = false;
+      window.clearTimeout(timeout);
+    };
+  }, [phase]);
+
+  function activateClip() {
+    if (phase !== "idle") return;
+
+    const next = nextClipClick(clicks, performance.now());
+    if (next.count === 3) {
+      setClicks({ count: 0, time: 0 });
+      setPhase("dropping");
+    } else {
+      setClicks(next);
+    }
+  }
+
+  return (
+    <div className={styles.swing}>
+      <button
+        type="button"
+        className={styles.clipButton}
+        title="Click three times quickly to drop this folder"
+        data-clicks={clicks.count}
+        aria-label={`Activate three times quickly to drop ${member.name}'s folder`}
+        aria-disabled={phase !== "idle"}
+        onClick={activateClip}
+      />
+      <div
+        ref={slot}
+        className={styles.folderSlot}
+        data-phase={phase}
+        inert={phase !== "idle"}
+      >
+        <TeamMemberCard member={member} size={size} flipDirection={flipDirection} />
+      </div>
+    </div>
+  );
+});
 
 function FolderRow({ members, size, flipDirection }: TeamFoldersProps) {
   const [pull, setPull] = useState(rest);
@@ -171,7 +248,7 @@ function FolderRow({ members, size, flipDirection }: TeamFoldersProps) {
           if (event.key === "Escape" && pointer.current) {
             const { id } = pointer.current;
             pointer.current = null;
-            event.currentTarget.releasePointerCapture(id);
+            releaseOnEscape(event.currentTarget, id);
             settle();
           }
         }}
@@ -179,22 +256,18 @@ function FolderRow({ members, size, flipDirection }: TeamFoldersProps) {
           if (event.detail === 0) settle({ sag: 300, angle: 42 });
         }}
       >
-        <svg viewBox="0 0 1000 72" preserveAspectRatio="none" aria-hidden="true">
-          <path d={`M 2 17 Q 500 ${17 + pull.sag * 2} 998 17`} vectorEffect="non-scaling-stroke" />
-        </svg>
-        <span className={styles.pin} />
-        <span className={styles.pin} />
+        <RopeArtwork sag={pull.sag} />
       </button>
+      <div className={`${styles.rope} ${styles.decorativeRope}`} aria-hidden="true">
+        <RopeArtwork />
+      </div>
       <ul className={styles.folders} style={{ gridTemplateColumns: `repeat(${members.length}, minmax(0, 1fr))` }}>
         {members.map((member, index) => {
           const position = (index + 0.5) / members.length;
           const weight = 4 * position * (1 - position);
           return (
-            <li key={index} className={styles.hanger} style={{ transform: `translateY(${pull.sag * weight}px) rotate(${pull.angle * weight}deg)` }}>
-              <div className={styles.swing}>
-                <div className={styles.clip} aria-hidden="true" />
-                <TeamMemberCard member={member} size={size} flipDirection={flipDirection} />
-              </div>
+            <li key={`${member.year}:${member.id}`} className={styles.hanger} style={{ transform: `translateY(${pull.sag * weight}px) rotate(${pull.angle * weight}deg)` }}>
+              <HangingFolder member={member} size={size} flipDirection={flipDirection} />
             </li>
           );
         })}

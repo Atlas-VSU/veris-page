@@ -21,6 +21,8 @@
 
 .rope:active { cursor: grabbing; }
 
+.decorativeRope { display: none; }
+
 .rope svg {
   width: 100%;
   height: 100%;
@@ -65,6 +67,8 @@
   display: flex;
   flex-direction: column;
   transform-origin: top center;
+  z-index: 3;
+  pointer-events: none;
 }
 
 .swing {
@@ -76,10 +80,11 @@
   transform-origin: top center;
 }
 
-.clip {
+.clipButton::before {
+  content: "";
   position: absolute;
   z-index: 3;
-  top: -4px;
+  top: 0;
   left: calc(50% - 6px);
   height: 49px;
   width: 12px;
@@ -88,6 +93,61 @@
   border: 1px solid color-mix(in srgb, var(--secondary) 70%, var(--foreground));
   box-shadow: 1px 2px 2px rgb(44 44 36 / .25);
   pointer-events: none;
+}
+
+.clipButton {
+  position: absolute;
+  z-index: 3;
+  top: -4px;
+  left: calc(50% - 22px);
+  width: 44px;
+  height: 49px;
+  border-radius: 5px;
+  cursor: pointer;
+  touch-action: manipulation;
+  pointer-events: auto;
+}
+
+.clipButton:not([aria-disabled="true"]):is(:hover, :focus-visible)::before {
+  filter: brightness(1.15);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 50%, transparent), 1px 2px 2px rgb(44 44 36 / .25);
+}
+.clipButton[data-clicks="1"]::before { background: color-mix(in srgb, var(--secondary) 70%, var(--card)); }
+.clipButton[data-clicks="2"]::before { background: color-mix(in srgb, var(--secondary) 40%, var(--card)); }
+.clipButton[data-clicks="2"]::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  top: 20px;
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 9px;
+  background: var(--foreground);
+  clip-path: polygon(0 15%, 38% 42%, 58% 0, 76% 42%, 100% 22%, 100% 56%, 76% 78%, 58% 36%, 38% 78%, 0 50%);
+  pointer-events: none;
+}
+.clipButton:not([aria-disabled="true"]):active::before { filter: brightness(.85); }
+.clipButton:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.clipButton[aria-disabled="true"] { cursor: default; }
+
+.folderSlot {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.folderSlot[data-phase="idle"] { pointer-events: auto; }
+.folderSlot[data-phase="dropping"] { animation: folder-fall 550ms ease-in both; }
+.folderSlot[data-phase="hidden"] { visibility: hidden; }
+.folderSlot[data-phase="returning"] { animation: folder-return 350ms ease-out both; }
+
+@keyframes folder-fall {
+  to { transform: translateY(120px) rotate(8deg); opacity: 0; }
+}
+
+@keyframes folder-return {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .folder {
@@ -118,6 +178,23 @@
   border-radius: inherit;
   background: transparent;
   cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rope,
+  .folderButton { display: none; }
+
+  .decorativeRope {
+    display: block;
+    pointer-events: none;
+  }
+
+  .hanger { transform: none !important; }
+  .folderSlot[data-phase="dropping"] { animation-name: folder-fade-out; animation-duration: 200ms; }
+}
+
+@keyframes folder-fade-out {
+  to { opacity: 0; }
 }
 .folder::before {
   content: "";
@@ -184,6 +261,11 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .clipButton::before { transition: transform 140ms ease, background-color 140ms ease; }
+  .clipButton[data-clicks="1"]::before { transform: translateY(-2px) rotate(-4deg); }
+  .clipButton[data-clicks="2"]::before { transform: translateY(-4px) rotate(7deg); }
+  .clipButton[data-clicks="2"]::after { transform: translateY(-4px) rotate(7deg); }
+
   .hanger {
     --folder-delay: 0ms;
   }

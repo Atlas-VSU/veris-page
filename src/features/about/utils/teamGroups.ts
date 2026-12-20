@@ -1,5 +1,9 @@
 import type { TeamMember, TeamMemberRole } from "../types/team.types";
 
+export function resolveTeamYear(years: string[], selectedYear: string) {
+  return years.includes(selectedYear) ? selectedYear : years[0] ?? "2025";
+}
+
 export function getMembersByRoleAndYear(
   members: TeamMember[],
   year: string,
