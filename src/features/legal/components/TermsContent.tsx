@@ -55,7 +55,7 @@ export function TermsContent() {
   return (
     <LegalContent
       title="Terms of"
-      emphasis="Service (ToS)"
+      emphasis="Service"
       effectiveDate="Aug 2, 2026"
       sections={sections}
       notice="These Terms of Service are not final and may be revised or updated as the platform evolves or as required by applicable laws and regulations."
