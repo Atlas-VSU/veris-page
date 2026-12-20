@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, type PointerEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 import type { CtaSectionProps } from "../types/types";
-import { createReleaseBurst } from "@/features/shared";
+import { createReleaseBurst, releaseOnEscape } from "@/features/shared";
 import styles from "./Home.module.css";
 
 type LetterDrag = {
@@ -72,15 +72,16 @@ function Envelope() {
     const start = drag.current;
     if (!start) return;
     drag.current = null;
-    if (start.button.hasPointerCapture(start.id)) start.button.releasePointerCapture(start.id);
     settle(start.x, start.y, cancelled || !start.moved);
   }, [settle]);
 
   useEffect(() => {
     const onEscape = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      if (drag.current) {
+      const active = drag.current;
+      if (active) {
         release(true);
+        releaseOnEscape(active.button, active.id);
       } else if (animations.current.length && envelope.current?.contains(document.activeElement) && paper.current) {
         const transform = getComputedStyle(paper.current).transform;
         clearAnimations();

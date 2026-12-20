@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { HELPDESK_URL } from "../constants";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MessageSquareWarning, Menu, Home, X, CreditCard, Info, HelpCircle, Mail } from "lucide-react";
@@ -35,7 +36,7 @@ function IconRenderer({ icon, className }: { icon: NavLink["icon"]; className?: 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
-  const home = pathname === "/";
+  const home = ["/", "/services", "/pricing", "/faq", "/contact"].includes(pathname);
 
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -157,7 +158,7 @@ export function Navbar() {
         {/* Action Button: Guest Bug Report */}
         <div className="hidden lg:flex items-center gap-3 justify-self-end">
           <Link
-            href="/bug-report"
+            href={HELPDESK_URL}
             className={
               home
                 ? "flex items-center gap-2 py-3 text-sm font-semibold text-primary hover:underline underline-offset-4"
@@ -215,7 +216,7 @@ export function Navbar() {
                     ))}
                   </nav>
                   <Link
-                    href="/bug-report"
+                    href={HELPDESK_URL}
                     onClick={() => setIsOpen(false)}
                     className="flex items-center gap-2 border-t pt-4 text-sm font-semibold text-primary"
                   >
@@ -285,7 +286,7 @@ export function Navbar() {
                   {/* Secure full-width CTA placed directly at baseline drawer foot */}
                   <div className="pt-4 border-t border-border mt-6">
                     <Link
-                      href="/bug-report"
+                      href={HELPDESK_URL}
                       onClick={() => setIsOpen(false)}
                       className="flex items-center justify-center gap-2 w-full py-3.5 text-xs font-semibold rounded-full bg-secondary text-secondary-foreground hover:bg-secondary/90 shadow-soft transition-all active:scale-95"
                     >

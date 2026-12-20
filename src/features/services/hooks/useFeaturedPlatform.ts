@@ -3,10 +3,11 @@
 import { useCallback, useState, useEffect } from "react";
 import { supabase } from "@/lib/supabase/config";
 import { serviceUrl, photoUrls } from "../utils/serviceUrls";
+import { serviceDescription } from "../utils/serviceDescription";
 
 const defaultFeaturedData = {
   title: "VERIS",
-  description: "No description provided.",
+  description: serviceDescription(undefined),
   link: undefined as string | undefined,
   photos: [] as string[],
 };
@@ -38,7 +39,7 @@ export function useFeaturedPlatform() {
 
         setFeaturedData({
           title: item.title || "Untitled Platform",
-          description: item.description || "No description provided.",
+          description: serviceDescription(item.description),
           link: serviceUrl(item.link),
           photos: photoUrls(item.pictures),
         });
@@ -68,8 +69,18 @@ export function useFeaturedPlatform() {
 
   useEffect(() => {
     if (isFeaturedModalOpen || photos.length < 2) return;
-    const interval = setInterval(() => changeSlide(1), 4000);
-    return () => clearInterval(interval);
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let interval: ReturnType<typeof setInterval> | undefined;
+    function syncMotion() {
+      clearInterval(interval);
+      if (!motion.matches) interval = setInterval(() => changeSlide(1), 4000);
+    }
+    syncMotion();
+    motion.addEventListener("change", syncMotion);
+    return () => {
+      motion.removeEventListener("change", syncMotion);
+      clearInterval(interval);
+    };
   }, [photos.length, isFeaturedModalOpen, changeSlide]);
 
   return {

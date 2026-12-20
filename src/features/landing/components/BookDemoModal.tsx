@@ -59,14 +59,14 @@ export function BookDemoModal({
         {status === "submitted" ? (
           <div className="flex flex-col items-center text-center gap-3 py-6" role="status">
             <DialogTitle className="font-serif text-xl text-foreground">
-              Request received
+              Service request received
             </DialogTitle>
             <DialogDescription className="font-sans text-muted-foreground">
-              Thanks — our team will reach out to{" "}
+              We’ll email{" "}
               <span className="text-foreground font-medium">
                 {form.orgEmail}
               </span>{" "}
-              to schedule your demo.
+              with the next steps.
             </DialogDescription>
             <DialogClose render={<Button className="mt-2 w-full rounded-full h-11" />}>
               Close
@@ -76,11 +76,10 @@ export function BookDemoModal({
           <>
             <DialogHeader>
               <DialogTitle className="font-serif text-xl text-foreground">
-                Book a <span>demo</span>
+                Avail a <span>service</span>
               </DialogTitle>
               <DialogDescription className="font-sans text-muted-foreground">
-                Tell us about your organization and we&apos;ll set up a time to
-                walk you through VERIS.
+                Enter your organization’s details and choose a VERIS tier.
               </DialogDescription>
             </DialogHeader>
 
@@ -205,7 +204,7 @@ export function BookDemoModal({
                       Submitting...
                     </>
                   ) : (
-                    "Submit request"
+                    "Submit service request"
                   )}
                 </Button>
               </DialogFooter>

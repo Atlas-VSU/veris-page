@@ -1,4 +1,4 @@
-import { HeroBlobs } from "./HeroBlobs";
+import { DraggableCutouts } from "@/features/shared";
 import styles from "./Home.module.css";
 
 import Link from "next/link";
@@ -28,15 +28,15 @@ export function Hero() {
           <div className={styles.actions}>
             <BookDemoModal
               triggerClassName={styles.action}
-              trigger="Book a demo"
+              trigger="Avail a service"
             />
             <Link href="/pricing">
               View pricing <ArrowRight size={18} />
             </Link>
           </div>
         </div>
-        <HeroBlobs side="left" />
-        <HeroBlobs side="right" />
+        <DraggableCutouts side="left" />
+        <DraggableCutouts side="right" />
       </div>
       <div className={styles.partners} data-reveal>
         <p>Powering Student Organizations</p>

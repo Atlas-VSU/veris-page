@@ -1,0 +1,47 @@
+.artwork {
+  composes: palette from "./Artwork.module.css";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 144px;
+  height: 66px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.artwork svg { position: absolute; overflow: visible; }
+.flower {
+  width: 118px;
+  top: -56px;
+  right: -40px;
+  fill: var(--sage);
+  rotate: -14deg;
+}
+.ticket {
+  width: 70px;
+  top: 3px;
+  right: 44px;
+  fill: var(--gold);
+  rotate: -13deg;
+  filter: drop-shadow(0 2px 2px rgb(44 44 36 / .13));
+}
+.star {
+  width: 25px;
+  top: 24px;
+  right: 22px;
+  fill: var(--red);
+  rotate: 18deg;
+}
+.artwork[data-variant="plus"] .flower { fill: var(--secondary); }
+.artwork[data-variant="plus"] .ticket { fill: var(--sky); }
+.artwork[data-variant="plus"] .star { fill: var(--green); }
+.artwork[data-variant="premium"] .flower { fill: var(--green); }
+.artwork[data-variant="premium"] .ticket { fill: var(--gold); rotate: -8deg; }
+.artwork[data-variant="ecosystem"] { width: 132px; height: 57px; }
+.artwork[data-variant="ecosystem"] .flower { fill: var(--sky); }
+.artwork[data-variant="ecosystem"] .ticket { width: 58px; top: 0; right: 38px; }
+.artwork[data-variant="ecosystem"] .star { fill: var(--green); width: 20px; top: 18px; }
+.artwork[data-variant="featured"] { width: 198px; height: 100px; }
+.artwork[data-variant="featured"] .flower { width: 162px; right: -45px; top: -72px; }
+.artwork[data-variant="featured"] .ticket { width: 94px; top: 7px; right: 66px; }
+.artwork[data-variant="featured"] .star { right: 33px; top: 40px; width: 32px; }

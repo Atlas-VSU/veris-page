@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { styleTemplates } from "../constants/mockData";
+import { serviceDescription } from "../utils/serviceDescription";
 import { supabase } from "@/lib/supabase/config";
 import { EcosystemItem } from "../types";
 import { serviceUrl, photoUrls } from "../utils/serviceUrls";
@@ -56,14 +57,15 @@ export function useServicesOverview() {
           const formattedData = data.map((item, index) => {
             const template = styleTemplates[index % styleTemplates.length];
             const firstPicture = photoUrls(item.pictures)[0] ?? null;
+            const description = serviceDescription(item.description);
             
             return {
               title: item.title || "Untitled",
-              description: item.description || "No description provided.",
+              description,
               organicShapeClass: template.organicShapeClass,
               hoverColorClass: template.hoverColorClass,
               modalDetails: {
-                fullDescription: item.description || "No description provided.",
+                fullDescription: description,
                 link: serviceUrl(item.link),
                 photo: firstPicture
               }

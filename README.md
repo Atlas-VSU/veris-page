@@ -1,153 +1,102 @@
-# VERIS Campus Marketing & Informational Site
+# VERIS website
 
-The official campus-wide marketing and informational web application for **VERIS**, showcasing its core software ecosystem: **CORAL**, **USSC Connect**, **VERIS Student Portal**, and the **E-Passport** campus tour platform. Includes guest bug reporting via email/Firebase.
+VERIS (`veris-page`) is the public marketing and informational website for VERIS, a software suite for campus student organizations and student councils. The site explains the VERIS products (CORAL, USSC Connect, VERIS Student Portal, and E-Passport), publishes subscription tiers and FAQs, accepts demo requests, and links to the [VERIS Helpdesk](https://veris-helpdesk.fc-ssc.online/) for issue reports.
 
----
+This guide is for developers setting up the project locally. For architecture conventions and design tokens, see [ARCHITECTURE.md](ARCHITECTURE.md) and [DESIGN_TOKENS.md](DESIGN_TOKENS.md).
 
-## Tech Stack
+## Tech stack
 
-- **Framework**: Next.js 16 (App Router), TypeScript
-- **Styling**: Tailwind CSS
-- **Icons**: Lucide React
-- **Backend / Services**: Supabase (Guest Bug Report submission & dynamic site content)
-- **Architecture**: Feature-Based Architecture (`src/features/`)
+The following table lists the main technologies in this repository:
 
----
+| Layer | Technology |
+| --- | --- |
+| Framework | Next.js 16 (App Router), React 19, TypeScript |
+| Styling and UI | Tailwind CSS 4, Base UI, Lucide React, Hugeicons |
+| Data and backend | Supabase (`@supabase/supabase-js`) and Supabase Edge Functions |
 
-## Repository Architecture
+## Before you begin
 
-```text
-src/
-├── app/                        # Next.js App Router (Routes & Layouts)
-│   ├── about/                  # About VERIS route
-│   ├── bug-report/             # Guest Bug Report route
-│   ├── contact/                # Contact route
-│   ├── faq/                    # Frequently Asked Questions route
-│   ├── pricing/                # Subscription Tiers & Pricing route
-│   ├── privacy/                # Privacy Policy route
-│   ├── services/               # Services overview route
-│   ├── terms/                  # Terms of Service route
-│   ├── layout.tsx              # Root layout with global navigation & footer
-│   └── page.tsx                # Home / Landing page route
-├── features/                   # Feature-Based Architecture (FBA)
-│   ├── landing/                # Hero, Call-to-Action, Testimonials, Key Benefits
-│   ├── services/               # Overview, CORAL, USSC Connect, VERIS Systems, E-Passport
-│   ├── pricing/                # Pricing Table, Tiers, Feature Comparison, FAQ
-│   ├── about/                  # Mission, Vision, Team Profiles, Press Mentions
-│   ├── faq/                    # General, Billing, Tech, Account, Security FAQ
-│   ├── contact/                # Contact Form, Department Info, Map Embed
-│   ├── bug-report/             # Guest Bug Reporting (Email / Firebase)
-│   ├── legal/                  # Terms of Service & Privacy Policy
-│   └── shared/                 # Shared UI (Navbar, Footer, Button, Input, Card)
-└── lib/                        # Core Infrastructure & Services
-    └── firebase/               # Firebase SDK client initialization & Firestore services
-```
+Make sure you have the following before you start:
 
----
+- Node.js 20 or later and npm.
+- A Supabase project URL and public anonymous key (request them from a project maintainer if you don't have access).
 
-## Data Model (Firebase / Guest Bug Report)
+## Set up and run locally
 
-- **`bug_reports` collection**:
-  - `id`: unique submission identifier
-  - `guest_email`: guest contact email
-  - `subject`: brief summary of the issue
-  - `description`: detailed bug description
-  - `category`: `general` | `technical` | `ui_ux` | `billing`
-  - `status`: `pending` | `in_review` | `resolved`
-  - `created_at`: timestamp of submission
+1. Clone the repository and open the project directory:
 
-*Note: Guest bug reports operate without account creation for friction-free communication.*
+   ```bash
+   git clone REPOSITORY_URL
+   cd veris-page
+   ```
 
----
+   Replace `REPOSITORY_URL` with the Git URL for this repository.
 
-## Core Task Checklist & Progress
+2. Install dependencies:
 
-Contributors can claim tasks from the checklist below:
-
-### 1. Home / Landing Page
-- [ ] Hero Section
-- [ ] Navigation Bar
-- [ ] Call to Action Buttons
-- [ ] Footer
-- [ ] Social Links
-- [ ] Testimonials Section
-- [ ] Key Benefits Section
-- [ ] Responsive Design
-
-### 2. Services / What VERIS Does
-- [ ] Service Overview
-- [ ] CORAL System Overview
-- [ ] USSC Connect Integration
-- [ ] VERIS Systems (CORAL Instance)
-- [ ] E-Passport Campus Tour Platform
-
-### 3. Subscription Tiers / Pricing
-- [ ] Pricing Table
-- [ ] Basic Tier Details
-- [ ] Plus Tier Details
-- [ ] Premium Tier Details
-- [ ] Feature Comparison Matrix
-- [ ] Pricing FAQ Section
-
-### 4. About VERIS
-- [ ] Mission Statement
-- [ ] Vision Statement
-- [ ] Team Profiles
-- [ ] Press Mentions
-
-### 5. Frequently Asked Questions (FAQ)
-- [ ] General Questions
-- [ ] Billing Questions
-- [ ] Technical Questions
-- [ ] Account Management
-- [ ] Security Questions
-- [ ] Contact Support Link
-
-### 6. Contact Information
-- [ ] Contact Form
-- [ ] Department Address
-- [ ] Phone Number
-- [ ] Email Address
-- [ ] Google Maps Embed
-
-### 7. Guest Bug Reporting
-- [ ] Guest Bug Report Form (No login required)
-- [ ] Email & Firebase Firestore Sync
-- [ ] Submission Confirmation Feedback
-
-### 8. Legal Pages
-- [ ] **Terms of Service**: Introduction, User Responsibilities, Account Terms, Payment Terms, Cancellation Policy, Modifications, Copyright, General Conditions, Limitation of Liability, Governing Law, Contact Info.
-- [ ] **Privacy Policy**: Information Collection, Usage, Protection, Cookie Policy, Third-Party Disclosure, User Rights, Policy Changes, Contact Info.
-
----
-
-## Run Locally
-
-### Prerequisites
-- Node.js (v18+ recommended)
-- npm or yarn
-
-### Setup Steps
-1. **Install dependencies**:
    ```bash
    npm install
    ```
 
-2. **Configure Environment Variables**:
-   Copy `.env.example` to `.env.local`:
-   ```bash
-   cp .env.example .env.local
-   ```
-   Fill in your Firebase project credentials in `.env.local` if testing guest bug report Firestore integration.
+3. Create a `.env.local` file in the repository root and add your Supabase credentials:
 
-3. **Run the Development Server**:
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=SUPABASE_PROJECT_URL
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=SUPABASE_ANON_KEY
+   ```
+
+   Replace `SUPABASE_PROJECT_URL` with your Supabase project URL and `SUPABASE_ANON_KEY` with its public anonymous key.
+
+4. Start the local development server:
+
    ```bash
    npm run dev
    ```
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-4. **Verify Code Quality**:
-   ```bash
-   npm run lint
-   npm run build
-   ```
+5. Open [http://localhost:3000](http://localhost:3000) in your browser and confirm that the homepage loads without errors.
+
+## Verify changes
+
+Run these checks before opening a pull request.
+
+- To run ESLint:
+
+  ```bash
+  npm run lint
+  ```
+
+- To run TypeScript type checking:
+
+  ```bash
+  npx tsc --noEmit
+  ```
+
+- To run the unit tests:
+
+  ```bash
+  node --test src/features/pricing/services/pricingContent.test.mjs supabase/functions/_shared/escapeHtml.test.mjs
+  ```
+
+- To run a production build:
+
+  ```bash
+  npm run build
+  ```
+
+## Project layout
+
+The codebase groups code by domain under `src/features/` instead of by technical layer:
+
+```text
+src/
+├── app/            # Next.js App Router pages (/, /services, /pricing, /about, /faq, /contact, /privacy, /terms)
+├── features/       # Domain modules: landing, services, pricing, about, faq, contact, legal, shared
+└── lib/            # Supabase client setup (supabase/config.ts) and shared helpers
+supabase/           # Database migrations, Edge Functions, and local Supabase config
+```
+
+## What's next
+
+- Read [ARCHITECTURE.md](ARCHITECTURE.md) for feature-module boundaries and Supabase data rules.
+- Read [DESIGN_TOKENS.md](DESIGN_TOKENS.md) for color, typography, and spacing tokens.
+- Update the external helpdesk link in `src/features/shared/constants.ts` if the support URL changes.

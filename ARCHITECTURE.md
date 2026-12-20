@@ -10,7 +10,7 @@ This document outlines the architectural patterns, directory organization rules,
 Code is organized by domain features (`src/features/<feature-name>`), NOT technical layers (`src/components/`, `src/services/`). Each feature folder contains everything needed for that domain:
 
 - `components/`: UI components specific to this feature.
-- `services/`: API and Firebase interaction functions.
+- `services/`: API and Supabase interaction functions.
 - `types/`: TypeScript definitions and interfaces.
 - `hooks/`: Custom React hooks specific to this domain logic.
 - `index.ts`: The **public API barrel export** for the feature.
@@ -43,7 +43,6 @@ src/
 │   ├── about/                  # Mission, Vision, Team, Press
 │   ├── faq/                    # Categorized FAQ module
 │   ├── contact/                # Contact form & department details
-│   ├── bug-report/             # Guest Bug Reporting flow
 │   ├── legal/                  # Terms of Service & Privacy Policy
 │   └── shared/                 # Reusable UI primitives & layouts
 └── lib/                        # Third-party SDK initializations & infra
@@ -56,7 +55,7 @@ src/
 
 - Supabase Client is initialized in `src/lib/supabase/config.ts`.
 - Environment variables (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`) are required for the client to initialize; these are safe to expose publicly, as access control is enforced via Row Level Security (RLS) policies on the database itself.
-- Guest bug report submissions are stored in the `bug_reports` table.
+- Navbar and Footer link to the external VERIS helpdesk through the shared `HELPDESK_URL` constant. The existing `bug_reports` table and its policies remain in the database.
 - Dynamic, editable site text (content that can be updated without a code change) is stored in the `site_content` table, using a key-value pattern.
 - RLS policies enforce: guests can insert into `bug_reports` but cannot read/update/delete; guests can read `site_content` but cannot write to it. Schema and policies are version-controlled as migration files under `supabase/migrations/`.
 

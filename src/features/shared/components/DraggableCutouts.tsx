@@ -1,8 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, type CSSProperties, type PointerEvent } from "react";
-import { cutoutPaths, createReleaseBurst } from "@/features/shared";
-import styles from "./Home.module.css";
+import { cutoutPaths } from "./cutoutPaths";
+import { createReleaseBurst } from "../utils/releaseBurst";
+import { releaseOnEscape } from "../utils/releaseOnEscape";
+import styles from "./LandingArtwork.module.css";
 
 // Each cutout uses the same 100-unit artboard.
 const shapes = {
@@ -66,7 +68,13 @@ function pullTransform(x: number, y: number, lift: number, stretch = 0) {
   return `translate(${x}px, ${y}px) rotate(${lean}deg) scale(${lift}) rotate(${direction}deg) scaleX(${1 + stretch}) rotate(${-direction}deg)`;
 }
 
-export function HeroBlobs({ side }: { side: "left" | "right" }) {
+const compactLeft: Cutout[] = [["flower", "sage", 50, 50, 54, -15]];
+const compactRight: Cutout[] = [["ticket", "gold", 50, 50, 56, 15]];
+
+export function DraggableCutouts({ side, compact = false }: { side: "left" | "right"; compact?: boolean }) {
+  const cutouts = compact
+    ? (side === "left" ? compactLeft : compactRight)
+    : (side === "left" ? left : right);
   const drag = useRef<Pull | null>(null);
   const dragged = useRef(false);
   const animations = useRef(new Map<HTMLButtonElement, Animation[]>());
@@ -88,7 +96,8 @@ export function HeroBlobs({ side }: { side: "left" | "right" }) {
     const x = start.baseX + local.x;
     const y = start.baseY + local.y;
     const distance = Math.hypot(x, y);
-    const ratio = 52 / Math.max(52, distance);
+    const limit = compact ? 30 : 52;
+    const ratio = limit / Math.max(limit, distance);
     start.x = x * ratio;
     start.y = y * ratio;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -106,7 +115,6 @@ export function HeroBlobs({ side }: { side: "left" | "right" }) {
     const currentTransform = getComputedStyle(element).transform;
     delete button.dataset.held;
     element.style.transform = "";
-    if (button.hasPointerCapture(start.id)) button.releasePointerCapture(start.id);
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const distance = Math.hypot(start.x, start.y);
@@ -147,7 +155,9 @@ export function HeroBlobs({ side }: { side: "left" | "right" }) {
     const running = animations.current;
     const onEscape = (event: KeyboardEvent) => {
       const active = drag.current;
-      if (event.key === "Escape" && active) release(active.button, true);
+      if (event.key !== "Escape" || !active) return;
+      release(active.button, true);
+      releaseOnEscape(active.button, active.id);
     };
     window.addEventListener("keydown", onEscape);
     return () => {
@@ -160,8 +170,8 @@ export function HeroBlobs({ side }: { side: "left" | "right" }) {
   }, [release]);
 
   return (
-    <div className={styles[side]}>
-      {(side === "left" ? left : right).map(([shape, ink, x, y, size, angle], i) => (
+    <div className={styles[side] + (compact ? " " + styles.compact : "")}>
+      {cutouts.map(([shape, ink, x, y, size, angle], i) => (
         <button
           key={i}
           type="button"
