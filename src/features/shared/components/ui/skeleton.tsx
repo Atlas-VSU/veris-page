@@ -1,10 +1,10 @@
 import { cn } from "@/lib/utils"
 
-function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
+function Skeleton({ className, ...props }: React.ComponentProps<"span">) {
   return (
-    <div
+    <span
       data-slot="skeleton"
-      className={cn("animate-pulse rounded-xl bg-muted", className)}
+      className={cn("block motion-safe:animate-pulse rounded-xl bg-muted", className)}
       {...props}
     />
   )
