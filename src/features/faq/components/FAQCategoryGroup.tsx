@@ -4,7 +4,7 @@ import {
   AccordionTrigger,
   AccordionContent,
   CardArtwork,
-  HELPDESK_URL,
+  HELPDESK_URL_SUBMIT_TICKET,
 } from "@/features/shared";
 import type { FAQItem } from "../types/faq.types";
 
@@ -35,7 +35,7 @@ export function FAQCategoryGroup({
               <p className="[overflow-wrap:anywhere]">
                 {faq.answer?.trim() === oldReportAnswer ? (
                   <>Report bugs and technical issues through the{" "}
-                    <a className="font-bold text-primary underline underline-offset-4" href={HELPDESK_URL}>VERIS Helpdesk</a>.
+                    <a className="font-bold text-primary underline underline-offset-4" href={HELPDESK_URL_SUBMIT_TICKET}>VERIS Helpdesk</a>.
                   </>
                 ) : faq.answer}
               </p>

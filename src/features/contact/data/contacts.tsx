@@ -1,3 +1,4 @@
+import { HELPDESK_URL } from "@/features/shared";
 import type { ContactEntry } from "../types";
 
 export const CONTACTS: ContactEntry[] = [
@@ -23,6 +24,10 @@ export const CONTACTS: ContactEntry[] = [
       {
         label: "veris-dev.fc-ssc.online",
         href: "https://veris-dev.fc-ssc.online/",
+      },
+      {
+        label: "Encountered a Problem?",
+        href: HELPDESK_URL,
       },
     ],
   },

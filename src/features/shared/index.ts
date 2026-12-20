@@ -13,7 +13,7 @@ export * from "./components/CompactIntro";
 export * from "./components/CardArtwork";
 export { HoloCard } from "./components/HoloCard";
 export { CardImage } from "./components/CardImage";
-export { HELPDESK_URL } from "./constants";
+export { HELPDESK_URL, HELPDESK_URL_SUBMIT_TICKET } from "./constants";
 export { YearSelect } from "./components/YearSelect";
 export const artworkPaletteClass = artworkStyles.palette;
 export * from "./components/ui/accordion";
