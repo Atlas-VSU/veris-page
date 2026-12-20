@@ -36,7 +36,7 @@ function IconRenderer({ icon, className }: { icon: NavLink["icon"]; className?: 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
-  const home = ["/", "/services", "/pricing", "/about", "/faq", "/contact"].includes(pathname);
+  const home = ["/", "/services", "/pricing", "/about", "/faq", "/contact", "/terms", "/privacy"].includes(pathname);
 
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
