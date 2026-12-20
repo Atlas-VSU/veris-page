@@ -13,19 +13,12 @@ export interface TeamMember {
   icon?: TeamMemberIcon;
 }
 
-export interface BlobCardProps {
-  title: string;
-  description: string;
-  bgClassName?: string;
-  textColorClassName?: string;
-  path: string;
-  viewBox: string;
-  className?: string;
-}
+export type FolderFlipDirection = "left" | "right";
 
 export interface TeamMemberCardProps {
   member: TeamMember;
   size?: "lg" | "md";
+  flipDirection?: FolderFlipDirection;
 }
 
 export type TeamMemberIcon =

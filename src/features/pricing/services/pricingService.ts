@@ -1,5 +1,6 @@
 import { supabase } from "@/lib/supabase/config";
-import { SubscriptionTier } from "../types";
+import type { SubscriptionTier } from "../types";
+import { applyPricingContent } from "./pricingContent";
 
 export const fallbackTiers: SubscriptionTier[] = [
   {
@@ -11,9 +12,7 @@ export const fallbackTiers: SubscriptionTier[] = [
     minimumNote: "Minimum 100 students · ₱200/yr floor",
     minStudents: 100,
     floorPrice: 200,
-    perStudentRate: 2,
     orgLimit: "1 Org Account",
-    organicClass: "organic-card-1",
     features: [
       "Secure login",
       "Dashboard with real-time attendance trends",
@@ -34,10 +33,8 @@ export const fallbackTiers: SubscriptionTier[] = [
     minimumNote: "Minimum 75 students · ₱225/yr floor",
     minStudents: 75,
     floorPrice: 225,
-    perStudentRate: 3,
     subtitle: "Everything from BASIC plan plus:",
     orgLimit: "Max 3 Org Accounts",
-    organicClass: "organic-card-2",
     features: [
       "Membership fees (semester, event, custom)",
       "Define fine types & standard amounts",
@@ -57,10 +54,8 @@ export const fallbackTiers: SubscriptionTier[] = [
     minimumNote: "Minimum 60 students · ₱240/yr floor",
     minStudents: 60,
     floorPrice: 240,
-    perStudentRate: 4,
     subtitle: "Everything from PLUS plan plus:",
     orgLimit: "Max 5 Org Accounts",
-    organicClass: "organic-card-3",
     features: [
       "Dedicated Student Portal Interface",
       "Student account via Google Sign-In",
@@ -71,16 +66,6 @@ export const fallbackTiers: SubscriptionTier[] = [
     ],
   },
 ];
-
-function parseFeatures(jsonStr?: string, fallback: string[] = []): string[] {
-  if (!jsonStr) return fallback;
-  try {
-    return JSON.parse(jsonStr) as string[];
-  } catch {
-    console.error("Failed to parse features JSON");
-    return fallback;
-  }
-}
 
 export async function getPricingTiers(): Promise<SubscriptionTier[] | null> {
   const { data, error } = await supabase
@@ -102,34 +87,5 @@ export async function getPricingTiers(): Promise<SubscriptionTier[] | null> {
     {} as Record<string, string>,
   );
 
-  return fallbackTiers.map((tier) => {
-    const prefix = `pricing_${tier.id}_`;
-
-    const rate = contentMap[`${prefix}rate`] ?? tier.rate;
-    const rateUnit = contentMap[`${prefix}rate_unit`] ?? tier.rateUnit;
-    const minStudents = contentMap[`${prefix}min_students`]
-      ? Number(contentMap[`${prefix}min_students`])
-      : tier.minStudents;
-    const floorPrice = contentMap[`${prefix}floor_price`]
-      ? Number(contentMap[`${prefix}floor_price`])
-      : tier.floorPrice;
-    const orgLimit = contentMap[`${prefix}org_limit`] ?? tier.orgLimit;
-    const features = parseFeatures(
-      contentMap[`${prefix}features`],
-      tier.features,
-    );
-
-    const minimumNote = `Minimum ${minStudents} students · ₱${floorPrice}/yr floor`;
-
-    return {
-      ...tier,
-      rate,
-      rateUnit,
-      minStudents,
-      floorPrice,
-      minimumNote,
-      orgLimit,
-      features,
-    };
-  });
+  return applyPricingContent(fallbackTiers, contentMap);
 }

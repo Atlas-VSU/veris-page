@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hero, TeamSection } from "@/features/about";
+import { AboutOverview } from "@/features/about";
 
 export const metadata: Metadata = {
   title: "About Us | VERIS",
@@ -8,10 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  return (
-    <>
-      <Hero />
-      <TeamSection />
-    </>
-  );
+  return <AboutOverview />;
 }

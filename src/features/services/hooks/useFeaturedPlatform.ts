@@ -1,78 +1,90 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { supabase } from "@/lib/supabase/config";
+import { useCallback, useState, useEffect } from "react";
+import { fetchFeaturedPlatform } from "../services/verisSystemsService";
+import { serviceUrl, photoUrls } from "../utils/serviceUrls";
+import { serviceDescription } from "../utils/serviceDescription";
 
-// Default fallback data for initial render or if db is empty
 const defaultFeaturedData = {
-  title: "Loading...",
-  description: "",
-  link: "#",
-  photos: [
-    '/screenshots/platform_mock_1.png',
-    '/screenshots/platform_mock_2.png',
-    '/screenshots/platform_mock_3.png'
-  ]
+  title: "VERIS",
+  description: serviceDescription(undefined),
+  link: undefined as string | undefined,
+  photos: [] as string[],
 };
 
 export function useFeaturedPlatform() {
   const [isFeaturedModalOpen, setIsFeaturedModalOpen] = useState(false);
-  const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
-  
   const [featuredData, setFeaturedData] = useState(defaultFeaturedData);
+  const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
+  const photos = featuredData.photos;
+  const currentSlideIndex = Math.max(0, photos.indexOf(selectedPhoto ?? ""));
 
   useEffect(() => {
+    let active = true;
+
     async function fetchData() {
       try {
-        const { data: featureData, error: featureError } = await supabase
-          .from('veris_systems')
-          .select('title, link, pictures, description')
-          .eq('is_feature', true)
-          .limit(1);
+        const { data, error } = await fetchFeaturedPlatform();
 
-        if (featureError) {
-          console.warn("Could not fetch Featured Platform data from Supabase:", featureError);
-        } else if (featureData && featureData.length > 0) {
-          const item = featureData[0];
-          let photos = [
-            '/screenshots/platform_mock_1.png',
-            '/screenshots/platform_mock_2.png',
-            '/screenshots/platform_mock_3.png'
-          ];
-          
-          if (item.pictures && Array.isArray(item.pictures) && item.pictures.length > 0) {
-            photos = item.pictures.filter(Boolean);
-          }
-          
-          setFeaturedData({
-            title: item.title || "Untitled Platform",
-            description: item.description || "No description provided.",
-            link: item.link || "#",
-            photos: photos
-          });
+        if (error) {
+          console.warn("Could not fetch Featured Platform data from Supabase:", error);
+          return;
         }
-      } catch (err) {
-        console.error("Unexpected error fetching Featured Platform data:", err);
+        const item = data?.[0];
+        if (!item || !active) return;
+
+        setFeaturedData({
+          title: item.title || "Untitled Platform",
+          description: serviceDescription(item.description),
+          link: serviceUrl(item.link),
+          photos: photoUrls(item.pictures),
+        });
+      } catch (error) {
+        console.error("Unexpected error fetching Featured Platform data:", error);
       }
     }
-    
+
     fetchData();
+    return () => { active = false; };
   }, []);
 
-  useEffect(() => {
-    if (isFeaturedModalOpen) return;
+  const changeSlide = useCallback((step: number) => {
+    if (photos.length < 2) return;
+    setSelectedPhoto((previous) => {
+      const index = Math.max(0, photos.indexOf(previous ?? ""));
+      return photos[(index + step + photos.length) % photos.length];
+    });
+  }, [photos]);
 
-    const interval = setInterval(() => {
-      setCurrentSlideIndex((prev) => (prev + 1) % featuredData.photos.length);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, [featuredData.photos.length, isFeaturedModalOpen]);
+  function removePhoto(url: string) {
+    setFeaturedData((previous) => previous.photos.includes(url) ? {
+      ...previous,
+      photos: previous.photos.filter((photo) => photo !== url),
+    } : previous);
+  }
+
+  useEffect(() => {
+    if (isFeaturedModalOpen || photos.length < 2) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let interval: ReturnType<typeof setInterval> | undefined;
+    function syncMotion() {
+      clearInterval(interval);
+      if (!motion.matches) interval = setInterval(() => changeSlide(1), 4000);
+    }
+    syncMotion();
+    motion.addEventListener("change", syncMotion);
+    return () => {
+      motion.removeEventListener("change", syncMotion);
+      clearInterval(interval);
+    };
+  }, [photos.length, isFeaturedModalOpen, changeSlide]);
 
   return {
-    isFeaturedModalOpen,
+    isFeaturedModalOpen: isFeaturedModalOpen && photos.length > 0,
     setIsFeaturedModalOpen,
     currentSlideIndex,
-    setCurrentSlideIndex,
-    featuredData
+    changeSlide,
+    removePhoto,
+    featuredData,
   };
 }

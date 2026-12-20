@@ -1,4 +1,4 @@
-import { Hero, KeyBenefits, Testimonials } from "@/features/landing";
+import { HomeMotion, Hero, KeyBenefits, Testimonials } from "@/features/landing";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -6,10 +6,10 @@ export const metadata: Metadata = {
 };
 export default function Home() {
   return (
-    <div className="space-y-16">
+    <HomeMotion>
       <Hero />
       <KeyBenefits />
       <Testimonials />
-    </div>
+    </HomeMotion>
   );
 }

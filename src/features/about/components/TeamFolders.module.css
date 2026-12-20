@@ -1,0 +1,315 @@
+.rows {
+  display: grid;
+  gap: 38px;
+}
+
+.row {
+  position: relative;
+  padding: 17px 0 38px;
+}
+
+.rope {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 72px;
+  cursor: grab;
+  touch-action: none;
+  z-index: 2;
+  border-radius: 12px;
+}
+
+.rope:active { cursor: grabbing; }
+
+.decorativeRope { display: none; }
+
+.rope svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--secondary);
+  stroke-width: 3px;
+  stroke-linecap: round;
+  filter: drop-shadow(0 2px 1px rgb(44 44 36 / .16));
+  pointer-events: none;
+}
+
+.pin {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  top: 11px;
+  left: 0;
+  background: var(--primary);
+  border-radius: 50%;
+  border: 2px solid var(--background);
+  box-shadow: 0 2px 3px rgb(44 44 36 / .22);
+  pointer-events: none;
+}
+
+.pin:last-child { left: auto; right: 0; }
+
+.folders {
+  display: grid;
+  align-items: stretch;
+  --gap: clamp(12px, 3vw, 44px);
+  gap: var(--gap);
+  padding-inline: calc(var(--gap) / 2);
+}
+
+.hanger {
+  min-width: 0;
+  max-width: 230px;
+  width: 100%;
+  justify-self: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transform-origin: top center;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.swing {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: 40px;
+  transform-origin: top center;
+}
+
+.clipButton::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: calc(50% - 6px);
+  height: 49px;
+  width: 12px;
+  border-radius: 5px;
+  background: var(--secondary);
+  border: 1px solid color-mix(in srgb, var(--secondary) 70%, var(--foreground));
+  box-shadow: 1px 2px 2px rgb(44 44 36 / .25);
+  pointer-events: none;
+}
+
+.clipButton {
+  position: absolute;
+  z-index: 3;
+  top: -4px;
+  left: calc(50% - 22px);
+  width: 44px;
+  height: 49px;
+  border-radius: 5px;
+  cursor: pointer;
+  touch-action: manipulation;
+  pointer-events: auto;
+}
+
+.clipButton:not([aria-disabled="true"]):is(:hover, :focus-visible)::before {
+  filter: brightness(1.15);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 50%, transparent), 1px 2px 2px rgb(44 44 36 / .25);
+}
+.clipButton[data-clicks="1"]::before { background: color-mix(in srgb, var(--secondary) 70%, var(--card)); }
+.clipButton[data-clicks="2"]::before { background: color-mix(in srgb, var(--secondary) 40%, var(--card)); }
+.clipButton[data-clicks="2"]::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  top: 20px;
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 9px;
+  background: var(--foreground);
+  clip-path: polygon(0 15%, 38% 42%, 58% 0, 76% 42%, 100% 22%, 100% 56%, 76% 78%, 58% 36%, 38% 78%, 0 50%);
+  pointer-events: none;
+}
+.clipButton:not([aria-disabled="true"]):active::before { filter: brightness(.85); }
+.clipButton:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.clipButton[aria-disabled="true"] { cursor: default; }
+
+.folderSlot {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.folderSlot[data-phase="idle"] { pointer-events: auto; }
+.folderSlot[data-phase="dropping"] { animation: folder-fall 550ms ease-in both; }
+.folderSlot[data-phase="hidden"] { visibility: hidden; }
+.folderSlot[data-phase="returning"] { animation: folder-return 350ms ease-out both; }
+
+@keyframes folder-fall {
+  to { transform: translateY(120px) rotate(8deg); opacity: 0; }
+}
+
+@keyframes folder-return {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.folder {
+  --paper-margin: 12px;
+  --paper-inset: 12px;
+  perspective: 760px;
+  position: relative;
+  flex: 1;
+  background: var(--gold, #e9b661);
+  padding: var(--paper-inset);
+  border-radius: 0 20px 20px 20px;
+  box-shadow: 0 12px 24px -12px rgb(44 44 36 / .24);
+}
+
+.burstHost {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  z-index: 4;
+  pointer-events: none;
+}
+.folderButton {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rope,
+  .folderButton { display: none; }
+
+  .decorativeRope {
+    display: block;
+    pointer-events: none;
+  }
+
+  .hanger { transform: none !important; }
+  .folderSlot[data-phase="dropping"] { animation-name: folder-fade-out; animation-duration: 200ms; }
+}
+
+@keyframes folder-fade-out {
+  to { opacity: 0; }
+}
+.folder::before {
+  content: "";
+  position: absolute;
+  width: 48%;
+  height: 19px;
+  bottom: 100%;
+  left: 0;
+  border-radius: 16px 28px 0 0;
+  background: inherit;
+}
+
+.backingPaper,
+.paper {
+  border-radius: 3px;
+  background:
+    linear-gradient(color-mix(in srgb, var(--secondary) 40%, transparent) 0 0)
+    var(--paper-margin) 0 / 1px 100% no-repeat,
+    var(--card);
+}
+
+.backingPaper {
+  position: absolute;
+  inset: calc(var(--paper-inset) - 5px) calc(var(--paper-inset) - 3px) var(--paper-inset) calc(var(--paper-inset) - 2px);
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(color-mix(in srgb, var(--secondary) 45%, transparent) 0 0)
+      var(--paper-margin) 0 / 1px 100% no-repeat,
+    repeating-linear-gradient(to bottom, transparent 0 17px, color-mix(in srgb, var(--primary) 22%, transparent) 17px 18px),
+    color-mix(in srgb, var(--card) 90%, var(--accent));
+  box-shadow:
+    3px -4px 0 var(--muted),
+    4px -5px 0 rgb(44 44 36 / .12),
+    -2px -8px 0 var(--background),
+    -2px -9px 1px rgb(44 44 36 / .12);
+}
+
+.paper {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: 16px 8px 14px 18px;
+  box-shadow: 0 2px 5px rgb(44 44 36 / .12);
+}
+.backingPaper::before, .backingPaper::after, .paper::before, .paper::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  left: 3px;
+  border-radius: 50%;
+  background: var(--gold, #e9b661);
+  box-shadow: inset 1px 1px 2px rgb(44 44 36 / .24);
+}
+
+.backingPaper::before, .paper::before { top: 26%; }
+.backingPaper::after, .paper::after { bottom: 26%; }
+
+@media (max-width: 639px) {
+  .folder { --paper-inset: 8px; --paper-margin: 9px; border-radius: 0 15px 15px 15px; }
+  .paper { padding: 12px 5px 12px 13px; }
+  .backingPaper::before, .backingPaper::after, .paper::before, .paper::after { width: 5px; height: 5px; left: 2px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .clipButton::before { transition: transform 140ms ease, background-color 140ms ease; }
+  .clipButton[data-clicks="1"]::before { transform: translateY(-2px) rotate(-4deg); }
+  .clipButton[data-clicks="2"]::before { transform: translateY(-4px) rotate(7deg); }
+  .clipButton[data-clicks="2"]::after { transform: translateY(-4px) rotate(7deg); }
+
+  .hanger {
+    --folder-delay: 0ms;
+  }
+
+  .hanger:nth-child(2) { --folder-delay: 65ms; }
+  .hanger:nth-child(3) { --folder-delay: 130ms; }
+  .hanger:nth-child(4) { --folder-delay: 195ms; }
+
+  .swing {
+    animation: folder-swing 5.5s ease-in-out infinite;
+  }
+
+  .hanger:nth-child(even) .swing {
+    animation-duration: 6s;
+    animation-direction: reverse;
+    animation-delay: -2s;
+  }
+
+  .hanger:nth-child(3) .swing { animation-delay: -3.5s; }
+}
+
+@keyframes folder-swing {
+  0%, 100% { rotate: -1.2deg; }
+  50% { rotate: 1.2deg; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paper[data-flip] {
+    backface-visibility: hidden;
+    animation: paper-turn 650ms cubic-bezier(.22, .7, .25, 1) var(--folder-delay, 0ms) backwards;
+  }
+
+  .paper[data-flip="left"] {
+    transform-origin: right center;
+    --turn-angle: -82deg;
+  }
+
+  .paper[data-flip="right"] {
+    transform-origin: left center;
+    --turn-angle: 82deg;
+  }
+}
+
+@keyframes paper-turn {
+  0% { transform: rotateY(var(--turn-angle)); filter: brightness(.76); }
+  50% { filter: brightness(.92); }
+  100% { transform: rotateY(0); filter: brightness(1); }
+}

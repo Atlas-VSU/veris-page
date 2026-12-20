@@ -1,140 +1,216 @@
-import React from "react";
-import type {
-  DevServiceFeatureItem,
-  KeyBenefitItem,
-  KeyBenefitsProps,
-} from "../types/types";
-import { DEFAULT_BENEFITS, DEFAULT_TRUST_FEATURES } from "../data/data";
-import {
-  getAnimationDelayClass,
-  getBenefitIcon,
-  getOrganicShapeClass,
-  getTrustIcon,
-} from "../helperFunction/keyBenefit";
+"use client";
 
-const DefaultBenefits: KeyBenefitItem[] = DEFAULT_BENEFITS;
-const DefaultTrustFeatures: DevServiceFeatureItem[] = DEFAULT_TRUST_FEATURES;
+import React, { useCallback, useEffect, useRef } from "react";
+import {
+  IdCard,
+  ClipboardCheck,
+  Stamp,
+  School,
+  GraduationCap,
+  Clock3,
+  FileText,
+  BookOpen,
+} from "lucide-react";
+import styles from "./Home.module.css";
+import { createReleaseBurst } from "@/features/shared";
+
+import type { KeyBenefitItem, KeyBenefitsProps } from "../types/types";
+import { DEFAULT_BENEFITS, DEFAULT_TRUST_FEATURES } from "../data/landing";
+
+const scenes = {
+  "user-check": [BookOpen, IdCard],
+  "shield-check": [Clock3, ClipboardCheck],
+  zap: [FileText, Stamp],
+  sparkles: [School, GraduationCap],
+};
+
+const motions: Record<keyof typeof scenes, { base: Keyframe[]; detail: Keyframe[]; direction: number }> = {
+  "user-check": {
+    base: [
+      { transform: "none" },
+      { transform: "rotate(-7deg) scale(.94, 1.04)", offset: .3 },
+      { transform: "rotate(3deg)", offset: .65 },
+      { transform: "none" },
+    ],
+    detail: [
+      { transform: "none" },
+      { transform: "translate(-42%, -28%) rotate(-12deg) scale(.78)", offset: .25 },
+      { transform: "translate(25%, -36%) rotate(6deg) scale(1.16)", offset: .60 },
+      { transform: "none" },
+    ],
+    direction: -.65,
+  },
+  "shield-check": {
+    base: [
+      { transform: "none" },
+      { transform: "rotate(-6deg)", offset: .22 },
+      { transform: "rotate(5deg)", offset: .45 },
+      { transform: "none" },
+    ],
+    detail: [
+      { transform: "none" },
+      { transform: "translateY(8%) scale(.94)", offset: .3 },
+      { transform: "translateY(-20%) scale(1.12)", offset: .58 },
+      { transform: "none" },
+    ],
+    direction: -Math.PI / 2,
+  },
+  zap: {
+    base: [
+      { transform: "none" },
+      { transform: "none", offset: .38 },
+      { transform: "translateY(10%) rotate(-5deg) scale(1.04, .92)", offset: .54 },
+      { transform: "translateY(-4%)", offset: .74 },
+      { transform: "none" },
+    ],
+    detail: [
+      { transform: "none" },
+      { transform: "translate(-15%, -58%) rotate(-12deg)", offset: .28 },
+      { transform: "translate(-30%, 0) scale(1.08, .86)", offset: .5 },
+      { transform: "translateY(-12%) scale(.98, 1.08)", offset: .7 },
+      { transform: "none" },
+    ],
+    direction: -2.25,
+  },
+  sparkles: {
+    base: [
+      { transform: "none" },
+      { transform: "translateY(7%) scale(1.08, .94)", offset: .22 },
+      { transform: "translateY(-3%) rotate(3deg)", offset: .68 },
+      { transform: "none" },
+    ],
+    detail: [
+      { transform: "none" },
+      { transform: "translateY(11%) rotate(-12deg) scale(.9)", offset: .14 },
+      { transform: "translate(-5%, -92%) rotate(28deg) scale(1.15)", offset: .45 },
+      { transform: "translate(12%, -22%) rotate(-8deg)", offset: .75 },
+      { transform: "none" },
+    ],
+    direction: -Math.PI / 2,
+  },
+};
+
+function Benefit({ item }: { item: KeyBenefitItem }) {
+  const scene = item.iconName ?? "sparkles";
+  const [Base, Detail] = scenes[scene];
+  const art = useRef<HTMLDivElement>(null);
+  const base = useRef<SVGSVGElement>(null);
+  const detail = useRef<SVGSVGElement>(null);
+  const animations = useRef<Animation[]>([]);
+  const feedbackTimer = useRef<number | undefined>(undefined);
+
+  const clear = useCallback(() => {
+    animations.current.forEach((animation) => animation.cancel());
+    animations.current = [];
+    window.clearTimeout(feedbackTimer.current);
+    if (art.current) {
+      delete art.current.dataset.active;
+    }
+  }, []);
+
+  useEffect(() => clear, [clear]);
+
+  function play() {
+    const host = art.current;
+    const first = base.current;
+    const second = detail.current;
+    if (!host || !first || !second) return;
+    clear();
+    host.dataset.active = "";
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      feedbackTimer.current = window.setTimeout(clear, 350);
+      return;
+    }
+
+    const motion = motions[scene];
+    const options = { duration: 680, easing: "ease-in-out" };
+    const primary = first.animate(motion.base, options);
+    const secondary = second.animate(motion.detail, options);
+    const running = [primary, secondary];
+
+    if (scene === "shield-check") {
+      const hands = first.querySelector("path");
+      if (hands) {
+        running.push(hands.animate([
+          { transform: "rotate(0deg)" },
+          { transform: "rotate(360deg)" },
+        ], { duration: 480, easing: "steps(4, end)" }));
+      }
+      const check = second.querySelector<SVGPathElement>("path:last-child");
+      if (check) {
+        const length = String(check.getTotalLength());
+        running.push(check.animate([
+          { strokeDasharray: length, strokeDashoffset: length },
+          { strokeDasharray: length, strokeDashoffset: length, offset: .35 },
+          { strokeDasharray: length, strokeDashoffset: "0", offset: .64 },
+          { strokeDasharray: length, strokeDashoffset: "0" },
+        ], options));
+      }
+    }
+    running.push(...createReleaseBurst(host, motion.direction, first.clientWidth));
+    animations.current = running;
+    primary.onfinish = () => {
+      if (animations.current[0] === primary) clear();
+    };
+  }
+
+  return (
+    <article data-reveal className={styles.benefit}>
+      <div ref={art} className={styles.art} data-scene={scene} aria-hidden="true">
+        <div>
+          <Base ref={base} size={88} strokeWidth={1.25} />
+          <Detail ref={detail} size={64} strokeWidth={1.5} />
+        </div>
+      </div>
+      <div>
+        {item.badge && <span className={styles.label}>{item.badge}</span>}
+        <h3 className="mt-2 mb-3 text-2xl font-serif font-bold">
+          <button type="button" className={styles.benefitTitle} onClick={play} aria-label={`Animate ${item.title}`}>
+            {item.title}
+          </button>
+        </h3>
+        <p className="leading-relaxed">{item.description}</p>
+      </div>
+    </article>
+  );
+}
 
 export const KeyBenefits: React.FC<KeyBenefitsProps> = ({
-  sectionTitle = "Designed for Seamless Organizational Operations",
-  sectionSubtitle = "Real outcomes that eliminate administrative chaos, speed up enrollment, and build long-term trust.",
-  benefits = DefaultBenefits,
-  trustTitle = "Built to Last: The Dev Service Behind VERIS",
-  trustSubtitle = "Backing your campus with institutional continuity and dedicated in-house engineering.",
-  trustFeatures = DefaultTrustFeatures,
+  sectionTitle = "From registration to clearance",
+  sectionSubtitle = "Students can see what they owe. Officers can see who’s cleared for the next event.",
+  benefits = DEFAULT_BENEFITS,
+  trustTitle = "Built to last beyond your term",
+  trustSubtitle = "When new officers take over, the VERIS team keeps your organization’s system running.",
+  trustFeatures = DEFAULT_TRUST_FEATURES,
   className = "",
 }) => {
   return (
-    <section
-      className={`w-full bg-background text-foreground py-16 px-4 md:px-8 lg:px-12 ${className}`}
-    >
-      <div className="pt-12 border-t border-border max-w-7xl mx-auto space-y-20">
-        {/* ========================================== */}
-        {/* Primary Section: Key Benefits & Impact     */}
-        {/* ========================================== */}
+    <section className={`${styles.section} ${className}`}>
+      <header className={styles.intro}>
+        <h2>{sectionTitle}</h2>
+        <p>{sectionSubtitle}</p>
+      </header>
+      <div className={styles.benefits}>
+        {benefits.map((item) => <Benefit key={item.id} item={item} />)}
+      </div>
+      <div className={styles.support} data-reveal>
         <div>
-          {/* Header */}
-          <div className="text-center max-w-3xl mx-auto mb-12 space-y-4 animate-fade-in">
-            <span className="inline-block text-xs uppercase tracking-widest font-semibold px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
-              Key Benefits & Impact
-            </span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif text-foreground font-bold leading-tight">
-              {sectionTitle}
-            </h2>
-            <p className="text-muted-foreground text-base md:text-lg">
-              {sectionSubtitle}
-            </p>
-          </div>
-
-          {/* Benefits Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {benefits.map((item, index) => {
-              const Icon = getBenefitIcon(item.iconName);
-              const shapeClass = getOrganicShapeClass(index);
-              const delayClass = getAnimationDelayClass(index);
-
-              return (
-                <div
-                  key={item.id}
-                  className={`group relative p-8 bg-card border border-border transition-all duration-300 hover:-translate-y-1.5 shadow-soft hover:shadow-float ${shapeClass} animate-fade-in-up ${delayClass}`}
-                >
-                  <div className="flex flex-col h-full justify-between space-y-6">
-                    <div className="space-y-4">
-                      {/* Top Row: Icon & Audience Badge */}
-                      <div className="flex items-center justify-between">
-                        <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                          <Icon className="w-6 h-6" />
-                        </div>
-                        {item.badge && (
-                          <span className="text-xs font-semibold px-3 py-1 rounded-full bg-accent/40 text-accent-foreground border border-border/50">
-                            {item.badge}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Title & Description */}
-                      <h3 className="text-xl md:text-2xl font-serif font-semibold text-foreground group-hover:text-primary transition-colors">
-                        {item.title}
-                      </h3>
-                      <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
-                        {item.description}
-                      </p>
-                    </div>
-
-                    {/* Subtle accent bar */}
-                    <div className="w-12 h-1 bg-secondary/30 rounded-full group-hover:w-full transition-all duration-500" />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <h2>{trustTitle}</h2>
+          <p>{trustSubtitle}</p>
         </div>
-
-        {/* ========================================== */}
-        {/* Secondary Section: Dev Service & Trust     */}
-        {/* ========================================== */}
-        <div className="pt-12 border-t border-border">
-          <div className="bg-muted/40 rounded-3xl p-8 md:p-12 border border-border/80 shadow-soft">
-            {/* Header */}
-            <div className="max-w-2xl mb-10 space-y-2">
-              <span className="text-xs uppercase tracking-wider font-semibold text-secondary">
-                Engineering & Continuity
-              </span>
-              <h3 className="text-2xl md:text-3xl font-serif font-bold text-foreground">
-                {trustTitle}
-              </h3>
-              <p className="text-muted-foreground text-sm md:text-base">
-                {trustSubtitle}
-              </p>
-            </div>
-
-            {/* Trust Features Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {trustFeatures.map((feature, idx) => {
-                const Icon = getTrustIcon(feature.iconName);
-                return (
-                  <div
-                    key={feature.id}
-                    className="p-5 bg-card/80 rounded-2xl border border-border/60 hover:border-primary/40 transition-all duration-200"
-                  >
-                    <div className="w-10 h-10 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center mb-4">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <h4 className="font-semibold text-foreground text-base mb-2">
-                      {feature.title}
-                    </h4>
-                    <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
-                      {feature.description}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+        <div className={styles.folder}>
+          <ol>
+            {trustFeatures.map((feature) => (
+              <li key={feature.id}>
+                <div>
+                  <h3>{feature.title}</h3>
+                  <p>{feature.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
   );
 };
-
-export default KeyBenefits;

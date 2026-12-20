@@ -1,5 +1,5 @@
-import { PricingTable } from "@/features/pricing";
-import { getPricingTiers, fallbackTiers } from "@/features/pricing/services/pricingService";
+import { PricingTable, getPricingTiers, fallbackTiers } from "@/features/pricing";
+import { LandingPage } from "@/features/shared";
 
 export const revalidate = 60;
 
@@ -12,8 +12,8 @@ export default async function PricingPage() {
   const tiers = (await getPricingTiers()) ?? fallbackTiers;
 
   return (
-    <div className="min-h-screen bg-background text-foreground animate-page-enter">
+    <LandingPage>
       <PricingTable tiers={tiers} />
-    </div>
+    </LandingPage>
   );
 }

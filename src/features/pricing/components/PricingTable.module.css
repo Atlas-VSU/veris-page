@@ -1,0 +1,81 @@
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 20px;
+  width: min(92%, 72rem);
+  margin: 0 auto clamp(64px, 8vw, 112px);
+}
+.tier {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 7;
+  align-items: start;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  padding: clamp(20px, 2.3vw, 32px);
+  padding-top: 64px;
+  border: 1px solid var(--border);
+  border-radius: 24px 36px 24px 30px;
+  background: var(--card);
+  color: var(--foreground);
+}
+.tier[data-tier="plus"] { border: 2px solid var(--secondary); }
+.tier[data-tier="premium"] {
+  border: 2px solid var(--primary);
+}
+.tier h2 {
+  font-family: var(--font-fraunces), serif;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+.tagline { font-size: 1rem; line-height: 1.4; }
+.rate {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.rate strong { font-size: clamp(2rem, 3.5vw, 3.25rem); line-height: 1; font-weight: 600; letter-spacing: -.055em; color: var(--primary); }
+
+.rate > * { min-width: 0; }
+.rate span, .minimum { font-size: .875rem; }
+.limit { font-size: .9375rem; font-weight: 700; }
+.subtitle { border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent); padding-top: 16px; margin-top: 10px; font-size: .9375rem; font-weight: 700; }
+.features { display: grid; gap: 12px; font-size: .9375rem; line-height: 1.45; }
+.features li { display: flex; gap: 10px; align-items: flex-start; }
+.features svg { flex-shrink: 0; color: var(--primary); margin-top: 2px; }
+
+@media (max-width: 900px) {
+  .tiers { grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 520px; }
+  .tier { grid-template-rows: auto; grid-row: auto; gap: 12px; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tier:hover {
+    box-shadow: 0 12px 30px -12px rgb(44 44 36 / .24);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tier {
+    transition: transform 240ms ease, box-shadow 240ms ease;
+  }
+
+  .tier > [data-variant] {
+    transform-origin: top right;
+    transition: transform 280ms ease;
+  }
+
+  .tier:hover {
+    transform: translateY(-4px);
+  }
+
+  .tier:hover > [data-variant] {
+    transform: translateX(-3px) rotate(-3deg);
+  }
+}

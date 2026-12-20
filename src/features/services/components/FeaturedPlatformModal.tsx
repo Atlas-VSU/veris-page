@@ -1,57 +1,64 @@
 "use client";
 
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Dialog, DialogArtwork, DialogTitle, OrganicDialog } from "@/features/shared";
+import { ServiceImage } from "./ServiceImage";
+import type { FeaturedPlatformModalProps } from "../types";
 
-import { FeaturedPlatformModalProps } from "../types";
-
-export function FeaturedPlatformModal({ 
-  isOpen, 
-  onClose, 
-  photoUrl, 
-  onNext, 
-  onPrev, 
-  hasMultiplePhotos 
+export function FeaturedPlatformModal({
+  isOpen,
+  onClose,
+  photoUrl,
+  onNext,
+  onPrev,
+  hasMultiplePhotos,
+  onPhotoError,
 }: FeaturedPlatformModalProps) {
-  if (!isOpen) return null;
-  
-  return (
-    <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm animate-fade-in" 
-      onClick={onClose}
-    >
-      <div 
-        className="relative max-w-5xl w-full mx-auto animate-zoom-in" 
-        onClick={e => e.stopPropagation()}
+  const navigation = hasMultiplePhotos && (
+    <div className="flex items-center justify-center gap-4">
+      <button
+        type="button"
+        aria-label="Previous image"
+        onClick={onPrev}
+        className="size-11 grid place-items-center rounded-full bg-primary text-primary-foreground hover:bg-foreground shadow-soft cursor-pointer"
       >
-        <button 
-          onClick={onClose}
-          className="absolute -top-12 right-0 md:-right-12 md:top-0 w-10 h-10 rounded-full bg-muted/50 hover:bg-muted flex items-center justify-center text-foreground transition-colors z-10"
-        >
-          <X className="w-5 h-5" />
-        </button>
-
-        {hasMultiplePhotos && (
-          <>
-            <button
-              onClick={(e) => { e.stopPropagation(); onPrev(); }}
-              className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-background/80 hover:bg-background shadow-lg flex items-center justify-center text-foreground transition-colors z-10"
-            >
-              <ChevronLeft className="w-6 h-6" />
-            </button>
-            <button
-              onClick={(e) => { e.stopPropagation(); onNext(); }}
-              className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-background/80 hover:bg-background shadow-lg flex items-center justify-center text-foreground transition-colors z-10"
-            >
-              <ChevronRight className="w-6 h-6" />
-            </button>
-          </>
-        )}
-        <img 
-          src={photoUrl} 
-          alt="Platform Mockup Full" 
-          className="w-full h-auto max-h-[85vh] object-contain rounded-3xl shadow-2xl bg-muted/20"
-        />
-      </div>
+        <ChevronLeft aria-hidden="true" className="size-6" />
+      </button>
+      <button
+        type="button"
+        aria-label="Next image"
+        onClick={onNext}
+        className="size-11 grid place-items-center rounded-full bg-primary text-primary-foreground hover:bg-foreground shadow-soft cursor-pointer"
+      >
+        <ChevronRight aria-hidden="true" className="size-6" />
+      </button>
     </div>
+  );
+  return (
+    <Dialog open={isOpen} onOpenChange={(open) => { if (!open) onClose(); }}>
+      <OrganicDialog
+        layout="media"
+        artwork={<DialogArtwork />}
+        actions={navigation}
+        onKeyDown={(event) => {
+          if (!hasMultiplePhotos) return;
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            onPrev();
+          } else if (event.key === "ArrowRight") {
+            event.preventDefault();
+            onNext();
+          }
+        }}
+      >
+        <DialogTitle className="sr-only">Featured platform viewer</DialogTitle>
+        <ServiceImage
+          src={photoUrl}
+          onError={() => onPhotoError(photoUrl)}
+          alt="Platform Mockup Full"
+          className="relative block w-full aspect-video max-h-[max(120px,calc(100dvh-212px))] overflow-hidden rounded-2xl bg-muted"
+        />
+      </OrganicDialog>
+    </Dialog>
   );
 }

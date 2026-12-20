@@ -1,3 +1,4 @@
+import { LandingPage } from "@/features/shared";
 import { ContactOverview } from "@/features/contact";
 import type { Metadata } from "next";
 
@@ -7,8 +8,8 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="py-8">
+    <LandingPage>
       <ContactOverview />
-    </div>
+    </LandingPage>
   );
 }

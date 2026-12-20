@@ -1,10 +1,12 @@
+import { escapeHtml } from "../_shared/escapeHtml.ts";
+
 Deno.serve(async (req) => {
   let record;
   try {
     const body = await req.json();
     record = body.record;
-  } catch (err) {
-    console.error("Failed to parse request body:", err);
+  } catch {
+    console.error("Failed to parse request body");
     return new Response(JSON.stringify({ error: "Invalid request body" }), {
       status: 400,
       headers: { "Content-Type": "application/json" },
@@ -21,7 +23,7 @@ Deno.serve(async (req) => {
   const { org_name, org_email, requester_name, student_id, tier } = record;
 
   if (!org_name || !org_email || !requester_name || !student_id || !tier) {
-    console.error("Missing required fields:", record);
+    console.error("Missing required subscription fields");
     return new Response(JSON.stringify({ error: "Missing required subscription fields" }), {
       status: 400,
       headers: { "Content-Type": "application/json" },
@@ -33,7 +35,7 @@ Deno.serve(async (req) => {
     plus: "#2563eb",
     premium: "#7c3aed",
   };
-  const tierColor = tierColors[tier] || "#6b7280";
+  const tierColor = Object.hasOwn(tierColors, tier) ? tierColors[tier] : "#6b7280";
 
   const emailHtml = `
     <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px; border: 1px solid #e5e7eb; border-radius: 8px;">
@@ -43,24 +45,24 @@ Deno.serve(async (req) => {
       <table style="width: 100%; border-collapse: collapse;">
         <tr>
           <td style="padding: 8px 0; color: #6b7280;">Organization</td>
-          <td style="padding: 8px 0; font-weight: bold; color: #111827;">${org_name}</td>
+          <td style="padding: 8px 0; font-weight: bold; color: #111827;">${escapeHtml(org_name)}</td>
         </tr>
         <tr>
           <td style="padding: 8px 0; color: #6b7280;">Org Email</td>
-          <td style="padding: 8px 0; color: #111827;">${org_email}</td>
+          <td style="padding: 8px 0; color: #111827;">${escapeHtml(org_email)}</td>
         </tr>
         <tr>
           <td style="padding: 8px 0; color: #6b7280;">Requester</td>
-          <td style="padding: 8px 0; color: #111827;">${requester_name}</td>
+          <td style="padding: 8px 0; color: #111827;">${escapeHtml(requester_name)}</td>
         </tr>
         <tr>
           <td style="padding: 8px 0; color: #6b7280;">Student ID</td>
-          <td style="padding: 8px 0; color: #111827;">${student_id}</td>
+          <td style="padding: 8px 0; color: #111827;">${escapeHtml(student_id)}</td>
         </tr>
         <tr>
           <td style="padding: 8px 0; color: #6b7280;">Tier</td>
           <td style="padding: 8px 0;">
-            <span style="background: ${tierColor}; color: white; padding: 4px 10px; border-radius: 12px; font-size: 13px; font-weight: bold; text-transform: uppercase;">${tier}</span>
+            <span style="background: ${tierColor}; color: white; padding: 4px 10px; border-radius: 12px; font-size: 13px; font-weight: bold; text-transform: uppercase;">${escapeHtml(tier)}</span>
           </td>
         </tr>
       </table>
@@ -83,7 +85,6 @@ Deno.serve(async (req) => {
 
   const data = await res.json();
   console.log("Resend response status:", res.status);
-  console.log("Resend response body:", JSON.stringify(data));
 
   return new Response(JSON.stringify(data), {
     status: res.status,

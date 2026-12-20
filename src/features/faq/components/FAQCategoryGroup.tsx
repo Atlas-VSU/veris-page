@@ -1,55 +1,48 @@
-import { HelpCircle } from "lucide-react";
 import {
   Accordion,
   AccordionItem,
   AccordionTrigger,
   AccordionContent,
-} from "@/components/ui/accordion";
-import type { FAQItem } from "../services/faqService";
+  CardArtwork,
+  HELPDESK_URL_SUBMIT_TICKET,
+} from "@/features/shared";
+import type { FAQItem } from "../types/faq.types";
+
+// Only replace the old form instructions until the published answer changes.
+const oldReportAnswer =
+  "Use the Report a Bug feature directly on the website for quick developer patches. A dedicated Help Desk portal is also rolling out soon.";
 
 export function FAQCategoryGroup({
   category,
   faqs,
-  groupIndex,
 }: {
   category: string;
   faqs: FAQItem[];
-  groupIndex: number;
 }) {
   return (
-    <div className="space-y-4">
-      <h3 className="text-xl sm:text-2xl font-bold text-foreground px-2 tracking-tight">
+    <section className="relative isolate overflow-hidden rounded-[24px_40px_24px_32px] border border-border bg-card px-5 pb-4 pt-16 sm:px-9 sm:pt-9">
+      <CardArtwork variant="ecosystem" />
+      <h2 className="mb-3 text-balance font-serif text-2xl font-bold tracking-tight sm:mr-28 sm:text-3xl">
         {category}
-      </h3>
-      <div className="bg-background/60 border border-border/80 rounded-[1.5rem] p-3 sm:p-5">
-        <Accordion multiple className="w-full space-y-1">
-          {faqs.map((faq, i) => (
-            <AccordionItem
-              key={i}
-              value={`${category}-item-${i}`}
-              className="border-b border-border/60 last:border-b-0 px-2 sm:px-3 rounded-xl transition-colors hover:bg-muted/40"
-              style={{
-                animation: "fade-in-up 0.6s ease-out forwards",
-                animationDelay: `${groupIndex * 100 + (i + 1) * 50}ms`,
-              }}
-            >
-              <AccordionTrigger className="py-4 hover:no-underline group">
-                <span className="flex items-center gap-3 text-left text-sm font-medium text-foreground group-hover:text-primary transition-colors">
-                  <span className="p-1.5 rounded-lg bg-primary/10 text-primary shrink-0 transition-transform group-hover:scale-110">
-                    <HelpCircle className="w-4 h-4" />
-                  </span>
-                  <span>{faq.question}</span>
-                </span>
-              </AccordionTrigger>
-              <AccordionContent className="pb-4 pt-1">
-                <p className="pl-11 pr-4 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  {faq.answer}
-                </p>
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </div>
-    </div>
+      </h2>
+      <Accordion multiple className="overflow-visible rounded-none border-0 motion-reduce:**:animate-none">
+        {faqs.map((faq, i) => (
+          <AccordionItem className="border-border data-open:bg-transparent" key={i} value={`${category}-item-${i}`}>
+            <AccordionTrigger className="items-center gap-4 rounded-lg px-0 py-5 text-base font-bold text-foreground hover:text-primary hover:no-underline sm:text-lg">
+              <span className="min-w-0 [overflow-wrap:anywhere]">{faq.question}</span>
+            </AccordionTrigger>
+            <AccordionContent className="pb-5 text-base leading-relaxed text-foreground">
+              <p className="[overflow-wrap:anywhere]">
+                {faq.answer?.trim() === oldReportAnswer ? (
+                  <>Report bugs and technical issues through the{" "}
+                    <a className="font-bold text-primary underline underline-offset-4" href={HELPDESK_URL_SUBMIT_TICKET}>VERIS Helpdesk</a>.
+                  </>
+                ) : faq.answer}
+              </p>
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </section>
   );
 }

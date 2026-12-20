@@ -2,8 +2,10 @@
 
 import { useState, useEffect } from "react";
 import { styleTemplates } from "../constants/mockData";
-import { supabase } from "@/lib/supabase/config";
+import { serviceDescription } from "../utils/serviceDescription";
+import { fetchEcosystemCards } from "../services/verisSystemsService";
 import { EcosystemItem } from "../types";
+import { serviceUrl, photoUrls } from "../utils/serviceUrls";
 
 export function useServicesOverview() {
   const [ecosystemData, setEcosystemData] = useState<EcosystemItem[]>([]);
@@ -38,11 +40,7 @@ export function useServicesOverview() {
         setIsLoading(true);
         
         // Fetch Ecosystem Cards (non-featured items)
-        const { data, error } = await supabase
-          .from('veris_systems')
-          .select('title, link, pictures, description')
-          .eq('is_feature', false)
-          .order('created_at', { ascending: false });
+        const { data, error } = await fetchEcosystemCards();
 
         if (error) {
           console.warn("Could not fetch from Supabase:", error);
@@ -54,16 +52,16 @@ export function useServicesOverview() {
           // Map database rows to our EcosystemCard format
           const formattedData = data.map((item, index) => {
             const template = styleTemplates[index % styleTemplates.length];
-            const firstPicture = item.pictures && Array.isArray(item.pictures) && item.pictures.length > 0 ? item.pictures[0] : null;
+            const firstPicture = photoUrls(item.pictures)[0] ?? null;
+            const description = serviceDescription(item.description);
             
             return {
               title: item.title || "Untitled",
-              description: item.description || "No description provided.",
+              description,
               organicShapeClass: template.organicShapeClass,
               hoverColorClass: template.hoverColorClass,
               modalDetails: {
-                fullDescription: item.description || "No description provided.",
-                link: item.link || "#",
+                link: serviceUrl(item.link),
                 photo: firstPicture
               }
             };
