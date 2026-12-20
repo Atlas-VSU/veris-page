@@ -63,9 +63,9 @@ export const defaultTestimonials: Testimonial[] = [
     role: "USSC Treasurer",
     service: "USSC Connect",
     message:
-      `USSC Connect has made our work as student leaders more organized and efficient. As clearance and record management has been a longstanding concern, the existence of USSC Connect felt like a weight had finally been taken off our shoulders. 
+      `USSC Connect has made our work as student leaders more organized and efficient. As clearance and record management has been a longstanding concern, the existence of USSC Connect felt like a weight had finally been taken off our shoulders.
 
-      I appreciate having a system that reduces manual work. The integration of USSC Connect with SUREPay, which make online payments available and also releases customized digital receipts, has offered greater convenience for the students we aim to serve. I also appreciate how proactive and responsive the VERIS team has been to our feedback and actual needs on the ground throughout the entire development. 
+      I appreciate having a system that reduces manual work. The integration of USSC Connect with SUREPay, which make online payments available and also releases customized digital receipts, has offered greater convenience for the students we aim to serve. I also appreciate how proactive and responsive the VERIS team has been to our feedback and actual needs on the ground throughout the entire development.
 
       It has been fulfilling to see the platform develop from an idea into something that can genuinely support student governance. I believe there's still so much potential for expansion of the system with the drive and passion the team has for their work. I look forward to seeing USSC Connect and the entire team behind it continue to grow and become an even more integral part of student services at VSU.`,
     avatarPicture: `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/testimonials/Kleenie-Elumene-Yuzon.jpg`,
@@ -86,7 +86,7 @@ export const defaultTestimonials: Testimonial[] = [
     role: "USSC Committee Member",
     service: "USSC Connect",
     message:
-      `In my experience, signing clearances and collecting payments was easy, the lines moved quickly, allowing us to assist many students daily. And accessing pending payments and clearing them in the system was seamless, as it required just a few clicks instead of manually updating multiple spreadsheet cells. 
+      `In my experience, signing clearances and collecting payments was easy, the lines moved quickly, allowing us to assist many students daily. And accessing pending payments and clearing them in the system was seamless, as it required just a few clicks instead of manually updating multiple spreadsheet cells.
       And because fines were also logged automatically from faculty attendance checks at events, students rarely questioned the accuracy of how their fines came to be. Overall, it made the entire process much smoother, more reliable, and hassle-free for the council and also the students.`,
     avatarPicture: `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/testimonials/Crystel-Jane-Gadil.jpg`,
   },
