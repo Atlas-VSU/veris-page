@@ -1,6 +1,6 @@
 import React from 'react';
 
-export interface EcosystemModalDetails {
+interface EcosystemModalDetails {
   fullDescription: string;
   link?: string;
   imageNode: React.ReactNode;

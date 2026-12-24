@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ArrowRight } from "lucide-react";
 import { CardArtwork } from "@/features/shared";
 import { EcosystemModal } from './EcosystemModal';

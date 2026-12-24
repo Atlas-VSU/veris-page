@@ -35,12 +35,15 @@ export function useServicesOverview() {
   };
 
   useEffect(() => {
+    let active = true;
+
     async function fetchCards() {
       try {
         setIsLoading(true);
         
         // Fetch Ecosystem Cards (non-featured items)
         const { data, error } = await fetchEcosystemCards();
+        if (!active) return;
 
         if (error) {
           console.warn("Could not fetch from Supabase:", error);
@@ -69,13 +72,16 @@ export function useServicesOverview() {
           setEcosystemData(formattedData);
         }
       } catch (err) {
-        console.error("Unexpected error in fetchCards:", err);
+        if (active) console.error("Unexpected error in fetchCards:", err);
       } finally {
-        setIsLoading(false);
+        if (active) setIsLoading(false);
       }
     }
     
     fetchCards();
+    return () => {
+      active = false;
+    };
   }, []);
 
   return {
