@@ -117,7 +117,7 @@ export function Testimonials({
                 </button>
               ))}
             </div>
-            <div className={styles.story}>
+            <div>
               <p className={styles.service}>{story.service}</p>
               <div className={styles.quotes} aria-live={rotating ? "off" : "polite"} aria-atomic="true">
                 {stories.map((person, i) => {

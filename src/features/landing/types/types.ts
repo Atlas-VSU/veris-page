@@ -58,5 +58,4 @@ export interface CtaSectionProps {
   ctaSubtitle?: string;
   ctaButtonText?: string;
   ctaHref?: string;
-  ctaMicrocopy?: string;
 }

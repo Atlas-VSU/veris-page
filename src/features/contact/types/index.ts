@@ -1,4 +1,4 @@
-export interface ContactLink {
+interface ContactLink {
   href: string;
   label: string;
 }

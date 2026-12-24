@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, type FC } from "react";
 import {
   IdCard,
   ClipboardCheck,
@@ -175,7 +175,7 @@ function Benefit({ item }: { item: KeyBenefitItem }) {
   );
 }
 
-export const KeyBenefits: React.FC<KeyBenefitsProps> = ({
+export const KeyBenefits: FC<KeyBenefitsProps> = ({
   sectionTitle = "From registration to clearance",
   sectionSubtitle = "Students can see what they owe. Officers can see who’s cleared for the next event.",
   benefits = DEFAULT_BENEFITS,

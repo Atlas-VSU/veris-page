@@ -24,11 +24,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/features/shared";
-import { TIERS } from "../data/tiers";
+import { TIERS, getTierLabel } from "../data/tiers";
 import { useSubscriptionForm } from "../hooks/useSubscriptionForm";
 import { createTierChangeHandler } from "../utils/modalHandlers";
 import type { BookDemoModalProps } from "../types/subscription-form.types";
-import { getTierLabel } from "../utils/subscriptionUtils";
 
 export function BookDemoModal({
   trigger,

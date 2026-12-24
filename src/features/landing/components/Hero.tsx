@@ -14,7 +14,7 @@ const partners = [
 
 export function Hero() {
   return (
-    <section className={styles.hero}>
+    <section>
       <div className={styles.stage}>
         <div className={styles.copy}>
           <h1>

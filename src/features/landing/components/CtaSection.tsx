@@ -204,7 +204,6 @@ export function CtaSection({
   ctaSubtitle = "Tell us how your organization handles registration, attendance, or clearance. We’ll walk you through how VERIS can help.",
   ctaButtonText = "Talk to the team",
   ctaHref = "/contact",
-  ctaMicrocopy,
 }: CtaSectionProps) {
   if (!showCta) return null;
   return (
@@ -215,7 +214,6 @@ export function CtaSection({
         <a href={ctaHref} className={styles.action}>
           {ctaButtonText} <ArrowUpRight size={18} />
         </a>
-        {ctaMicrocopy && <p>{ctaMicrocopy}</p>}
       </div>
       <Envelope />
     </section>
