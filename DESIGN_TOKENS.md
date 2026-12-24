@@ -75,13 +75,8 @@ All custom layout components utilize a standardized base border radius of `1.5re
 The interface uses organic, asymmetric card shapes to convey a tactile, custom look:
 
 *   `.blob-shape-1`: `border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;`
-*   `.blob-shape-2`: `border-radius: 50% 50% 30% 70% / 50% 60% 40% 50%;`
-*   `.blob-shape-3`: `border-radius: 40% 60% 70% 30% / 40% 50% 50% 60%;`
 
 For card grids and decorative card designs, the following asymmetric border-radius classes are available:
-*   `.organic-card-1`: `border-radius: 2rem 4rem 2rem 3rem;`
-*   `.organic-card-2`: `border-radius: 3rem 2rem 4rem 2rem;`
-*   `.organic-card-3`: `border-radius: 2rem 3rem 2rem 4rem;`
 *   `.organic-card-4`: `border-radius: 4rem 2rem 3rem 2rem;`
 *   `.organic-card-5`: `border-radius: 3rem 4rem 2rem 2rem;`
 *   `.organic-card-6`: `border-radius: 2rem 2rem 4rem 3rem;`
@@ -95,8 +90,6 @@ Standard shadow variables configured for the organic theme.
 | Token | CSS Value | Description / Usage |
 | :--- | :--- | :--- |
 | `shadow-soft` | `0 4px 20px -2px rgba(93, 112, 82, 0.15)` | Subtle green-tinted shadow for cards, boxes |
-| `shadow-float` | `0 10px 40px -10px rgba(193, 140, 93, 0.2)`| Warm terracotta-tinted shadow for dropdowns, popups |
-| `shadow-3xl` | `0 35px 60px -12px rgba(0, 0, 0, 0.25)` | Deep dramatic shadow |
 
 ---
 
@@ -106,26 +99,16 @@ Standard shadow variables configured for the organic theme.
 | :--- | :--- | :--- | :--- |
 | `.animate-fade-in` | `0.6s ease-out` | `opacity: 0` ➔ `1` | Smooth text/image fade-in |
 | `.animate-fade-in-up` | `0.6s ease-out` | `translateY(30px)` + opacity | Slide-up card entries |
-| `.animate-fade-in-left`| `0.6s ease-out` | `translateX(-8px)` + opacity | Sliding menu elements |
-| `.animate-fade-in-right`| `0.6s ease-out` | `translateX(8px)` + opacity | Slide-in elements |
 | `.animate-fade-in-slow` | `0.8s ease-out` | `opacity: 0` ➔ `1` | Slower text/image fade-in |
-| `.animate-page-enter` | `0.3s ease-out` | `translateY(6px)` + opacity | Quick page transitions |
 | `.animate-float` | `6s ease-in-out infinite` | `translateY(0)` ➔ `translateY(-12px)` ➔ `0` | Floating decorative graphics |
 | `.animate-float-delayed`| `6s ease-in-out infinite 2s` | `translateY(0)` ➔ `translateY(-12px)` ➔ `0` (delayed) | Layered floating graphics |
-| `.animate-gentle-rotate`| `20s linear infinite` | `rotate(0deg)` ➔ `rotate(360deg)` | Rotating background shapes |
 
 ### Animation Delays
 Use these utility classes to stagger entry animations:
 *   `.animation-delay-100` (0.1s)
 *   `.animation-delay-200` (0.15s)
 *   `.animation-delay-300` (0.2s)
-*   `.animation-delay-400` (0.25s)
-*   `.animation-delay-500` (0.3s)
 *   `.animation-delay-600` (0.35s)
-*   `.animation-delay-700` (0.4s)
-*   `.animation-delay-800` (0.45s)
-*   `.animation-delay-900` (0.5s)
-*   `.animation-delay-1000` (0.55s)
 
 ---
 
