@@ -4,7 +4,7 @@ export function resolveTeamYear(years: string[], selectedYear: string) {
   return years.includes(selectedYear) ? selectedYear : years[0] ?? "2025";
 }
 
-export function getMembersByRoleAndYear(
+function getMembersByRoleAndYear(
   members: TeamMember[],
   year: string,
   role: TeamMemberRole,

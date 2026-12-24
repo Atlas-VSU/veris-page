@@ -1,5 +1,6 @@
 "use client";
 
+import { getImageProps } from "next/image";
 import { memo, useEffect, useRef } from "react";
 import { CardImage, createReleaseBurst } from "@/features/shared";
 import {
@@ -29,8 +30,30 @@ const ICONS: Record<
   "check-circle": CheckCircle2,
 };
 
+const projectUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const publicStorage = projectUrl && new URL("/storage/v1/object/public/", projectUrl);
+
+function getPhotoSources(src: string, alt: string, size: number) {
+  if (!publicStorage || publicStorage.protocol !== "https:") return { src };
+
+  let photo: URL;
+  try {
+    photo = new URL(src);
+  } catch {
+    return { src };
+  }
+  // The project URL can end in a slash before the Storage path is appended.
+  photo.pathname = photo.pathname.replace(/^\/{2,}/, "/");
+  if (!photo.href.startsWith(publicStorage.href)) return { src };
+
+  const { props } = getImageProps({ src: photo.href, alt, width: size, height: size });
+  return { src: props.src, srcSet: props.srcSet };
+}
+
 export const TeamMemberCard = memo(function TeamMemberCard({ member, size = "md", flipDirection }: TeamMemberCardProps) {
   const isLarge = size === "lg";
+  const photoSize = isLarge ? 176 : 128;
+  const photo = member.imageUrl && getPhotoSources(member.imageUrl, member.name, photoSize);
   const Icon = (member.icon && ICONS[member.icon]) || UserRound;
   const fallback = (
     <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-full border border-primary/15 bg-card text-primary">
@@ -59,11 +82,14 @@ export const TeamMemberCard = memo(function TeamMemberCard({ member, size = "md"
         <div
           className={`relative mx-auto mb-3 flex aspect-square max-w-full items-center justify-center overflow-hidden rounded-md border border-primary/15 ${isLarge ? "w-44 bg-primary/10" : "w-32 bg-muted"}`}
         >
-          {member.imageUrl ? (
+          {photo ? (
             <CardImage
-              src={member.imageUrl}
+              {...photo}
               alt={member.name}
               loading="lazy"
+              decoding="async"
+              width={photoSize}
+              height={photoSize}
               fallback={fallback}
               skeletonClassName="rounded-none"
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"
