@@ -2,7 +2,6 @@ import artworkStyles from "./components/Artwork.module.css";
 
 export * from "./components/Navbar";
 export * from "./components/Footer";
-export * from "./components/cutoutPaths";
 export * from "./components/OrganicDialog";
 export * from "./utils/releaseBurst";
 export * from "./utils/releaseOnEscape";
@@ -18,7 +17,9 @@ export { YearSelect } from "./components/YearSelect";
 export const artworkPaletteClass = artworkStyles.palette;
 export * from "./components/ui/accordion";
 export * from "./components/ui/button";
-export * from "./components/ui/dialog";
+export {
+  Dialog, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
+} from "./components/ui/dialog";
 export * from "./components/ui/field";
 export * from "./components/ui/input";
 export * from "./components/ui/select";

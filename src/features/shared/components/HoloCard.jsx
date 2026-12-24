@@ -60,6 +60,7 @@ export function HoloCard({
   const canvasRef = useRef(null);
   const imageRef = useRef(null);
   const settingsRef = useRef(null);
+  const foilRef = useRef(null);
   const pointerRef = useRef({ x: 0.5, y: 0.5, inside: false });
   const wakeRef = useRef(null);
   const loadRef = useRef(null);
@@ -71,6 +72,10 @@ export function HoloCard({
   const flippable = Boolean(backImage);
 
   useEffect(() => {
+    foilRef.current = parseColor(foilColor);
+  }, [foilColor]);
+
+  useEffect(() => {
     settingsRef.current = {
       preset: Math.max(0, PRESETS.indexOf(preset)),
       intensity: clamp(intensity, 0, 1),
@@ -78,7 +83,7 @@ export function HoloCard({
       edgeSparkle: clamp(edgeSparkle, 0, 1),
       frame: clamp(frame, 0, 20) / 100,
       glare: clamp(glare, 0, 1),
-      foil: parseColor(foilColor),
+      foil: foilRef.current,
       radius: Math.max(0, radius),
       tiltMax: clamp(tiltMax, 0, 45),
       hoverScale: clamp(hoverScale, 0.8, 1.3),
@@ -86,7 +91,7 @@ export function HoloCard({
     };
     flipRef.current = flippable && flipped;
     wakeRef.current?.();
-  });
+  }, [preset, intensity, scale, edgeSparkle, frame, glare, foilColor, radius, tiltMax, hoverScale, idle, flippable, flipped]);
 
   useEffect(() => {
     loadRef.current?.();
