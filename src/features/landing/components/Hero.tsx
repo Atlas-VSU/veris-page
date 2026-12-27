@@ -1,20 +1,14 @@
-import { DraggableCutouts, HoloCard } from "@/features/shared";
-import styles from "./Home.module.css";
-
 import Link from "next/link";
 import { getImageProps } from "next/image";
 import { ArrowRight } from "lucide-react";
+import { DraggableCutouts, HoloCard } from "@/features/shared";
+import { PARTNERS } from "../entities/landing.entities";
 import { BookDemoModal } from "./BookDemoModal";
-
-const partners = [
-  { name: "USSC", src: "/USSC-LOGO.png" },
-  { name: "FC-SSC", src: "/FC-SSC-Logo.png" },
-  { name: "CS3", src: "/CS3_LOGO.png" },
-];
+import styles from "./Home.module.css";
 
 export function Hero() {
   return (
-    <section className={styles.hero}>
+    <section>
       <div className={styles.stage}>
         <div className={styles.copy}>
           <h1>
@@ -41,11 +35,18 @@ export function Hero() {
       <div className={styles.partners}>
         <p>Powering Student Organizations</p>
         <ul>
-          {partners.map(({ name, src }) => {
+          {PARTNERS.map(({ name, src }) => {
             const { props } = getImageProps({ src, alt: name, width: 96, height: 96 });
             return (
               <li key={name}>
-                <HoloCard image={props.src} alt={props.alt} preset="bursts" width={96} radius={0} shadow={false} />
+                <HoloCard
+                  image={props.src}
+                  alt={props.alt}
+                  preset="bursts"
+                  width={96}
+                  radius={0}
+                  shadow={false}
+                />
               </li>
             );
           })}

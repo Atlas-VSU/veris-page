@@ -1,6 +1,6 @@
 "use client";
 
-import { CardImage } from "@/features/shared";
+import { CardImage, getOptimizedImageSources } from "@/features/shared";
 
 type ServiceImageProps = {
   src: string;
@@ -11,9 +11,12 @@ type ServiceImageProps = {
 };
 
 export function ServiceImage({ src, alt, onError, className, hidden }: ServiceImageProps) {
+  const imageSources = getOptimizedImageSources(src, 960, { fit: "inside" });
+
   return (
     <CardImage
-      src={src}
+      src={imageSources.src}
+      fallbackSrc={imageSources.fallbackSrc}
       alt={alt}
       onError={onError}
       containerClassName={className}

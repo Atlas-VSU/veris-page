@@ -57,6 +57,7 @@
   :is(.left,.right) button:nth-child(even) {animation-direction:reverse}
   .right button {animation-delay:calc(-3s - var(--i) * 1.2s)}
   :is(.left,.right) button:is([data-held],[data-settling],:focus-visible) {animation-play-state: paused}
+  :is(.left,.right)[data-offscreen] button {animation-play-state: paused}
   :is(.left,.right) button:not([data-held],[data-settling]):hover .paper svg {scale:1.04}
 }
 @media(prefers-reduced-motion:reduce) {
@@ -89,9 +90,13 @@
 .background svg:nth-child(5) {top:42%;right:3%;color:var(--blue);width:5vw;--x:6px;--y:8px;--angle:7deg;--duration:17s;--delay:-2s}
 .background svg:nth-child(6) {top:83%;left:13%;color:var(--gold);width:7vw;--x:10px;--y:14px;--angle:9deg;--duration:21s;--delay:-13s}
 @media (max-width:680px) {
-  .background svg {opacity:.06;--travel:.5}
-  .background svg:nth-child(1) {left:-24%}
-  .background svg:nth-child(2),.background svg:nth-child(3) {right:-22%}
+  .background svg {opacity:.11;--travel:.75}
+  .background svg:nth-child(1) {left:-16%}
+  .background svg:nth-child(2) {right:-16%}
+  .background svg:nth-child(3) {right:-12%}
+  .background svg:nth-child(4) {width:clamp(42px,13vw,64px)}
+  .background svg:nth-child(5) {width:clamp(32px,9vw,48px)}
+  .background svg:nth-child(6) {width:clamp(38px,11vw,56px)}
 }
 @media (prefers-reduced-motion:no-preference) {
   .background svg {animation:drift var(--duration) ease-in-out var(--delay) infinite}

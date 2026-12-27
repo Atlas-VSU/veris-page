@@ -2,7 +2,7 @@
 
 import { Maximize2 } from "lucide-react";
 import { ServiceImage } from "./ServiceImage";
-import { FeaturedPlatformSlideshowProps } from "../types";
+import type { FeaturedPlatformSlideshowProps } from "../entities/services.entities";
 
 export function FeaturedPlatformSlideshow({ photos, currentSlideIndex, onOpenModal, onPhotoError }: FeaturedPlatformSlideshowProps) {
   if (!photos.length) return null;

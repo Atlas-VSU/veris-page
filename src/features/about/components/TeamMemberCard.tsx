@@ -1,19 +1,19 @@
 "use client";
 
-import { memo, useEffect, useRef } from "react";
-import { CardImage, createReleaseBurst } from "@/features/shared";
+import { memo } from "react";
+import { CardImage, getOptimizedImageSources } from "@/features/shared";
 import {
-  Code2,
-  Terminal,
-  Database,
   Briefcase,
-  UserCheck,
   CheckCircle2,
+  Code2,
+  Database,
+  Terminal,
+  UserCheck,
   UserCog,
   UserRound,
 } from "lucide-react";
-
-import type { TeamMemberCardProps, TeamMemberIcon } from "../types/team.types";
+import type { TeamMemberCardProps, TeamMemberIcon } from "../entities/team.entities";
+import { useFolderBurst } from "../hooks/useFolderBurst";
 import styles from "./TeamFolders.module.css";
 
 const ICONS: Record<
@@ -29,61 +29,76 @@ const ICONS: Record<
   "check-circle": CheckCircle2,
 };
 
-export const TeamMemberCard = memo(function TeamMemberCard({ member, size = "md", flipDirection }: TeamMemberCardProps) {
+export const TeamMemberCard = memo(function TeamMemberCard({
+  member,
+  size = "md",
+  flipDirection,
+}: TeamMemberCardProps) {
   const isLarge = size === "lg";
+  const photoWidth = isLarge ? 480 : 384;
+  const photo = member.imageUrl
+    ? getOptimizedImageSources(member.imageUrl, photoWidth)
+    : null;
   const Icon = (member.icon && ICONS[member.icon]) || UserRound;
   const fallback = (
-    <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-full border border-primary/15 bg-card text-primary">
+    <span
+      aria-hidden="true"
+      className="flex h-12 w-12 items-center justify-center rounded-full border border-primary/15 bg-card text-primary"
+    >
       <Icon className={isLarge ? "h-7 w-7" : "h-6 w-6"} />
     </span>
   );
 
-  const folder = useRef<HTMLDivElement>(null);
-  const burstHost = useRef<HTMLSpanElement>(null);
-  const bursts = useRef<Animation[]>([]);
+  const { folderRef, burstHostRef, popFolder, handleCardClick } = useFolderBurst();
 
-  useEffect(() => () => bursts.current.forEach((animation) => animation.cancel()), []);
-
-  function popFolder() {
-    const host = burstHost.current;
-    const element = folder.current;
-    if (!host || !element) return;
-
-    bursts.current.forEach((animation) => animation.cancel());
-    bursts.current = createReleaseBurst(host, -Math.PI / 2, element.offsetWidth * .35);
-  }
   return (
-    <div ref={folder} className={`${styles.folder} group`}>
+    <div ref={folderRef} className={styles.folder} onClick={handleCardClick}>
       <div className={styles.backingPaper} aria-hidden="true" />
-      <div key={`${member.year}:${member.id}`} className={`${styles.paper} text-center`} data-flip={flipDirection}>
+      <div
+        key={`${member.year}:${member.id}`}
+        className={`${styles.paper} text-center`}
+        data-flip={flipDirection}
+      >
         <div
-          className={`relative mx-auto mb-3 flex aspect-square max-w-full items-center justify-center overflow-hidden rounded-md border border-primary/15 ${isLarge ? "w-44 bg-primary/10" : "w-32 bg-muted"}`}
+          className={`relative mx-auto mb-3 flex aspect-square w-full items-center justify-center overflow-hidden rounded-md border border-primary/15 ${isLarge ? "bg-primary/10" : "bg-muted"}`}
         >
-          {member.imageUrl ? (
+          {photo ? (
             <CardImage
-              src={member.imageUrl}
+              {...photo}
               alt={member.name}
               loading="lazy"
+              decoding="async"
+              width={photoWidth}
+              height={photoWidth}
               fallback={fallback}
               skeletonClassName="rounded-none"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"
+              className="absolute inset-0 h-full w-full object-cover"
             />
-          ) : fallback}
+          ) : (
+            fallback
+          )}
         </div>
-        <h4 className={`break-words font-semibold leading-snug text-foreground ${isLarge ? "text-lg" : "text-base"}`}>
+        <h4
+          className={`break-words font-semibold leading-snug text-foreground ${isLarge ? "text-lg" : "text-base"}`}
+        >
           {member.name}
         </h4>
         <p className="mt-1 break-words text-sm leading-snug text-muted-foreground">
           {member.title}
         </p>
       </div>
-      <span ref={burstHost} className={styles.burstHost} aria-hidden="true" />
+      <span ref={burstHostRef} className={styles.burstHost} aria-hidden="true" />
       <button
         type="button"
-        className={styles.folderButton}
+        className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:right-2 focus-visible:top-2 focus-visible:z-10 focus-visible:rounded focus-visible:bg-card focus-visible:px-2 focus-visible:py-1 focus-visible:text-xs focus-visible:font-medium focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-ring motion-reduce:hidden"
         aria-label={`Pop ${member.name}'s folder`}
-        onClick={popFolder}
-      />
+        onClick={(event) => {
+          event.stopPropagation();
+          popFolder();
+        }}
+      >
+        Pop
+      </button>
     </div>
   );
 });

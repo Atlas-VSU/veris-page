@@ -9,7 +9,8 @@ export const metadata = {
 };
 
 export default async function PricingPage() {
-  const tiers = (await getPricingTiers()) ?? fallbackTiers;
+  const fetchedTiers = await getPricingTiers();
+  const tiers = fetchedTiers?.length ? fetchedTiers : fallbackTiers;
 
   return (
     <LandingPage>

@@ -44,3 +44,28 @@
 .artwork[data-variant="featured"] .flower { width: 162px; right: -45px; top: -72px; }
 .artwork[data-variant="featured"] .ticket { width: 94px; top: 7px; right: 66px; }
 .artwork[data-variant="featured"] .star { right: 33px; top: 40px; width: 32px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .interactiveCard:hover {
+    box-shadow: 0 12px 30px -12px rgb(44 44 36 / .24);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .interactiveCard {
+    transition: transform 240ms ease, box-shadow 240ms ease;
+  }
+
+  .interactiveCard > [data-variant] {
+    transform-origin: top right;
+    transition: transform 280ms ease;
+  }
+
+  .interactiveCard:hover {
+    transform: translateY(-4px);
+  }
+
+  .interactiveCard:hover > [data-variant] {
+    transform: translateX(-3px) rotate(-3deg);
+  }
+}

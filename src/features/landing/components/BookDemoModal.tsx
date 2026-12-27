@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useId, useRef } from "react";
 import { Loader2 } from "lucide-react";
 import {
   Button,
@@ -24,41 +24,69 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/features/shared";
-import { TIERS } from "../data/tiers";
-import { useSubscriptionForm } from "../hooks/useSubscriptionForm";
-import { createTierChangeHandler } from "../utils/modalHandlers";
-import type { BookDemoModalProps } from "../types/subscription-form.types";
-import { getTierLabel } from "../utils/subscriptionUtils";
+import {
+  TIERS,
+  getTierLabel,
+  type BookDemoModalProps,
+} from "../entities/subscription.entities";
+import { useBookDemoModal } from "../hooks/useBookDemoModal";
 
 export function BookDemoModal({
   trigger,
   triggerClassName,
   onSubmit,
 }: BookDemoModalProps) {
-  const [open, setOpen] = useState(false);
-  const { form, errors, submitError, status, update, submit, reset } =
-    useSubscriptionForm({ onSuccess: onSubmit });
+  const id = useId();
+  const {
+    open,
+    onOpenChange,
+    onOpenChangeComplete,
+    handleTierChange,
+    form,
+    errors,
+    submitError,
+    status,
+    update,
+    submit,
+  } = useBookDemoModal(onSubmit);
 
-  const handleTierChange = createTierChangeHandler(update);
+  const feedbackRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open || (!submitError && status !== "submitted")) return;
+    const frame = requestAnimationFrame(() => {
+      feedbackRef.current?.focus({ preventScroll: true });
+      feedbackRef.current?.scrollIntoView({ block: "center" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [open, status, submitError]);
+
+  const orgNameId = `${id}-orgName`;
+  const orgNameErrorId = `${id}-orgName-error`;
+  const orgEmailId = `${id}-orgEmail`;
+  const orgEmailErrorId = `${id}-orgEmail-error`;
+  const requesterNameId = `${id}-requesterName`;
+  const requesterNameErrorId = `${id}-requesterName-error`;
+  const studentId = `${id}-studentId`;
+  const studentIdErrorId = `${id}-studentId-error`;
+  const tierId = `${id}-tier`;
 
   return (
     <Dialog
       open={open}
-      onOpenChange={(next) => {
-        if (next) reset();
-        setOpen(next);
-      }}
-      onOpenChangeComplete={(next) => { if (!next) reset(); }}
+      onOpenChange={onOpenChange}
+      onOpenChangeComplete={onOpenChangeComplete}
     >
       <DialogTrigger className={triggerClassName}>{trigger}</DialogTrigger>
 
-      <OrganicDialog artwork={<DialogArtwork confirmed={status === "submitted"} />}>
+      <OrganicDialog
+        artwork={<DialogArtwork confirmed={status === "submitted"} />}
+      >
         {status === "submitted" ? (
-          <div className="flex flex-col items-center text-center gap-3 py-6" role="status">
+          <div ref={feedbackRef} tabIndex={-1} className="flex flex-col items-center text-center gap-3 py-6" role="status">
             <DialogTitle className="font-serif text-xl text-foreground">
               Service request received
             </DialogTitle>
-            <DialogDescription className="font-sans text-muted-foreground">
+            <DialogDescription className="max-w-full font-sans text-muted-foreground [overflow-wrap:anywhere]">
               We’ll email{" "}
               <span className="text-foreground font-medium">
                 {form.orgEmail}
@@ -83,17 +111,20 @@ export function BookDemoModal({
             <form onSubmit={submit} noValidate className="mt-2">
               <FieldGroup>
                 <Field data-invalid={!!errors.orgName}>
-                  <FieldLabel htmlFor="orgName">Organization name</FieldLabel>
+                  <FieldLabel htmlFor={orgNameId}>Organization name</FieldLabel>
                   <Input
-                    id="orgName"
+                    id={orgNameId}
                     disabled={status === "submitting"}
+                    maxLength={120}
                     placeholder="Enter your organization name"
                     value={form.orgName}
                     onChange={(e) => update("orgName", e.target.value)}
                     aria-invalid={!!errors.orgName}
+                    aria-describedby={errors.orgName ? orgNameErrorId : undefined}
                     className="rounded-xl bg-input border-border focus-visible:ring-ring"
                   />
                   <FieldError
+                    id={orgNameErrorId}
                     errors={
                       errors.orgName ? [{ message: errors.orgName }] : undefined
                     }
@@ -101,18 +132,21 @@ export function BookDemoModal({
                 </Field>
 
                 <Field data-invalid={!!errors.orgEmail}>
-                  <FieldLabel htmlFor="orgEmail">Organization/Personal email</FieldLabel>
+                  <FieldLabel htmlFor={orgEmailId}>Organization/Personal email</FieldLabel>
                   <Input
-                    id="orgEmail"
+                    id={orgEmailId}
                     disabled={status === "submitting"}
                     type="email"
-                    placeholder="guess@example.com"
+                    maxLength={120}
+                    placeholder="org@vsu.edu.ph"
                     value={form.orgEmail}
                     onChange={(e) => update("orgEmail", e.target.value)}
                     aria-invalid={!!errors.orgEmail}
+                    aria-describedby={errors.orgEmail ? orgEmailErrorId : undefined}
                     className="rounded-xl bg-input border-border focus-visible:ring-ring"
                   />
                   <FieldError
+                    id={orgEmailErrorId}
                     errors={
                       errors.orgEmail
                         ? [{ message: errors.orgEmail }]
@@ -122,19 +156,24 @@ export function BookDemoModal({
                 </Field>
 
                 <Field data-invalid={!!errors.requesterName}>
-                  <FieldLabel htmlFor="requesterName">
+                  <FieldLabel htmlFor={requesterNameId}>
                     Requester name
                   </FieldLabel>
                   <Input
-                    id="requesterName"
+                    id={requesterNameId}
                     disabled={status === "submitting"}
+                    maxLength={100}
                     placeholder="Your Name"
                     value={form.requesterName}
                     onChange={(e) => update("requesterName", e.target.value)}
                     aria-invalid={!!errors.requesterName}
+                    aria-describedby={
+                      errors.requesterName ? requesterNameErrorId : undefined
+                    }
                     className="rounded-xl bg-input border-border focus-visible:ring-ring"
                   />
                   <FieldError
+                    id={requesterNameErrorId}
                     errors={
                       errors.requesterName
                         ? [{ message: errors.requesterName }]
@@ -144,17 +183,22 @@ export function BookDemoModal({
                 </Field>
 
                 <Field data-invalid={!!errors.studentId}>
-                  <FieldLabel htmlFor="studentId">Student ID</FieldLabel>
+                  <FieldLabel htmlFor={studentId}>Student ID</FieldLabel>
                   <Input
-                    id="studentId"
+                    id={studentId}
                     disabled={status === "submitting"}
+                    maxLength={32}
                     placeholder="##-#-#####"
                     value={form.studentId}
                     onChange={(e) => update("studentId", e.target.value)}
                     aria-invalid={!!errors.studentId}
+                    aria-describedby={
+                      errors.studentId ? studentIdErrorId : undefined
+                    }
                     className="rounded-xl bg-input border-border focus-visible:ring-ring"
                   />
                   <FieldError
+                    id={studentIdErrorId}
                     errors={
                       errors.studentId
                         ? [{ message: errors.studentId }]
@@ -164,10 +208,14 @@ export function BookDemoModal({
                 </Field>
 
                 <Field>
-                  <FieldLabel htmlFor="tier">Tier</FieldLabel>
-                  <Select value={form.tier} onValueChange={handleTierChange} disabled={status === "submitting"}>
+                  <FieldLabel htmlFor={tierId}>Tier</FieldLabel>
+                  <Select
+                    value={form.tier}
+                    onValueChange={handleTierChange}
+                    disabled={status === "submitting"}
+                  >
                     <SelectTrigger
-                      id="tier"
+                      id={tierId}
                       className="rounded-xl w-full bg-input border-border focus-visible:ring-ring"
                     >
                       <SelectValue placeholder="Select a tier">
@@ -186,7 +234,9 @@ export function BookDemoModal({
               </FieldGroup>
 
               {submitError && (
-                <p role="alert" className="mt-4 text-sm text-destructive">{submitError}</p>
+                <div ref={feedbackRef} role="alert" tabIndex={-1} className="mt-4 text-sm text-destructive">
+                  {submitError}
+                </div>
               )}
 
               <DialogFooter className="mt-6">

@@ -3,7 +3,7 @@ import type {
   TeamMember,
   TeamMemberIcon,
   TeamMemberRole,
-} from "../types/team.types";
+} from "../entities/team.entities";
 
 const ROLE_VALUES: TeamMemberRole[] = [
   "lead",
@@ -37,8 +37,7 @@ export async function fetchTeamMembers(): Promise<TeamMember[]> {
     .order("name", { ascending: true });
 
   if (error) {
-    console.error("Failed to fetch team members:", error);
-    return [];
+    throw new Error(error.message || "Failed to fetch team members");
   }
 
   return (data ?? []).map((member) => ({

@@ -1,6 +1,6 @@
 import { CompactIntro } from "@/features/shared";
 import { SubscriptionTierCard } from "./SubscriptionTierCard";
-import type { PricingTableProps } from "../types";
+import type { PricingTableProps } from "../entities/pricing.entities";
 import styles from "./PricingTable.module.css";
 
 export function PricingTable({ tiers }: PricingTableProps) {

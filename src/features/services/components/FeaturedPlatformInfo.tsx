@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { FeaturedPlatformInfoProps } from "../types";
+import type { FeaturedPlatformInfoProps } from "../entities/services.entities";
 import { serviceUrl } from "../utils/serviceUrls";
 
 export function FeaturedPlatformInfo({ title, description, link, hasPhotos = true }: FeaturedPlatformInfoProps) {

@@ -1,4 +1,4 @@
-import type { SubscriptionTier } from "../types";
+import type { SubscriptionTier } from "../entities/pricing.entities";
 
 function parseFeatures(value: string | undefined, fallback: string[]): string[] {
   if (!value) return fallback;
@@ -12,12 +12,16 @@ function parseFeatures(value: string | undefined, fallback: string[]): string[] 
   }
 }
 
-function parsePricingNumber(value: string | undefined, fallback: number, integer = false): number {
-  if (typeof value !== "string" || !value.trim()) return fallback;
+function parsePricingNumber(value: string | undefined, integer = false): number | undefined {
+  if (typeof value !== "string" || !value.trim()) return;
   const number = Number(value);
-  if (!Number.isFinite(number) || number < 0) return fallback;
-  if (integer && (!Number.isInteger(number) || number === 0)) return fallback;
+  if (!Number.isFinite(number) || number < 0) return;
+  if (integer && (!Number.isInteger(number) || number === 0)) return;
   return number;
+}
+
+function parsePricingText(value: string | undefined): string {
+  return typeof value === "string" ? value.trim() : "";
 }
 
 export function applyPricingContent(
@@ -26,18 +30,27 @@ export function applyPricingContent(
 ): SubscriptionTier[] {
   return tiers.map((tier) => {
     const prefix = `pricing_${tier.id}_`;
-    const minStudents = parsePricingNumber(content[`${prefix}min_students`], tier.minStudents, true);
-    const floorPrice = parsePricingNumber(content[`${prefix}floor_price`], tier.floorPrice);
+    const plan = {
+      ...tier,
+      orgLimit: parsePricingText(content[`${prefix}org_limit`]) || tier.orgLimit,
+      features: parseFeatures(content[`${prefix}features`], tier.features),
+    };
+
+    const rate = parsePricingText(content[`${prefix}rate`]);
+    const rateUnit = parsePricingText(content[`${prefix}rate_unit`]);
+    const minStudents = parsePricingNumber(content[`${prefix}min_students`], true);
+    const floorPrice = parsePricingNumber(content[`${prefix}floor_price`]);
+
+    // Keep the rate, billing period and minimums from the same price schedule.
+    if (!rate || !rateUnit || minStudents === undefined || floorPrice === undefined) return plan;
 
     return {
-      ...tier,
-      rate: content[`${prefix}rate`] ?? tier.rate,
-      rateUnit: content[`${prefix}rate_unit`] ?? tier.rateUnit,
+      ...plan,
+      rate,
+      rateUnit,
       minStudents,
       floorPrice,
       minimumNote: `Minimum ${minStudents} students · ₱${floorPrice}/yr floor`,
-      orgLimit: content[`${prefix}org_limit`] ?? tier.orgLimit,
-      features: parseFeatures(content[`${prefix}features`], tier.features),
     };
   });
 }

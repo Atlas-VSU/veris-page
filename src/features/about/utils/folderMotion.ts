@@ -8,12 +8,17 @@ export function nextClipClick(previous: { count: number; time: number }, time: n
   return { count: time - previous.time <= clipClickWindow ? previous.count + 1 : 1, time };
 }
 
-// Closed-form underdamped spring. Velocity is measured in units per second.
-export function spring(position: number, velocity: number, time: number, frequency: number, damping: number) {
+export function spring(
+  initial: number,
+  velocity: number,
+  time: number,
+  frequency: number,
+  damping: number,
+) {
   const decay = frequency * damping;
   const oscillation = frequency * Math.sqrt(1 - damping ** 2);
   return Math.exp(-decay * time) * (
-    position * Math.cos(oscillation * time) +
-    (velocity + decay * position) / oscillation * Math.sin(oscillation * time)
+    initial * Math.cos(oscillation * time) +
+    ((velocity + decay * initial) / oscillation) * Math.sin(oscillation * time)
   );
 }

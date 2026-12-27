@@ -9,7 +9,8 @@ export const metadata: Metadata = {
 export const revalidate = 60;
 
 export default async function FAQPage() {
-  const faqs = (await getFaqItems()) ?? fallbackFaqs;
+  const fetchedFaqs = await getFaqItems();
+  const faqs = fetchedFaqs?.length ? fetchedFaqs : fallbackFaqs;
 
   return (
     <LandingPage>

@@ -1,5 +1,6 @@
 import { cutoutPaths } from "../components/cutoutPaths";
 import styles from "../components/Artwork.module.css";
+import { prefersReducedMotion } from "./reducedMotion";
 
 const accents = [
   ["star", "gold"],
@@ -8,7 +9,7 @@ const accents = [
 ] as const;
 
 export function createReleaseBurst(host: HTMLElement, direction: number, size: number) {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return [];
+  if (prefersReducedMotion()) return [];
   return accents.map(([cutout, color], i) => {
     const particle = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");

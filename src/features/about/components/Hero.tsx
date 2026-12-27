@@ -1,10 +1,9 @@
-import { CardArtwork, CompactIntro } from "@/features/shared";
+import { CardArtwork, CompactIntro, interactiveCardClass } from "@/features/shared";
 import type { ReactNode } from "react";
-import styles from "./AboutPage.module.css";
 
 function IntroCard({ title, variant, children }: { title: string; variant: "basic" | "plus"; children: ReactNode }) {
   return (
-    <article className={`${styles.introCard} relative isolate overflow-hidden rounded-[24px_40px_24px_32px] border border-border bg-card px-6 pb-8 pt-20 shadow-soft sm:px-10 sm:pb-10`}>
+    <article className={`${interactiveCardClass} relative isolate overflow-hidden rounded-[24px_40px_24px_32px] border border-border bg-card px-6 pb-8 pt-20 shadow-soft sm:px-10 sm:pb-10`}>
       <CardArtwork variant={variant} />
       <h2 className="mb-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{title}</h2>
       <p className="max-w-prose text-base leading-relaxed text-foreground sm:text-lg">{children}</p>
