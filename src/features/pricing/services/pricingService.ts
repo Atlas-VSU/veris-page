@@ -1,91 +1,30 @@
 import { supabase } from "@/lib/supabase/config";
-import type { SubscriptionTier } from "../types";
+import { fallbackTiers, type SubscriptionTier } from "../entities/pricing.entities";
 import { applyPricingContent } from "./pricingContent";
 
-export const fallbackTiers: SubscriptionTier[] = [
-  {
-    id: "basic",
-    name: "Basic",
-    tagline: "Attendance Management",
-    rate: "₱2",
-    rateUnit: "/ student / year",
-    minimumNote: "Minimum 100 students · ₱200/yr floor",
-    minStudents: 100,
-    floorPrice: 200,
-    orgLimit: "1 Org Account",
-    features: [
-      "Secure login",
-      "Dashboard with real-time attendance trends",
-      "Create & manage unlimited events",
-      "Real-time attendee tracking & timestamps",
-      "Quick check-in via student ID or name",
-      "Member directory with bulk import",
-      "Unlimited members and events",
-      "Limited to 1 Org Account",
-    ],
-  },
-  {
-    id: "plus",
-    name: "Plus",
-    tagline: "Basic + Financial Management",
-    rate: "₱3",
-    rateUnit: "/ student / year",
-    minimumNote: "Minimum 75 students · ₱225/yr floor",
-    minStudents: 75,
-    floorPrice: 225,
-    subtitle: "Everything from BASIC plan plus:",
-    orgLimit: "Max 3 Org Accounts",
-    features: [
-      "Membership fees (semester, event, custom)",
-      "Define fine types & standard amounts",
-      "Automated fees for registered members",
-      "Automated fines from attendance records",
-      "Officer-side clearance management",
-      "Student-Facing Modules: Payment verification workflow, Self-Registration, and Update Information",
-      "Max 3 Org Accounts",
-    ],
-  },
-  {
-    id: "premium",
-    name: "Premium",
-    tagline: "Full Suite + Student Portal",
-    rate: "₱4",
-    rateUnit: "/ student / year",
-    minimumNote: "Minimum 60 students · ₱240/yr floor",
-    minStudents: 60,
-    floorPrice: 240,
-    subtitle: "Everything from PLUS plan plus:",
-    orgLimit: "Max 5 Org Accounts",
-    features: [
-      "Dedicated Student Portal Interface",
-      "Student account via Google Sign-In",
-      "Student dashboard: balances & history",
-      "Waive Appeal for fees and fines",
-      "Financial Reports and Analytics",
-      "Max 5 Org Accounts",
-    ],
-  },
-];
-
 export async function getPricingTiers(): Promise<SubscriptionTier[] | null> {
-  const { data, error } = await supabase
-    .from("site_content")
-    .select("key, value")
-    .like("key", "pricing_%");
+  try {
+    const { data, error } = await supabase
+      .from("site_content")
+      .select("key, value")
+      .like("key", "pricing_%");
 
-  if (error || !data || data.length === 0) {
-    console.error("Failed to fetch site_content pricing keys:", error);
+    if (error || !data || data.length === 0) {
+      if (error) console.error("Failed to fetch site_content pricing keys:", error);
+      return null;
+    }
+
+    const contentMap = data.reduce(
+      (acc, row) => {
+        acc[row.key] = row.value;
+        return acc;
+      },
+      {} as Record<string, string>,
+    );
+
+    return applyPricingContent(fallbackTiers, contentMap);
+  } catch (err) {
+    console.error("Unexpected error fetching pricing tiers:", err);
     return null;
   }
-
-  // Convert array of rows into key-value dictionary
-  const contentMap = data.reduce(
-    (acc, row) => {
-      acc[row.key] = row.value;
-      return acc;
-    },
-    {} as Record<string, string>,
-  );
-
-  return applyPricingContent(fallbackTiers, contentMap);
 }

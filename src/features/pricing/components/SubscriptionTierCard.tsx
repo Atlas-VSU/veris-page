@@ -1,11 +1,11 @@
 import { Check } from "lucide-react";
-import { CardArtwork } from "@/features/shared";
-import type { SubscriptionTierCardProps } from "../types";
+import { CardArtwork, interactiveCardClass } from "@/features/shared";
+import type { SubscriptionTierCardProps } from "../entities/pricing.entities";
 import styles from "./PricingTable.module.css";
 
 export function SubscriptionTierCard({ tier }: SubscriptionTierCardProps) {
   return (
-    <article className={styles.tier} data-tier={tier.id}>
+    <article className={`${styles.tier} ${interactiveCardClass}`} data-tier={tier.id}>
       <CardArtwork variant={tier.id === "plus" || tier.id === "premium" ? tier.id : "basic"} />
       <h2>{tier.name}</h2>
       <p className={styles.tagline}>{tier.tagline}</p>

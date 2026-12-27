@@ -1,3 +1,3 @@
 export * from "./components/PricingTable";
-
-export { getPricingTiers, fallbackTiers } from "./services/pricingService";
+export { fallbackTiers } from "./entities/pricing.entities";
+export { getPricingTiers } from "./services/pricingService";

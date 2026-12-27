@@ -6,11 +6,38 @@ import {
   CardArtwork,
   HELPDESK_URL_SUBMIT_TICKET,
 } from "@/features/shared";
-import type { FAQItem } from "../types/faq.types";
+import type { FAQItem } from "../entities/faq.entities";
 
-// Only replace the old form instructions until the published answer changes.
+// Keep published answers intact except for outdated navigation instructions.
 const oldReportAnswer =
   "Use the Report a Bug feature directly on the website for quick developer patches. A dedicated Help Desk portal is also rolling out soon.";
+
+function FAQAnswer({ answer }: { answer: string }) {
+  if (answer === oldReportAnswer) {
+    return (
+      <p>
+        Report bugs and technical issues through the{" "}
+        <a className="font-bold text-primary underline underline-offset-4" href={HELPDESK_URL_SUBMIT_TICKET}>VERIS Helpdesk</a>.
+      </p>
+    );
+  }
+
+  const [intro, ...items] = answer.replace(
+    "Submit your organization's details through the Subscription section of our website.",
+    "On the homepage, select “Avail a service” and submit your organization’s details.",
+  ).split(/^\* +/m);
+
+  return (
+    <>
+      {intro.trim() && <p>{intro.trim()}</p>}
+      {items.length > 0 && (
+        <ul className="list-disc pl-5">
+          {items.map((item, index) => <li key={index}>{item.trim()}</li>)}
+        </ul>
+      )}
+    </>
+  );
+}
 
 export function FAQCategoryGroup({
   category,
@@ -31,14 +58,8 @@ export function FAQCategoryGroup({
             <AccordionTrigger className="items-center gap-4 rounded-lg px-0 py-5 text-base font-bold text-foreground hover:text-primary hover:no-underline sm:text-lg">
               <span className="min-w-0 [overflow-wrap:anywhere]">{faq.question}</span>
             </AccordionTrigger>
-            <AccordionContent className="pb-5 text-base leading-relaxed text-foreground">
-              <p className="[overflow-wrap:anywhere]">
-                {faq.answer?.trim() === oldReportAnswer ? (
-                  <>Report bugs and technical issues through the{" "}
-                    <a className="font-bold text-primary underline underline-offset-4" href={HELPDESK_URL_SUBMIT_TICKET}>VERIS Helpdesk</a>.
-                  </>
-                ) : faq.answer}
-              </p>
+            <AccordionContent className="pb-5 text-base leading-relaxed text-foreground [overflow-wrap:anywhere]">
+              <FAQAnswer answer={faq.answer?.trim() ?? ""} />
             </AccordionContent>
           </AccordionItem>
         ))}
