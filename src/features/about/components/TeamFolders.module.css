@@ -8,19 +8,35 @@
   padding: 17px 0 38px;
 }
 
-.rope {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
+.row[data-tugging] {
+  z-index: 10;
 }
 
-.rope::before {
-  content: "";
+.rope {
   position: absolute;
-  inset: 15.5px 2px auto;
-  height: 3px;
-  background: var(--secondary);
+  inset: 0 0 auto;
+  width: 100%;
+  height: 36px;
+  cursor: grab;
+  touch-action: none;
+  z-index: 2;
+  border-radius: 12px;
+}
+
+.rope:active { cursor: grabbing; }
+.rope:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+.decorativeRope { display: none; }
+
+.rope svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--secondary);
+  stroke-width: 3px;
+  stroke-linecap: round;
+  pointer-events: none;
 }
 
 .pin {
@@ -48,12 +64,13 @@
 
 .hanger {
   min-width: 0;
-  max-width: 230px;
+  max-width: 248px;
   width: 100%;
   justify-self: center;
   position: relative;
   display: flex;
   flex-direction: column;
+  transform-origin: top center;
   z-index: 3;
   pointer-events: none;
 }
@@ -156,24 +173,23 @@
   z-index: 4;
   pointer-events: none;
 }
-.folderButton {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  background: transparent;
-  cursor: pointer;
-}
 
 @media (prefers-reduced-motion: reduce) {
-  .folderButton { display: none; }
+  .rope { display: none; }
 
+  .decorativeRope {
+    display: block;
+    pointer-events: none;
+  }
+
+  .hanger { transform: none !important; }
   .folderSlot[data-phase="dropping"] { animation-name: folder-fade-out; animation-duration: 200ms; }
 }
 
 @keyframes folder-fade-out {
   to { opacity: 0; }
 }
+
 .folder::before {
   content: "";
   position: absolute;
@@ -207,6 +223,7 @@
   height: 100%;
   padding: 16px 8px 14px 18px;
 }
+
 .backingPaper::before, .backingPaper::after, .paper::before, .paper::after {
   content: "";
   position: absolute;
@@ -227,6 +244,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .folder { cursor: pointer; }
   .folder:has(> .paper[data-flip]) { perspective: 760px; }
 
   .clipButton::before { transition: transform 140ms ease, background-color 140ms ease; }
@@ -234,27 +252,10 @@
   .clipButton[data-clicks="2"]::before { transform: translateY(-4px) rotate(7deg); }
   .clipButton[data-clicks="2"]::after { transform: translateY(-4px) rotate(7deg); }
 
-  .hanger {
-    --folder-delay: 0ms;
-  }
-
+  .hanger { --folder-delay: 0ms; }
   .hanger:nth-child(2) { --folder-delay: 65ms; }
   .hanger:nth-child(3) { --folder-delay: 130ms; }
   .hanger:nth-child(4) { --folder-delay: 195ms; }
-
-  .hangingFolder {
-    animation: folder-swing 5.5s ease-in-out infinite;
-  }
-
-  .hanger:nth-child(even) .hangingFolder {
-    animation-duration: 6s;
-    animation-direction: reverse;
-    animation-delay: -2s;
-  }
-
-  .hanger:nth-child(3) .hangingFolder { animation-delay: -3.5s; }
-
-  .row[data-offscreen] .hangingFolder { animation-play-state: paused; }
 
   .paper[data-flip] {
     backface-visibility: hidden;
@@ -270,11 +271,6 @@
     transform-origin: left center;
     --turn-angle: 82deg;
   }
-}
-
-@keyframes folder-swing {
-  0%, 100% { rotate: -1.2deg; }
-  50% { rotate: 1.2deg; }
 }
 
 @keyframes paper-turn {

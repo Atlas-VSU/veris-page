@@ -1,45 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import type { FolderFlipDirection } from "../types/team.types";
-import { YearSelect } from "@/features/shared";
-import { TeamFolders } from "./TeamFolders";
+import { Button, YearSelect } from "@/features/shared";
+import { TEAM_GROUPS } from "../entities/team.entities";
 import { useTeamSection } from "../hooks/useTeamSection";
+import { TeamFolders } from "./TeamFolders";
 
 export function TeamSection() {
   const {
     year,
-    setYear,
     years,
     loading,
-    leads,
-    developers,
-    qaMembers,
-    pm,
-    consultants,
+    error,
+    retry,
+    flipDirection,
+    changeYear,
+    ...groupedMembers
   } = useTeamSection();
 
-  const [flipDirection, setFlipDirection] = useState<FolderFlipDirection>();
-
-  useEffect(() => {
-    if (!flipDirection) return;
-    const timer = window.setTimeout(() => setFlipDirection(undefined), 1000);
-    return () => window.clearTimeout(timer);
-  }, [year, flipDirection]);
-
-  function changeYear(nextYear: string) {
-    if (nextYear === year) return;
-    setFlipDirection(Number(nextYear) < Number(year) ? "left" : "right");
-    setYear(nextYear);
-  }
-
-  const groups = [
-    { title: "Project Manager", members: pm, size: "lg", empty: "No leadership on record" },
-    { title: "Consultants", members: consultants, size: "lg", empty: "" },
-    { title: "Leads", members: leads, size: "lg", empty: "No leadership on record" },
-    { title: "Developers", members: developers, size: "md", empty: "No builders on record" },
-    { title: "QA", members: qaMembers, size: "md", empty: "No QA members on record" },
-  ] as const;
+  const statusAnnouncement =
+    !loading && !error && years.length > 0 ? `Showing ${year} team roster.` : "";
 
   return (
     <section
@@ -63,30 +42,48 @@ export function TeamSection() {
         )}
       </header>
 
+      <p className="sr-only" aria-live="polite">
+        {statusAnnouncement}
+      </p>
+
       {loading ? (
         <p role="status" className="rounded-xl border border-border bg-card p-10 text-center text-muted-foreground">
           Loading team members...
         </p>
+      ) : error ? (
+        <div role="alert" className="flex flex-col items-center gap-4 rounded-xl border border-border bg-card p-10 text-center text-muted-foreground">
+          <p>Couldn&apos;t load team members.</p>
+          <Button type="button" variant="outline" onClick={retry}>
+            Retry
+          </Button>
+        </div>
       ) : years.length === 0 ? (
         <p role="status" className="rounded-xl border border-border bg-card p-10 text-center text-muted-foreground">
           No team members on record.
         </p>
       ) : (
-        <div className="space-y-5" aria-live="polite">
-          {groups.filter(({ members, empty }) => members.length > 0 || empty).map(({ title, members, size, empty }) => (
-            <section key={title} className="border-b border-border pb-10 pt-5">
-              <h3 className="mb-5 text-center text-xl font-semibold tracking-tight text-primary sm:text-2xl">
-                {title}
-              </h3>
-              {members.length > 0 ? (
-                <TeamFolders members={members} size={size} flipDirection={flipDirection} />
-              ) : (
-                <p className="text-center text-muted-foreground">
-                  {empty} for {year}.
-                </p>
-              )}
-            </section>
-          ))}
+        <div className="space-y-5">
+          {TEAM_GROUPS.map(({ key, title, size, empty }) => ({
+            title,
+            members: groupedMembers[key],
+            size,
+            empty,
+          }))
+            .filter(({ members, empty }) => members.length > 0 || empty)
+            .map(({ title, members, size, empty }) => (
+              <section key={title} className="border-b border-border pb-10 pt-5">
+                <h3 className="mb-5 text-center text-xl font-semibold tracking-tight text-primary sm:text-2xl">
+                  {title}
+                </h3>
+                {members.length > 0 ? (
+                  <TeamFolders members={members} size={size} flipDirection={flipDirection} />
+                ) : (
+                  <p className="text-center text-muted-foreground">
+                    {empty} for {year}.
+                  </p>
+                )}
+              </section>
+            ))}
         </div>
       )}
     </section>

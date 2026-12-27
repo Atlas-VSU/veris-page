@@ -1,4 +1,14 @@
-import type { TeamMember, TeamMemberRole } from "../types/team.types";
+import type { TeamMember, TeamMemberRole } from "../entities/team.entities";
+
+export function compareTeamYears(left: string, right: string) {
+  return left.localeCompare(right, undefined, { numeric: true });
+}
+
+export function getSortedTeamYears(members: readonly TeamMember[]) {
+  return Array.from(new Set(members.map((member) => member.year))).sort(
+    (left, right) => compareTeamYears(right, left),
+  );
+}
 
 export function resolveTeamYear(years: string[], selectedYear: string) {
   return years.includes(selectedYear) ? selectedYear : years[0] ?? "2025";
