@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { CardArtwork } from "@/features/shared";
-import type { ContactEntry } from "../types";
+import type { ContactEntry } from "../entities/contact.entities";
 
 export function ContactCard({ contact }: { contact: ContactEntry }) {
   return (

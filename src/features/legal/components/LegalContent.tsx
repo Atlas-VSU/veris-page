@@ -1,15 +1,28 @@
 import { CompactIntro, LandingPage } from "@/features/shared";
+import type { LegalContentProps, LegalSection } from "../entities/legal.entities";
 import styles from "./LegalContent.module.css";
 
-type LegalSection = { title: string; body: string };
+type BodyBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "list"; items: string[] };
 
-type LegalContentProps = {
-  title: string;
-  emphasis: string;
-  effectiveDate: string;
-  sections: readonly LegalSection[];
-  notice: string;
-};
+function parseSectionBody(body: string): BodyBlock[] {
+  const blocks: BodyBlock[] = [];
+  for (const line of body.split("\n")) {
+    if (line.startsWith("• ")) {
+      const text = line.slice(2);
+      const last = blocks[blocks.length - 1];
+      if (last?.type === "list") {
+        last.items.push(text);
+      } else {
+        blocks.push({ type: "list", items: [text] });
+      }
+    } else {
+      blocks.push({ type: "paragraph", text: line });
+    }
+  }
+  return blocks;
+}
 
 function ContentsList({ sections }: { sections: readonly LegalSection[] }) {
   return (
@@ -24,23 +37,32 @@ function ContentsList({ sections }: { sections: readonly LegalSection[] }) {
 }
 
 function SectionBody({ body }: { body: string }) {
-  const lines = body.split("\n");
-  const paragraphs = lines.filter((line) => !line.startsWith("• "));
-  const bullets = lines.filter((line) => line.startsWith("• "));
+  const blocks = parseSectionBody(body);
 
   return (
     <div className={styles.sectionBody}>
-      {paragraphs.map((line) => <p key={line}>{line}</p>)}
-      {bullets.length > 0 && (
-        <ul>
-          {bullets.map((line) => <li key={line}>{line.slice(2)}</li>)}
-        </ul>
+      {blocks.map((block, blockIndex) =>
+        block.type === "list" ? (
+          <ul key={blockIndex}>
+            {block.items.map((item, itemIndex) => (
+              <li key={itemIndex}>{item}</li>
+            ))}
+          </ul>
+        ) : (
+          <p key={blockIndex}>{block.text}</p>
+        ),
       )}
     </div>
   );
 }
 
-export function LegalContent({ title, emphasis, effectiveDate, sections, notice }: LegalContentProps) {
+export function LegalContent({
+  title,
+  emphasis,
+  effectiveDate,
+  sections,
+  notice,
+}: LegalContentProps) {
   return (
     <LandingPage>
       <CompactIntro title={<>{title} <span>{emphasis}</span></>}>
