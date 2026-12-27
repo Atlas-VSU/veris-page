@@ -2,13 +2,13 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { usePrefersReducedMotion } from "@/features/shared";
-import { fetchFeaturedPlatform } from "../services/verisSystemsService";
+import { fetchFeaturedPlatform, systemWebsite } from "../services/verisSystemsService";
 import { serviceDescription } from "../utils/serviceDescription";
-import { photoUrls, serviceUrl } from "../utils/serviceUrls";
+import { photoUrls } from "../utils/serviceUrls";
 
 const defaultFeaturedData = {
-  title: "VERIS",
-  description: serviceDescription(undefined),
+  title: "",
+  description: "",
   link: undefined as string | undefined,
   photos: [] as string[],
 };
@@ -48,7 +48,7 @@ export function useFeaturedPlatform() {
           ...previous,
           title: item.title || "Untitled Platform",
           description: serviceDescription(item.description),
-          link: serviceUrl(item.link),
+          link: systemWebsite(item.link),
           photos: photoUrls(item.pictures),
         }));
       } catch (err) {

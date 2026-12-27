@@ -1,10 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { styleTemplates, type EcosystemItem } from "../entities/services.entities";
-import { fetchEcosystemCards } from "../services/verisSystemsService";
+import { fetchEcosystemCards, systemWebsite } from "../services/verisSystemsService";
 import { serviceDescription } from "../utils/serviceDescription";
-import { photoUrls, serviceUrl } from "../utils/serviceUrls";
+import { photoUrls } from "../utils/serviceUrls";
 
 export function useServicesOverview() {
   const [ecosystemData, setEcosystemData] = useState<EcosystemItem[]>([]);
@@ -12,6 +12,7 @@ export function useServicesOverview() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(false);
 
+  const resultsHeading = useRef<HTMLHeadingElement>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 3;
   const totalPages = Math.ceil(ecosystemData.length / itemsPerPage) || 1;
@@ -23,20 +24,11 @@ export function useServicesOverview() {
     setFailedPhotos((previous) => (previous.has(photo) ? previous : new Set(previous).add(photo)));
   }, []);
 
-  const handlePrevPage = () => {
-    if (currentPage > 1) {
-      setCurrentPage(currentPage - 1);
-    }
-  };
-
-  const handleNextPage = () => {
-    if (currentPage < totalPages) {
-      setCurrentPage(currentPage + 1);
-    }
-  };
-
   const handlePageClick = (page: number) => {
+    if (page === currentPage || page < 1 || page > totalPages) return;
     setCurrentPage(page);
+    resultsHeading.current?.focus({ preventScroll: true });
+    resultsHeading.current?.scrollIntoView({ block: "start" });
   };
 
   useEffect(() => {
@@ -66,7 +58,7 @@ export function useServicesOverview() {
               organicShapeClass: template.organicShapeClass,
               hoverColorClass: template.hoverColorClass,
               modalDetails: {
-                link: serviceUrl(item.link),
+                link: systemWebsite(item.link),
                 photo: photoUrls(item.pictures)[0] ?? null,
               },
             };
@@ -99,8 +91,7 @@ export function useServicesOverview() {
     currentPage,
     totalPages,
     currentItems,
-    handlePrevPage,
-    handleNextPage,
+    resultsHeading,
     handlePageClick,
   };
 }

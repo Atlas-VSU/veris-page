@@ -13,7 +13,9 @@ export function EcosystemModal({ isOpen, onClose, title, modalDetails }: Ecosyst
         <div className={`grid gap-6 md:gap-10 items-center ${modalDetails.imageNode ? "md:grid-cols-2" : ""}`}>
           <div className="min-w-0 space-y-6">
             <DialogTitle>{title}</DialogTitle>
-            <DialogDescription>{modalDetails.fullDescription}</DialogDescription>
+            <DialogDescription className="[overflow-wrap:anywhere]">
+              {modalDetails.fullDescription}
+            </DialogDescription>
             {website && <a
               href={website}
               target="_blank"

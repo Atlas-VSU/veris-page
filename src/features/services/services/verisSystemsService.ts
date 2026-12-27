@@ -1,6 +1,16 @@
+import { SITE_LINKS } from "@/features/shared";
 import { supabase } from "@/lib/supabase/config";
+import { serviceUrl } from "../utils/serviceUrls";
 
 const fields = "title, link, pictures, description";
+
+export function systemWebsite(link: string | null) {
+  const url = serviceUrl(link);
+  if (url?.replace(/\/$/, "") === "https://coral-ussc-bay.vercel.app") {
+    return SITE_LINKS.usscConnect;
+  }
+  return url;
+}
 
 export async function fetchFeaturedPlatform() {
   return supabase

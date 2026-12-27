@@ -53,6 +53,10 @@ export function FeaturedPlatform() {
             <p role="alert" className="w-full py-8 text-center text-muted-foreground">
               Unable to load featured platform right now. Please try again later.
             </p>
+          ) : !featuredData.title ? (
+            <p role="status" className="w-full py-8 text-center text-muted-foreground">
+              No featured platform available right now.
+            </p>
           ) : (
             <>
               <FeaturedPlatformInfo

@@ -17,8 +17,7 @@ export function ServicesOverview() {
     currentPage,
     totalPages,
     currentItems,
-    handlePrevPage,
-    handleNextPage,
+    resultsHeading,
     handlePageClick,
   } = useServicesOverview();
   const prevDisabled = currentPage <= 1;
@@ -31,7 +30,11 @@ export function ServicesOverview() {
         <FeaturedPlatform />
 
         <section className="space-y-6">
-          <h2 className="font-serif text-[clamp(2rem,3.8vw,3.5rem)] leading-[1.1] tracking-[-.035em] font-medium">
+          <h2
+            ref={resultsHeading}
+            tabIndex={-1}
+            className="scroll-mt-28 font-serif text-[clamp(2rem,3.8vw,3.5rem)] leading-[1.1] tracking-[-.035em] font-medium"
+          >
             Ecosystem
           </h2>
 
@@ -79,11 +82,11 @@ export function ServicesOverview() {
         </section>
 
         {!isLoading && totalPages > 1 && (
-          <section className="flex justify-center items-center gap-3 pt-4 animate-fade-in animation-delay-600">
+          <section className="flex flex-wrap justify-center items-center gap-3 pt-4 animate-fade-in animation-delay-600">
             <button
               type="button"
               aria-label="Previous ecosystem page"
-              onClick={handlePrevPage}
+              onClick={() => handlePageClick(currentPage - 1)}
               disabled={prevDisabled}
               className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
                 prevDisabled
@@ -118,7 +121,7 @@ export function ServicesOverview() {
             <button
               type="button"
               aria-label="Next ecosystem page"
-              onClick={handleNextPage}
+              onClick={() => handlePageClick(currentPage + 1)}
               disabled={nextDisabled}
               className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
                 nextDisabled
