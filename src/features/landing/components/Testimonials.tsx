@@ -1,18 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { CardImage } from "@/features/shared";
-import type { TestimonialsProps } from "../types/types";
+import { CardImage, getOptimizedImageSources } from "@/features/shared";
+import {
+  DEFAULT_TESTIMONIALS,
+  type TestimonialsProps,
+} from "../entities/landing.entities";
+import { useTestimonials } from "../hooks/useTestimonials";
+import { getFullName, getInitials } from "../utils/testimonial";
 import { CtaSection } from "./CtaSection";
-import { defaultTestimonials } from "../data/landing";
-import { getFullName, getInitials, partitionTestimonials } from "../utils/testimonial";
 import styles from "./Home.module.css";
 
 export function Testimonials({
   pillText = "Campus stories",
   title = "In the words of student leaders",
   subtitle = "Officers share how USSC Connect changed clearance, payments, and attendance at VSU.",
-  items = defaultTestimonials,
+  items = DEFAULT_TESTIMONIALS,
   ctaTitle,
   ctaSubtitle,
   ctaButtonText,
@@ -20,55 +22,17 @@ export function Testimonials({
   showCta = true,
   className = "",
 }: TestimonialsProps) {
-  const { featured, firstRest, remainingRest } = partitionTestimonials(items);
-  const stories = [featured, firstRest, ...remainingRest].filter((t) => t !== undefined);
-  const [index, setIndex] = useState(0);
-  const [expanded, setExpanded] = useState(false);
-  const active = index < stories.length ? index : 0;
-  const story = stories[active];
-  const reader = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const [reduced, setReduced] = useState(true);
-  const rotating = visible && !paused && !hovered && !reduced && !expanded && stories.length > 1;
-
-  useEffect(() => {
-    const preference = matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduced(preference.matches);
-    sync();
-    preference.addEventListener("change", sync);
-    const observer =
-      typeof IntersectionObserver === "undefined"
-        ? null
-        : new IntersectionObserver(
-            ([entry]) => {
-              setVisible(entry.intersectionRatio >= 0.25);
-              if (!entry.isIntersecting && !reader.current?.contains(document.activeElement))
-                setPaused(false);
-            },
-            { threshold: [0, 0.25] },
-          );
-    if (reader.current) observer?.observe(reader.current);
-    return () => {
-      preference.removeEventListener("change", sync);
-      observer?.disconnect();
-    };
-  }, [stories.length]);
-
-  useEffect(() => {
-    if (!rotating) return;
-    const timer = window.setInterval(() => {
-      if (!document.hidden) setIndex((current) => (current + 1) % stories.length);
-    }, 6000);
-    return () => window.clearInterval(timer);
-  }, [rotating, stories.length]);
-
-  function select(next: number) {
-    setPaused(true);
-    setIndex(next);
-    setExpanded(false);
-  }
+  const {
+    stories,
+    active,
+    story,
+    expanded,
+    rotating,
+    reader,
+    select,
+    toggleExpanded,
+    readerHandlers,
+  } = useTestimonials(items);
 
   return (
     <div className={`${styles.section} ${className}`}>
@@ -78,37 +42,29 @@ export function Testimonials({
             <h2>{title}</h2>
             <p>{subtitle}</p>
           </header>
-          <div
-            className={styles.reader}
-            ref={reader}
-            onPointerEnter={(e) => {
-              if (e.pointerType === "mouse") setHovered(true);
-            }}
-            onPointerLeave={() => setHovered(false)}
-            onFocus={() => setPaused(true)}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
-            }}
-            onPointerDown={() => setPaused(true)}
-          >
+          <div className={styles.reader} ref={reader} {...readerHandlers}>
             <div className={styles.people}>
               {stories.map((person, i) => (
                 <button
                   type="button"
-                  key={person.id ?? person.lastName}
+                  key={`${person.id ?? `${person.firstName}-${person.lastName}`}`}
                   aria-pressed={active === i}
                   onClick={() => select(i)}
                 >
                   <span className={styles.portrait}>
                     {person.avatarPicture ? (
                       <CardImage
-                        src={person.avatarPicture}
+                        {...getOptimizedImageSources(person.avatarPicture, 128)}
                         alt=""
+                        width={56}
+                        height={56}
                         loading="lazy"
                         fallback={getInitials(person.firstName, person.lastName)}
                         skeletonClassName="bg-primary-foreground/25"
                       />
-                    ) : getInitials(person.firstName, person.lastName)}
+                    ) : (
+                      getInitials(person.firstName, person.lastName)
+                    )}
                   </span>
                   <span>
                     {getFullName(person.firstName, person.lastName)}
@@ -119,7 +75,11 @@ export function Testimonials({
             </div>
             <div>
               <p className={styles.service}>{story.service}</p>
-              <div className={styles.quotes} aria-live={rotating ? "off" : "polite"} aria-atomic="true">
+              <div
+                className={styles.quotes}
+                aria-live={rotating ? "off" : "polite"}
+                aria-atomic="true"
+              >
                 {stories.map((person, i) => {
                   const paragraphs = person.message
                     .trim()
@@ -127,7 +87,10 @@ export function Testimonials({
                     .map((line) => line.trim());
                   const open = active === i && expanded;
                   return (
-                    <figure key={person.id ?? person.lastName} aria-hidden={i !== active}>
+                    <figure
+                      key={`${person.id ?? `${person.firstName}-${person.lastName}`}`}
+                      aria-hidden={i !== active}
+                    >
                       <blockquote>
                         <p>
                           “{paragraphs[0]}
@@ -149,10 +112,7 @@ export function Testimonials({
                             type="button"
                             className={styles.read}
                             aria-expanded={expanded}
-                            onClick={() => {
-                              setPaused(true);
-                              setExpanded(!expanded);
-                            }}
+                            onClick={toggleExpanded}
                           >
                             {expanded ? "Show less" : "Read full story"}
                           </button>

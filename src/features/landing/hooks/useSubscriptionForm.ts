@@ -1,19 +1,23 @@
 "use client";
+
 import { useRef, useState, type FormEvent } from "react";
-import { EMPTY_SUBSCRIPTION_FORM } from "../data/tiers";
-import { validateSubscriptionForm } from "../utils/subscriptionUtils";
+import {
+  EMPTY_SUBSCRIPTION_FORM,
+  type SubscriptionFormErrors,
+  type SubscriptionFormValues,
+  type SubscriptionSubmitStatus,
+} from "../entities/subscription.entities";
+import {
+  trimSubscriptionForm,
+  validateSubscriptionForm,
+} from "../utils/subscriptionUtils";
 import {
   submitSubscriptionRequest,
   SubscriptionServiceError,
 } from "../services/subscriptionService";
-import type {
-  SubscriptionFormErrors,
-  SubscriptionFormValues,
-  SubscriptionSubmitStatus,
-} from "../types/subscription-form.types";
 
 interface UseSubscriptionFormOptions {
-  onSuccess?: (values: SubscriptionFormValues) => void;
+  onSuccess?: (values: SubscriptionFormValues) => void | Promise<void>;
 }
 
 export function useSubscriptionForm(options: UseSubscriptionFormOptions = {}) {
@@ -49,12 +53,20 @@ export function useSubscriptionForm(options: UseSubscriptionFormOptions = {}) {
     e.preventDefault();
     if (submitting.current) return;
 
-    const validation = validateSubscriptionForm(form);
+    const trimmed = trimSubscriptionForm(form);
+    const validation = validateSubscriptionForm(trimmed);
     if (!validation.valid) {
       setErrors(validation.errors);
+      const element = e.currentTarget;
+      requestAnimationFrame(() => {
+        const firstInvalid = element.querySelector<HTMLInputElement>('input[aria-invalid="true"]');
+        firstInvalid?.focus({ preventScroll: true });
+        firstInvalid?.scrollIntoView({ block: "center" });
+      });
       return;
     }
 
+    setForm(trimmed);
     setErrors({});
     setSubmitError(null);
     setStatus("submitting");
@@ -62,10 +74,9 @@ export function useSubscriptionForm(options: UseSubscriptionFormOptions = {}) {
     const generation = requestGeneration.current;
 
     try {
-      await submitSubscriptionRequest(form);
+      await submitSubscriptionRequest(trimmed);
       if (requestGeneration.current !== generation) return;
       setStatus("submitted");
-      options.onSuccess?.(form);
     } catch (err) {
       if (requestGeneration.current !== generation) return;
       const message =
@@ -74,8 +85,15 @@ export function useSubscriptionForm(options: UseSubscriptionFormOptions = {}) {
           : "Something went wrong. Please try again.";
       setSubmitError(message);
       setStatus("idle");
+      return;
     } finally {
       if (requestGeneration.current === generation) submitting.current = false;
+    }
+
+    try {
+      await options.onSuccess?.(trimmed);
+    } catch (err) {
+      console.error("Service request succeeded, but its success callback failed.", err);
     }
   }
 

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type Tier = "basic" | "plus" | "premium";
+export type Tier = "basic" | "plus";
 
 export interface TierOption {
   value: Tier;
@@ -26,3 +26,20 @@ export interface BookDemoModalProps {
   triggerClassName?: string;
   onSubmit?: (values: SubscriptionFormValues) => void | Promise<void>;
 }
+
+export const TIERS: TierOption[] = [
+  { value: "basic", label: "Basic" },
+  { value: "plus", label: "Plus" },
+];
+
+export function getTierLabel(tier: Tier) {
+  return TIERS.find((option) => option.value === tier)?.label ?? "Basic";
+}
+
+export const EMPTY_SUBSCRIPTION_FORM: SubscriptionFormValues = {
+  orgName: "",
+  orgEmail: "",
+  requesterName: "",
+  studentId: "",
+  tier: "basic",
+};

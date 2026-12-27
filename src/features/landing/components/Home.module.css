@@ -270,7 +270,7 @@
   background:transparent;
   border-radius:8px;
   cursor:grab;
-  touch-action:pinch-zoom;
+  touch-action:pan-y pinch-zoom;
   user-select:none;
 }
 .home .letterHandle:focus-visible {
@@ -303,8 +303,8 @@
   .copy {width:88%;text-align:center}
   .copy h1 {font-size:clamp(2.25rem,9.6vw,3.5rem)}
   .actions {justify-content:center;gap:16px;flex-wrap:wrap}
-  .partners ul {width:100%;gap:8px;justify-content:space-evenly}
-  .partners li {width:53px}
+  .partners ul {width:100%;gap:12px;justify-content:space-evenly}
+  .partners li {width:clamp(68px,19vw,84px)}
   .partners p {font-size:1rem}
   .benefits {grid-template-columns:1fr}
   .section {width:88%}
