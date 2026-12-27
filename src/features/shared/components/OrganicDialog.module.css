@@ -53,6 +53,8 @@
   z-index: 2;
 }
 .close:hover { background: var(--foreground); }
+.close:disabled { opacity: .5; cursor: not-allowed; }
+.close:disabled:hover { background: var(--green); }
 .panel :is(button, a, input):focus-visible {
   outline: 3px solid var(--green);
   outline-offset: 3px;

@@ -1,5 +1,11 @@
 import Link from "next/link";
-import { HELPDESK_URL_SUBMIT_TICKET } from "../constants";
+import {
+  FOOTER_ECOSYSTEM_LINKS,
+  FOOTER_LEGAL_LINKS,
+  FOOTER_ORG_LINKS,
+  HELPDESK_URL_SUBMIT_TICKET,
+  SITE_LINKS,
+} from "../entities/siteLinks";
 import styles from "./Footer.module.css";
 
 export function Footer() {
@@ -12,10 +18,8 @@ export function Footer() {
         borderColor: "#DED8CF",
       }}
     >
-      {/* solid backing layer — guarantees text contrast even if blobs render above expected z-index */}
       <div className="absolute inset-0 -z-10" style={{ backgroundColor: "#FDFCF8" }} />
 
-      {/* ambient decorative shapes — clipped tightly so they can't bleed across the whole viewport on narrow screens */}
       <div className="pointer-events-none absolute -top-10 -left-16 w-56 h-56 sm:w-64 sm:h-64 rounded-full bg-accent opacity-25 blur-2xl animate-float -z-10" />
       <div className="pointer-events-none absolute -bottom-16 right-0 w-56 h-56 sm:w-72 sm:h-72 rounded-full bg-primary opacity-[0.06] blur-3xl animate-float-delayed -z-10" />
 
@@ -38,38 +42,16 @@ export function Footer() {
               Ecosystem
             </h4>
             <ul className="space-y-2.5 font-sans text-sm">
-              <li>
-                <Link
-                  href="https://ussc-connect.fc-ssc.online/"
-                  className="text-[#78786C] hover:text-secondary transition-colors"
-                >
-                  USSC Connect
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="https://veris-student-portal.fc-ssc.online/"
-                  className="text-[#78786C] hover:text-secondary transition-colors"
-                >
-                  VERIS Student Portal
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="https://veris.fc-ssc.online/"
-                  className="text-[#78786C] hover:text-secondary transition-colors"
-                >
-                  VERIS System
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="https://ussc-epassport.fc-ssc.online/"
-                  className="text-[#78786C] hover:text-secondary transition-colors"
-                >
-                  VSU E-Passport
-                </Link>
-              </li>
+              {FOOTER_ECOSYSTEM_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-[#78786C] hover:text-secondary transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -78,21 +60,13 @@ export function Footer() {
               Organization
             </h4>
             <ul className="space-y-2.5 font-sans text-sm">
-              <li>
-                <Link href="/about" className="text-[#78786C] hover:text-secondary transition-colors">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/pricing" className="text-[#78786C] hover:text-secondary transition-colors">
-                  Pricing & Tiers
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="text-[#78786C] hover:text-secondary transition-colors">
-                  Contact Support
-                </Link>
-              </li>
+              {FOOTER_ORG_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="text-[#78786C] hover:text-secondary transition-colors">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
               <li>
                 <Link
                   href={HELPDESK_URL_SUBMIT_TICKET}
@@ -110,16 +84,13 @@ export function Footer() {
               Legal
             </h4>
             <ul className="space-y-2.5 font-sans text-sm">
-              <li>
-                <Link href="/terms" className="text-[#78786C] hover:text-secondary transition-colors">
-                  Terms of Service
-                </Link>
-              </li>
-              <li>
-                <Link href="/privacy" className="text-[#78786C] hover:text-secondary transition-colors">
-                  Privacy Policy
-                </Link>
-              </li>
+              {FOOTER_LEGAL_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="text-[#78786C] hover:text-secondary transition-colors">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -130,7 +101,7 @@ export function Footer() {
             <ul className="space-y-2.5 font-sans text-sm">
               <li>
                 <Link
-                  href="https://www.facebook.com/profile.php?id=61580632527281"
+                  href={SITE_LINKS.fcSscFacebook}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[#78786C] hover:text-secondary transition-colors"
@@ -139,14 +110,12 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
-                  href="mailto:veris-dev@vsu.edu.ph"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <a
+                  href={SITE_LINKS.mailto}
                   className="text-[#78786C] hover:text-secondary transition-colors"
                 >
                   Email
-                </Link>
+                </a>
               </li>
             </ul>
           </div>

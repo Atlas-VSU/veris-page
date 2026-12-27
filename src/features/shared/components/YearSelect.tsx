@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { YearSelectProps } from "../types";
+import type { YearSelectProps } from "../entities/shared.types";
 
 /**
  * Generic, domain-agnostic year filter control.
