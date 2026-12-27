@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useEffect, useId, useRef } from "react";
 import { Loader2 } from "lucide-react";
 import {
   Button,
@@ -50,6 +50,16 @@ export function BookDemoModal({
     submit,
   } = useBookDemoModal(onSubmit);
 
+  const feedbackRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open || (!submitError && status !== "submitted")) return;
+    const frame = requestAnimationFrame(() => {
+      feedbackRef.current?.focus({ preventScroll: true });
+      feedbackRef.current?.scrollIntoView({ block: "center" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [open, status, submitError]);
+
   const orgNameId = `${id}-orgName`;
   const orgNameErrorId = `${id}-orgName-error`;
   const orgEmailId = `${id}-orgEmail`;
@@ -72,11 +82,11 @@ export function BookDemoModal({
         artwork={<DialogArtwork confirmed={status === "submitted"} />}
       >
         {status === "submitted" ? (
-          <div className="flex flex-col items-center text-center gap-3 py-6" role="status">
+          <div ref={feedbackRef} tabIndex={-1} className="flex flex-col items-center text-center gap-3 py-6" role="status">
             <DialogTitle className="font-serif text-xl text-foreground">
               Service request received
             </DialogTitle>
-            <DialogDescription className="font-sans text-muted-foreground">
+            <DialogDescription className="max-w-full font-sans text-muted-foreground [overflow-wrap:anywhere]">
               We’ll email{" "}
               <span className="text-foreground font-medium">
                 {form.orgEmail}
@@ -224,9 +234,9 @@ export function BookDemoModal({
               </FieldGroup>
 
               {submitError && (
-                <p role="alert" className="mt-4 text-sm text-destructive">
+                <div ref={feedbackRef} role="alert" tabIndex={-1} className="mt-4 text-sm text-destructive">
                   {submitError}
-                </p>
+                </div>
               )}
 
               <DialogFooter className="mt-6">

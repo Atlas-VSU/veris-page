@@ -12,12 +12,12 @@ export function useBookDemoModal(
 ) {
   const [open, setOpen] = useState(false);
   const closedWhileSubmitting = useRef(false);
-  const { form, errors, submitError, status, update, submit, reset } =
+  const { form, errors, submitError, status, update, submit, openForm, reset } =
     useSubscriptionForm({ onSuccess: onSubmit });
 
   function onOpenChange(next: boolean) {
     if (!next) closedWhileSubmitting.current = status === "submitting";
-    if (next && !closedWhileSubmitting.current) reset();
+    if (next && !closedWhileSubmitting.current) openForm();
     setOpen(next);
   }
 
