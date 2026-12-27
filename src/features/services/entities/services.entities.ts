@@ -1,9 +1,9 @@
-import React from 'react';
+import type { ReactNode } from "react";
 
 interface EcosystemModalDetails {
   fullDescription: string;
   link?: string;
-  imageNode: React.ReactNode;
+  imageNode: ReactNode;
 }
 
 export interface EcosystemCardProps {
@@ -55,3 +55,18 @@ export interface FeaturedPlatformInfoProps {
   link?: string;
   hasPhotos?: boolean;
 }
+
+export const styleTemplates = [
+  {
+    organicShapeClass: "organic-card-4",
+    hoverColorClass: "group-hover:text-primary",
+  },
+  {
+    organicShapeClass: "organic-card-5",
+    hoverColorClass: "group-hover:text-secondary",
+  },
+  {
+    organicShapeClass: "organic-card-6",
+    hoverColorClass: "group-hover:text-primary",
+  },
+] as const;

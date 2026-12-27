@@ -2,7 +2,7 @@
 
 import { ExternalLink } from "lucide-react";
 import { Dialog, DialogArtwork, DialogDescription, DialogTitle, OrganicDialog } from "@/features/shared";
-import type { EcosystemModalProps } from "../types";
+import type { EcosystemModalProps } from "../entities/services.entities";
 import { serviceUrl } from "../utils/serviceUrls";
 
 export function EcosystemModal({ isOpen, onClose, title, modalDetails }: EcosystemModalProps) {

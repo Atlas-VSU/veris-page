@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useState, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { usePrefersReducedMotion } from "@/features/shared";
 import { fetchFeaturedPlatform } from "../services/verisSystemsService";
-import { serviceUrl, photoUrls } from "../utils/serviceUrls";
 import { serviceDescription } from "../utils/serviceDescription";
+import { photoUrls, serviceUrl } from "../utils/serviceUrls";
 
 const defaultFeaturedData = {
   title: "VERIS",
@@ -13,74 +14,90 @@ const defaultFeaturedData = {
 };
 
 export function useFeaturedPlatform() {
-  const [isFeaturedModalOpen, setIsFeaturedModalOpen] = useState(false);
-  const [featuredData, setFeaturedData] = useState(defaultFeaturedData);
+  const [state, setState] = useState({ ...defaultFeaturedData, isModalOpen: false });
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(false);
   const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
+  const prefersReducedMotion = usePrefersReducedMotion();
+
+  const { isModalOpen, ...featuredData } = state;
   const photos = featuredData.photos;
   const currentSlideIndex = Math.max(0, photos.indexOf(selectedPhoto ?? ""));
+
+  const setIsFeaturedModalOpen = useCallback((open: boolean) => {
+    setState((previous) => ({ ...previous, isModalOpen: open }));
+  }, []);
 
   useEffect(() => {
     let active = true;
 
     async function fetchData() {
       try {
-        const { data, error } = await fetchFeaturedPlatform();
+        setError(false);
+        const { data, error: fetchError } = await fetchFeaturedPlatform();
 
-        if (error) {
-          console.warn("Could not fetch Featured Platform data from Supabase:", error);
+        if (fetchError) {
+          console.warn("Could not fetch Featured Platform data from Supabase:", fetchError);
+          if (active) setError(true);
           return;
         }
         const item = data?.[0];
         if (!item || !active) return;
 
-        setFeaturedData({
+        setState((previous) => ({
+          ...previous,
           title: item.title || "Untitled Platform",
           description: serviceDescription(item.description),
           link: serviceUrl(item.link),
           photos: photoUrls(item.pictures),
-        });
-      } catch (error) {
-        console.error("Unexpected error fetching Featured Platform data:", error);
+        }));
+      } catch (err) {
+        console.error("Unexpected error fetching Featured Platform data:", err);
+        if (active) setError(true);
+      } finally {
+        if (active) setIsLoading(false);
       }
     }
 
     fetchData();
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, []);
 
-  const changeSlide = useCallback((step: number) => {
-    if (photos.length < 2) return;
-    setSelectedPhoto((previous) => {
-      const index = Math.max(0, photos.indexOf(previous ?? ""));
-      return photos[(index + step + photos.length) % photos.length];
-    });
-  }, [photos]);
+  const changeSlide = useCallback(
+    (step: number) => {
+      if (photos.length < 2) return;
+      setSelectedPhoto((previous) => {
+        const index = Math.max(0, photos.indexOf(previous ?? ""));
+        return photos[(index + step + photos.length) % photos.length];
+      });
+    },
+    [photos],
+  );
 
-  function removePhoto(url: string) {
-    setFeaturedData((previous) => previous.photos.includes(url) ? {
-      ...previous,
-      photos: previous.photos.filter((photo) => photo !== url),
-    } : previous);
-  }
+  const removePhoto = useCallback((url: string) => {
+    setState((previous) => {
+      if (!previous.photos.includes(url)) return previous;
+      const remaining = previous.photos.filter((photo) => photo !== url);
+      return {
+        ...previous,
+        photos: remaining,
+        isModalOpen: remaining.length > 0 ? previous.isModalOpen : false,
+      };
+    });
+  }, []);
 
   useEffect(() => {
-    if (isFeaturedModalOpen || photos.length < 2) return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let interval: ReturnType<typeof setInterval> | undefined;
-    function syncMotion() {
-      clearInterval(interval);
-      if (!motion.matches) interval = setInterval(() => changeSlide(1), 4000);
-    }
-    syncMotion();
-    motion.addEventListener("change", syncMotion);
-    return () => {
-      motion.removeEventListener("change", syncMotion);
-      clearInterval(interval);
-    };
-  }, [photos.length, isFeaturedModalOpen, changeSlide]);
+    if (isModalOpen || photos.length < 2 || prefersReducedMotion) return;
+    const interval = setInterval(() => changeSlide(1), 4000);
+    return () => clearInterval(interval);
+  }, [photos.length, isModalOpen, prefersReducedMotion, changeSlide]);
 
   return {
-    isFeaturedModalOpen: isFeaturedModalOpen && photos.length > 0,
+    isLoading,
+    error,
+    isFeaturedModalOpen: isModalOpen && photos.length > 0,
     setIsFeaturedModalOpen,
     currentSlideIndex,
     changeSlide,
